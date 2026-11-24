@@ -1,15 +1,12 @@
+import { SYNC_STRATEGIES } from '../sync/github-sync-diff.js'
+import type { SyncStrategy } from '../sync/github-sync-diff.js'
 import { z } from '../tools/zod-compat.js'
 import type { infer as zInfer, ZodSchema } from '../tools/zod-compat.js'
 
-/** 同步策略 Schema */
-export const SyncStrategySchema = z.enum([
-  'add-update',
-  'add-only',
-  'update-only',
-  'mirror',
-  'force-overwrite',
-])
-export type SyncStrategy = zInfer<typeof SyncStrategySchema>
+export type { SyncStrategy } from '../sync/github-sync-diff.js'
+
+/** 同步策略 Schema（取值复用 sync/github-sync-diff 的唯一来源） */
+export const SyncStrategySchema = z.enum(SYNC_STRATEGIES)
 
 /** GitHub 同步配置 Schema */
 export const GithubConfigSchema = z.object({

@@ -374,7 +374,16 @@ function toExtensionStringValue(value: string | number | undefined): string {
  * - mirror: 镜像同步（新增+更新+删除本地多余行）
  * - force-overwrite: 强制覆盖（无视字段比对，远程值全部覆盖本地，含空值）
  */
-export type SyncStrategy = 'add-update' | 'add-only' | 'update-only' | 'mirror' | 'force-overwrite'
+/** 同步策略取值（唯一来源：schema 校验与 UI 下拉共用本常量，避免重复定义） */
+export const SYNC_STRATEGIES = [
+  'add-update',
+  'add-only',
+  'update-only',
+  'mirror',
+  'force-overwrite',
+] as const
+
+export type SyncStrategy = (typeof SYNC_STRATEGIES)[number]
 
 /** 策略中文标签映射（供 UI 下拉框使用） */
 export const SYNC_STRATEGY_LABELS: Readonly<Record<SyncStrategy, string>> = Object.freeze({
