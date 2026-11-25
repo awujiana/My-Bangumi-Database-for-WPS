@@ -279,7 +279,7 @@
 
 ## 四、下一步
 
-已完成（见第五节）。剩余可选：
+已完成（见第五节）。其中全量 Rust CLI 已落地（5.3），剩余可选：
 
 1. **实测基线**：用 1 万 / 5 万行两份真实数据，记录 `elapsed` 前后对比。当前改造是「降低常数与调用次数」，未做基准测试，**不要在没有数据的情况下对外宣称具体倍数**。
 2. **xlsm 读取**：如需进一步提速，可采用「calamine 读数据 + openpyxl 只写回」的双引擎方案。
@@ -316,3 +316,38 @@
 | `ts/schemas/plugin-storage.ts` | `SyncStrategySchema = z.enum(SYNC_STRATEGIES)`；`export type { SyncStrategy }` 转发，不再自行声明字面量 |
 
 **验证结果**：`tsc --noEmit -p tsconfig.build.json` 通过；`eslint` 对两个改动文件无报错。
+
+### 5.3 Rust 全量 CLI（`Archive/rust/bgm-cleaner`）
+
+已按用户要求把 `clean/` 的整套清洗流程完整改写为 Rust CLI（不做 GUI）。
+
+| 模块 | 对应 Python | 职责 |
+| --- | --- | --- |
+| `cli.rs` | `main_helpers.py` 参数解析 | `[文件路径] [工作表名]`、`--new-from`、`--update-from`、`--keep-url`、`--delete-url`、`--rules-dir`；参数互斥与扩展名校验 |
+| `table.rs` | `excel_io.py` / `clean_xlsx.py` 读取 | `calamine` 读取为二维网格；表头定位、列检测、列自动创建；`rust_xlsxwriter` 写回（xlsm 提取并保留 `vbaProject.bin`） |
+| `rules.rs` | `rules_loader.py` | 直接解析现有 YAML/JSON（`config/tag_normalize_rules.yaml`、`rules/*.yaml`、`rules/label_words.json`），不硬编码规则 |
+| `tagrules.rs` | `cleaning_rules.py` + `cleaner.py` 纯函数 | 值清洗、标签解析、标签合并、别名冗余清洗、原作标签归一化、国家推断、语言填充 |
+| `company.rs` | `cleaner.py::apply_company_mappings` | 制作公司正则映射、括号安全拆分、递归策略（Python lookbehind 已改为手写扫描） |
+| `stages.rs` | `clean_stages.py` | 类别清洗、播出方式/改编类型/国家提取、标签与别名清洗、国家语言格式、公司映射、最终归一化 |
+| `dedup.rs` | `dedup_stages.py` + `incremental_merge.py` | URL 补全、同名去重（日期/集数保护、`--keep-url` 分组）、URL 跨名称去重、增量/更新合并 |
+| `report.rs` | `result_writer.py` | 处理报告、会话日志、日志轮转、`=HYPERLINK` 公式清洗 |
+
+**用法**：
+
+```bash
+bgm-cleaner <文件.xlsx|.xlsm> [工作表名] [--new-from N | --update-from N] [--keep-url] [--delete-url URL]
+```
+
+规则目录默认指向编译期 `../../clean`（即 `Archive/clean`），可用 `--rules-dir` 或环境变量 `BGM_CLEAN_RULES_DIR` 覆盖。
+
+**验证结果**：
+
+- `cargo build` 无警告；
+- `cargo test` → **12 passed**（10 个纯函数单测 + 2 个合成 xlsx 端到端测试：默认去重模式、`--keep-url` 同 URL 去重）；
+- 手动冒烟：增量合并（`--new-from`）、`--delete-url`（含末尾斜杠归一）、`.xlsm`（VBA 工程提取并回写）均通过。
+
+**与 Python 版的行为差异（需知悉）**：
+
+1. `xlsx` 与 Python 的 `pandas.to_excel` 一致，输出为「仅含目标工作表 + 表头置于首行」的新工作簿，会丢失前置说明行、其他工作表与单元格样式；`xlsm` 通过提取原文件 `xl/vbaProject.bin` 保留 VBA 宏，但不保留样式与其他工作表（Python 走 openpyxl 原位写回，可保留更多格式）。
+2. 数值单元格整型按 `12` 输出（Python `dtype=str` 可能得到 `12.0`），日期统一为 `YYYY-MM-DD HH:MM:SS`。
+3. 读取阶段即对单元格做 `clean_val`（去首尾空白、全角空格转半角），与原 Python 的缓存值语义一致。
