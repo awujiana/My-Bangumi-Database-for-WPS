@@ -282,7 +282,7 @@
 已完成（见第五节）。其中全量 Rust CLI 已落地（5.3），剩余可选：
 
 1. **实测基线**：用 1 万 / 5 万行两份真实数据，记录 `elapsed` 前后对比。当前改造是「降低常数与调用次数」，未做基准测试，**不要在没有数据的情况下对外宣称具体倍数**。
-2. **xlsm 读取**：如需进一步提速，可采用「calamine 读数据 + openpyxl 只写回」的双引擎方案。
+2. **xlsm 写回**：Python 版仍依赖 openpyxl 原位写回；Rust CLI 已改为 ZIP 级原位写回（`patch.rs`），无需该方案。
 3. **PyO3 下沉**：若实测仍不达标，再把 `dedup_*` / 标签归一化做成原生扩展（方案 B2）。
 4. **`sourceType` 去重**（可选）：把 `SYNC_SOURCE_TYPES` 挪到零依赖模块，和 `SyncStrategy` 一样单一来源。
 
@@ -324,7 +324,8 @@
 | 模块 | 对应 Python | 职责 |
 | --- | --- | --- |
 | `cli.rs` | `main_helpers.py` 参数解析 | `[文件路径] [工作表名]`、`--new-from`、`--update-from`、`--keep-url`、`--delete-url`、`--rules-dir`；参数互斥与扩展名校验 |
-| `table.rs` | `excel_io.py` / `clean_xlsx.py` 读取 | `calamine` 读取为二维网格；表头定位、列检测、列自动创建；`rust_xlsxwriter` 写回（xlsm 提取并保留 `vbaProject.bin`） |
+| `table.rs` | `excel_io.py` / `clean_xlsx.py` 读取 | `calamine` 读取为二维网格；表头定位、列检测、列自动创建；记录每行的原始数据偏移（供原位写回） |
+| `patch.rs` | `result_writer.py` 写回 | ZIP 级原位写回：只重写目标工作表的 `sheetData`，其余部件逐字节复制，保留其他工作表、样式、公式、批注、合并单元格、绘图与 xlsm 的 VBA 工程 |
 | `rules.rs` | `rules_loader.py` | 直接解析现有 YAML/JSON（`config/tag_normalize_rules.yaml`、`rules/*.yaml`、`rules/label_words.json`），不硬编码规则 |
 | `tagrules.rs` | `cleaning_rules.py` + `cleaner.py` 纯函数 | 值清洗、标签解析、标签合并、别名冗余清洗、原作标签归一化、国家推断、语言填充 |
 | `company.rs` | `cleaner.py::apply_company_mappings` | 制作公司正则映射、括号安全拆分、递归策略（Python lookbehind 已改为手写扫描） |
@@ -343,11 +344,14 @@ bgm-cleaner <文件.xlsx|.xlsm> [工作表名] [--new-from N | --update-from N] 
 **验证结果**：
 
 - `cargo build` 无警告；
-- `cargo test` → **12 passed**（10 个纯函数单测 + 2 个合成 xlsx 端到端测试：默认去重模式、`--keep-url` 同 URL 去重）；
-- 手动冒烟：增量合并（`--new-from`）、`--delete-url`（含末尾斜杠归一）、`.xlsm`（VBA 工程提取并回写）均通过。
+- `cargo test` → **17 passed**（12 个纯函数单测 + 5 个合成 fixture 端到端测试：默认去重模式、`--keep-url` 同 URL 去重、`--delete-url` 原位写回、xlsx 原位写回保真、xlsm VBA 保真）；
+- 手动冒烟：增量合并（`--new-from`）、`--delete-url`（含末尾斜杠归一）、`.xlsm`（VBA 工程保留）均通过。
 
 **与 Python 版的行为差异（需知悉）**：
 
-1. `xlsx` 与 Python 的 `pandas.to_excel` 一致，输出为「仅含目标工作表 + 表头置于首行」的新工作簿，会丢失前置说明行、其他工作表与单元格样式；`xlsm` 通过提取原文件 `xl/vbaProject.bin` 保留 VBA 宏，但不保留样式与其他工作表（Python 走 openpyxl 原位写回，可保留更多格式）。
-2. 数值单元格整型按 `12` 输出（Python `dtype=str` 可能得到 `12.0`），日期统一为 `YYYY-MM-DD HH:MM:SS`。
-3. 读取阶段即对单元格做 `clean_val`（去首尾空白、全角空格转半角），与原 Python 的缓存值语义一致。
+1. `xlsx` 与 `xlsm` 统一采用**原位写回**：保留其他工作表、前置说明行、单元格样式、合并单元格、批注、绘图与 VBA；Python 的 `xlsx` 路径用 `pandas.to_excel` 新建工作簿，会丢失这些内容。
+2. 清洗后为空的单元格会被清空（保留样式）；Python 的 `xlsm` 路径跳过空值，可能残留旧值。
+3. 去重删除行采用「重排保留行 + 跳过删除行」重编号写入；行号未变的单元格公式原样保留，行号变化的公式降级为文本值（openpyxl 的 `delete_rows` 同样不翻译公式引用）。
+4. 被过滤的空名称行按原位置保留（只做行号重编号），与 Python 的 DataFrame 索引语义一致。
+5. 数值单元格整型按 `12` 输出（Python `dtype=str` 可能得到 `12.0`），日期统一为 `YYYY-MM-DD HH:MM:SS`。
+6. 读取阶段即对单元格做 `clean_val`（去首尾空白、全角空格转半角），与原 Python 的缓存值语义一致。
