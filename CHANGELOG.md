@@ -15,6 +15,7 @@
 - 模板文件：`pickTemplateAsset` 在合并仓多类型 Release 下优先挑选 `type2`（动漫）模板，避免把字母序第一的 `type1` 漫画模板（约 25 MB）发给动漫用户；三语兜底文案同步提示挑选 `type2` 模板。
 - 分片说明与同步报错文案：三语 `shardHint` / `shardFormatHint` 与界面静态兜底文案中的连接键由 `subjectId` 更正为线上实际的 `sid`（说明同步时映射为 `subjectId`），修正「SID 只在 base 片里」的误述并统一新清单路径（语言包已 bump `updatedAt` 并重建索引）。
 - 代码整洁：`github-config.ts` 的 `VALID_STRATEGIES` 改为复用 `SYNC_STRATEGIES`，消除策略取值重复定义。
+- 分片数据完整性：`parseShardText` 遇到非法 JSON 或列数与表头不符的数据行改为直接抛错（带分片名与行号），不再静默跳行导致跨片行号错位；`joinShardRows` 新增各分片同一行 `sid` 一致性预检（最多报告 5 条差异明细）；`loadEntriesFromPath` 新增拼接条数与清单 `recordCount` 核对；`parseShardManifest` 要求 `formatVersion` 为 `>= 1` 的安全整数。同步补 `shard-fetch` / `shard-manifest` 单测并修正 `local-file-sync` / `gitee-sync` / `gitlab-sync` 测试夹具的 `recordCount` 参数。
 
 ## [2.6.0] - 2026-11-23
 

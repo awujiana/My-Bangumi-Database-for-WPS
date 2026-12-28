@@ -60,13 +60,13 @@ const BASE_FILE = 'data/anime.base.jsonlines.gz'
  * 字段刻意与真实清单同形（每片都带 subjectId，其余字段不重叠），这样「连接键不参与
  * 选片匹配」的逻辑也在这一层被测到。
  */
-function makeManifestText(): string {
+function makeManifestText(recordCount = 1): string {
   return JSON.stringify({
     formatVersion: 1,
     subjectType: 2,
     typeLabel: 'anime',
     updatedAt: '2026-09-08',
-    recordCount: 1,
+    recordCount,
     shards: [
       { name: 'base', file: 'anime.base.jsonlines.gz', fields: ['sid', 'name', 'updatedAt'] },
       { name: 'summary', file: 'anime.summary.jsonlines.gz', fields: ['sid', 'summary'] },
@@ -576,7 +576,7 @@ describe('GiteeSyncSource.fetchRemoteEntries', () => {
   it('缺合法 subjectId 计数写入 loadStats（syncFromRemote 弹窗展示用）', async () => {
     const source = new GiteeSyncSource()
     responseQueue = [
-      makeManifestText(),
+      makeManifestText(2),
       '["sid","name","updatedAt"]\n["1","条目1","2026-09-08"]\n[null,"坏行",""]',
     ]
 

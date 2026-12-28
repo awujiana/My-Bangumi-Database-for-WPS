@@ -4,7 +4,7 @@
  * @description 数据仓库的数据文件已从「单片 `data/bangumi.jsonlines.gz`」改为
  *              「按字段类别切 6 片 + 一份清单 `data/anime.manifest.json`」：
  *
- *              - `anime.base.jsonlines.gz`       7 列   subjectId/name/name_original/updatedAt/date/meta_tags/nsfw
+ *              - `anime.base.jsonlines.gz`       7 列   sid/name/name_original/updatedAt/date/meta_tags/nsfw
  *              - `anime.meta.jsonlines.gz`      20 列   infobox 解析出的 19 个中文列
  *              - `anime.relations.jsonlines.gz`  3 列   关联条目ID（全部）/ 关联的动漫ID（只含 type=2）
  *              - `anime.stats.jsonlines.gz`      8 列   platform/series/score/rank/score_details/favorite/tags
@@ -33,7 +33,7 @@ export interface ShardDescriptor {
   name: string
   /** 数据仓库内的文件名（与清单同目录） */
   file: string
-  /** 该片包含的字段名（顺序即列序，第 1 个固定是 subjectId） */
+  /** 该片包含的字段名（顺序即列序，线上第 1 个固定是 sid） */
   fields: string[]
   /** 压缩后字节数（可选，用于日志） */
   bytes?: number
@@ -79,6 +79,9 @@ const REQUIRED_SHARD_ANCHORS: readonly string[] = ['updatedAt', 'name'] as const
 
 /** 支持的最小格式版本 */
 const SUPPORTED_FORMAT_VERSION = 1
+
+/** 跨片连接键不一致时最多上报的明细条数（避免整表错位时刷出上万条同类错误） */
+const MAX_SUBJECT_ID_MISMATCH_ERRORS = 5
 
 /**
  * 解析一行/一段 JSON；失败返回 undefined
@@ -129,7 +132,14 @@ export function parseShardManifest(text: string): ShardManifest | null {
 
   const candidate = raw as Record<string, unknown>
   const { formatVersion: version, shards, recordCount } = candidate
-  if (typeof version !== 'number' || version > SUPPORTED_FORMAT_VERSION) return null
+  if (
+    typeof version !== 'number' ||
+    !Number.isSafeInteger(version) ||
+    version < 1 ||
+    version > SUPPORTED_FORMAT_VERSION
+  ) {
+    return null
+  }
 
   if (!Array.isArray(shards) || shards.length === 0) return null
   if (!shards.every(isShardDescriptor)) return null
@@ -206,7 +216,7 @@ export function buildFieldIndex(manifest: ShardManifest): Map<string, string> {
  * 按「需要的字段」挑出要下载的分片
  *
  * 规则：
- * 1. **必选片**（含 subjectId/updatedAt/name 的片，通常是 base）永远选中 —— 否则拼不出记录；
+ * 1. **必选片**（含 updatedAt/name 锚点的片，通常是 base）永远选中 —— 否则拼不出记录；
  * 2. 其余片按「该片的字段与 neededFields 有交集」选中；
  * 3. `manual` 非空时以它为准（用户在界面上多选/取消的结果），但仍会补上必选片；
  * 4. `neededFields` 传 `undefined` 表示**无法判断**（例如读不到工作表表头）→ 全选，
@@ -228,8 +238,8 @@ export function selectShards(
   const isRequired = (shard: ShardDescriptor): boolean =>
     shard.fields.some((field) => REQUIRED_SHARD_ANCHORS.includes(field))
 
-  // 出现在两片以上的字段是**连接键**（当前只有 subjectId）。它不能参与「需要这个字段」的
-  // 匹配 —— 否则每片都含 subjectId，任何非空 neededFields 都会把全部片选中，选片直接失效。
+  // 出现在两片以上的字段是**连接键**（当前只有 sid）。它不能参与「需要这个字段」的
+  // 匹配 —— 否则每片都含 sid，任何非空 neededFields 都会把全部片选中，选片直接失效。
   const occurrences = new Map<string, number>()
   for (const shard of manifest.shards) {
     for (const field of shard.fields) {
@@ -299,6 +309,7 @@ export interface ShardData {
  *
  * 校验（任一不满足即返回错误，不产出半成品）：
  * - 各片行数必须一致（不一致说明有一片是别的期次或下载被截断）；
+ * - 若各片含 `sid` 列，同一行位置的 `sid` 必须一致（防两片各丢坏行但总数巧合相等时错拼）；
  * - 除 `sid` 外同一字段不得出现在两片（出现了说明清单与实际数据不符）；
  * - 每行长度必须与该片表头一致。
  *
@@ -336,6 +347,38 @@ export function joinShardRows(
     }
   }
   if (errors.length > 0) return { errors }
+
+  // 各片都有 sid 时逐行核对 sid：只比行数挡不住「两片各丢不同位置的坏行但总数恰好相等」
+  const firstShard = shards[0]
+  const subjectIdColumnIndexes = shards.map((shard) => shard.fields.indexOf('sid'))
+  const firstSubjectIdColumnIndex = subjectIdColumnIndexes[0] ?? -1
+  if (firstShard && firstSubjectIdColumnIndex !== -1) {
+    const mismatchErrors: string[] = []
+    for (
+      let rowIndex = 0;
+      rowIndex < expected && mismatchErrors.length < MAX_SUBJECT_ID_MISMATCH_ERRORS;
+      rowIndex += 1
+    ) {
+      const baseSubjectId = firstShard.rows[rowIndex]?.[firstSubjectIdColumnIndex]
+      for (let shardIndex = 1; shardIndex < shards.length; shardIndex += 1) {
+        const shard = shards[shardIndex]
+        const subjectIdColumnIndex = subjectIdColumnIndexes[shardIndex] ?? -1
+        if (shard && subjectIdColumnIndex !== -1) {
+          const otherSubjectId = shard.rows[rowIndex]?.[subjectIdColumnIndex]
+          if (
+            otherSubjectId !== baseSubjectId &&
+            mismatchErrors.length < MAX_SUBJECT_ID_MISMATCH_ERRORS
+          ) {
+            mismatchErrors.push(
+              `第 ${String(rowIndex + 1)} 行各分片 sid 不一致：` +
+                `${firstShard.name} 为 ${String(baseSubjectId)}，${shard.name} 为 ${String(otherSubjectId)}`,
+            )
+          }
+        }
+      }
+    }
+    if (mismatchErrors.length > 0) return { errors: mismatchErrors }
+  }
 
   const entries: Record<string, unknown>[] = []
   for (let rowIndex = 0; rowIndex < expected; rowIndex += 1) {
@@ -384,13 +427,17 @@ function mergeRowAt(
 /**
  * 把单片的 JSONL 文本解析成 { fields, rows }
  *
- * 与 `parseJsonl` 的两段式约定一致（首行表头、其后等长值数组），但**不要求
- * 含 subjectId**：`meta` / `stats` 等片靠行号对齐，不需要自身校验主键（校验由
- * {@link joinShardRows} 统一做）。
+ * 与 `parseJsonl` 的两段式约定一致（首行表头、其后等长值数组）。线上连接键是 `sid`
+ * （`parseShardText` 不强制它存在；跨片 `sid` 对齐由 {@link joinShardRows} 统一校验）。
+ *
+ * **不做「跳过坏行」容错**：各片行号靠位置一一对应，任何一片单独跳过一行都会使
+ * 后续行整体错位（若其他片恰好也丢一行导致行数仍相等，就会静默拼错条目）。
+ * 因此遇到非法 JSON 或长度不符的数据行直接抛错，宁可同步失败也不写错数据。
  *
  * @param name 分片短名（仅用于错误信息）
  * @param text 分片 JSONL 文本
  * @returns 解析结果；首行不是合法表头时返回 null
+ * @throws 数据行不是合法 JSON 或长度与表头不一致时抛出带行号的 Error
  */
 export function parseShardText(name: string, text: string): ShardData | null {
   const lines: string[] = []
@@ -407,12 +454,16 @@ export function parseShardText(name: string, text: string): ShardData | null {
 
   const fields = header
   const rows: unknown[][] = []
-  for (const line of lines.slice(1)) {
+  for (let index = 1; index < lines.length; index += 1) {
+    const line = lines[index] ?? ''
     const parsed = tryParseJson(line)
-    // 单行坏掉就跳过：与 parseJsonl 的「非法行不中断整体解析」保持一致
-    if (Array.isArray(parsed) && parsed.length === fields.length) {
-      rows.push(parsed)
+    if (!Array.isArray(parsed) || parsed.length !== fields.length) {
+      throw new Error(
+        `分片 ${name} 第 ${String(index + 1)} 行（非空行序号）数据非法：` +
+          `应为 ${String(fields.length)} 列的值数组`,
+      )
     }
+    rows.push(parsed)
   }
 
   return { name, fields, rows }

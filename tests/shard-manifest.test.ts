@@ -395,13 +395,26 @@ describe('parseShardText', () => {
     expect(parseShardText('base', '{not json')).toBeNull()
   })
 
-  it('跳过长度不符或非法 JSON 的行（与 parseJsonl 的容错一致）', () => {
-    const text = ['["sid","name"]', '["1","A"]', '{bad', '["2"]', '["3","C"]'].join('\n')
+  it('长度不符或非法 JSON 的行直接抛错（禁止静默跳行造成跨片错位）', () => {
+    const badJson = ['["sid","name"]', '["1","A"]', '{bad', '["3","C"]'].join('\n')
+    const wrongLength = ['["sid","name"]', '["1","A"]', '["2"]'].join('\n')
 
-    expect(parseShardText('base', text)?.rows).toEqual([
-      ['1', 'A'],
-      ['3', 'C'],
-    ])
+    expect(() => parseShardText('base', badJson)).toThrow(/第 3 行/)
+    expect(() => parseShardText('base', wrongLength)).toThrow(/第 3 行/)
+  })
+
+  it('formatVersion 非正整数（0 / 负数 / 小数）时返回 null', () => {
+    for (const version of [0, -1, 1.5]) {
+      expect(
+        parseShardManifest(
+          JSON.stringify({
+            formatVersion: version,
+            recordCount: 1,
+            shards: [{ name: 'base', file: 'b.gz', fields: ['sid'] }],
+          }),
+        ),
+      ).toBeNull()
+    }
   })
 })
 
@@ -479,6 +492,32 @@ describe('joinShardRows', () => {
     const result = joinShardRows([base, broken])
 
     expect('errors' in result && result.errors[0]).toContain('长度')
+  })
+
+  it('各片行数相同但同一行 sid 不一致时报错（拦住跨片独立丢坏行导致的错位）', () => {
+    // 原始均为 4 行；base 丢了 sid=2、meta 丢了 sid=3 → 行数都是 3
+    const shiftedBase: ShardData = {
+      name: 'base',
+      fields: ['sid', 'name'],
+      rows: [
+        ['1', 'Anime1'],
+        ['3', 'Anime3'],
+        ['4', 'Anime4'],
+      ],
+    }
+    const shiftedMeta: ShardData = {
+      name: 'meta',
+      fields: ['sid', 'score'],
+      rows: [
+        ['1', 10],
+        ['2', 20],
+        ['4', 40],
+      ],
+    }
+
+    const result = joinShardRows([shiftedBase, shiftedMeta])
+
+    expect('errors' in result && result.errors.some((line) => line.includes('sid 不一致'))).toBe(true)
   })
 
   it('空数据集（0 行）拼出空数组而不是报错', () => {

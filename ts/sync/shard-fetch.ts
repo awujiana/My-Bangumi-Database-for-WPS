@@ -155,6 +155,12 @@ export async function loadEntriesFromPath(options: LoadEntriesOptions): Promise<
   if ('errors' in joined) {
     throw new Error(`分片拼接失败：${joined.errors.join('；')}`)
   }
+  if (joined.entries.length !== manifest.recordCount) {
+    throw new Error(
+      `分片拼接行数 ${String(joined.entries.length)} 与清单 recordCount ` +
+        `${String(manifest.recordCount)} 不符（可能下载不完整或跨期次混用）`,
+    )
+  }
 
   const records = joined.entries
   const entries: GithubRemoteEntry[] = []

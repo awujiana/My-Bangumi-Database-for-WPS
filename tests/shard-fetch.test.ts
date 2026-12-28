@@ -55,13 +55,14 @@ const SIX_SHARDS = [
 
 function manifestText(
   shards: readonly { name: string; file: string; fields: readonly string[] }[] = SIX_SHARDS,
+  recordCount = 2,
 ): string {
   return JSON.stringify({
     formatVersion: 1,
     subjectType: 2,
     typeLabel: 'anime',
     updatedAt: '2026-09-08',
-    recordCount: 2,
+    recordCount,
     shards,
   })
 }
@@ -327,9 +328,9 @@ describe('loadEntriesFromPath 拼接与校验', () => {
     ).rejects.toThrow(/分片拼接失败：.*行数不一致/)
   })
 
-  it('拼接后全部缺 subjectId 时报错', async () => {
+  it('拼接后全部缺合法 sid 时报错', async () => {
     const { fetchText } = makeFetcher({
-      [MANIFEST_PATH]: manifestText([SIX_SHARDS[0]]),
+      [MANIFEST_PATH]: manifestText([SIX_SHARDS[0]], 1),
       'data/anime.base.jsonlines.gz': shardText(
         ['sid', 'name', 'name_original', 'updatedAt', 'date', 'meta_tags', 'nsfw'],
         [[1, 'A', '', '', '', [], false]],
@@ -368,6 +369,62 @@ describe('loadEntriesFromPath 拼接与校验', () => {
     expect(result.entries).toHaveLength(1)
     expect(result.skippedInvalidRecords).toBe(1)
     expect(mockBgmlog).toHaveBeenCalledWith('WARN', expect.stringContaining('1 条缺少合法 sid'))
+  })
+
+  it('分片含坏行时直接报错，不静默跳过产生错位', async () => {
+    const { fetchText } = makeFetcher({
+      [MANIFEST_PATH]: manifestText([SIX_SHARDS[0], SIX_SHARDS[4]]),
+      'data/anime.base.jsonlines.gz': BASE_TEXT,
+      'data/anime.summary.jsonlines.gz': ['["sid","summary"]', '["1","简介 A"]', '{broken'].join('\n'),
+    })
+
+    await expect(
+      loadEntriesFromPath({
+        path: MANIFEST_PATH,
+        fetchText,
+        neededFields: new Set(['sid', 'name', 'summary']),
+        logTag: 'test',
+      }),
+    ).rejects.toThrow(/summary 第 3 行.*数据非法/)
+  })
+
+  it('各片行数相同但 sid 对不上时报错', async () => {
+    const { fetchText } = makeFetcher({
+      [MANIFEST_PATH]: manifestText([SIX_SHARDS[0], SIX_SHARDS[4]]),
+      'data/anime.base.jsonlines.gz': BASE_TEXT,
+      'data/anime.summary.jsonlines.gz': shardText(
+        ['sid', 'summary'],
+        [
+          ['2', '简介 B'],
+          ['1', '简介 A'],
+        ],
+      ),
+    })
+
+    await expect(
+      loadEntriesFromPath({
+        path: MANIFEST_PATH,
+        fetchText,
+        neededFields: new Set(['sid', 'name', 'summary']),
+        logTag: 'test',
+      }),
+    ).rejects.toThrow(/sid 不一致/)
+  })
+
+  it('拼接总行数与清单 recordCount 不符时报错', async () => {
+    const { fetchText } = makeFetcher({
+      [MANIFEST_PATH]: manifestText([SIX_SHARDS[0]], 99),
+      'data/anime.base.jsonlines.gz': BASE_TEXT,
+    })
+
+    await expect(
+      loadEntriesFromPath({
+        path: MANIFEST_PATH,
+        fetchText,
+        neededFields: new Set(['sid', 'name']),
+        logTag: 'test',
+      }),
+    ).rejects.toThrow(/recordCount/)
   })
 
   it('成功时按行拼接出完整记录并回报分片与期次', async () => {

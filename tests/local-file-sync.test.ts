@@ -371,13 +371,13 @@ describe('readLocalFileContent', () => {
 })
 
 /** 构造一份最小分片清单：base（必选）+ summary（可选） */
-function makeManifestText(): string {
+function makeManifestText(recordCount = 2): string {
   return JSON.stringify({
     formatVersion: 1,
     subjectType: 2,
     typeLabel: 'anime',
     updatedAt: '2026-09-08',
-    recordCount: 2,
+    recordCount,
     shards: [
       { name: 'base', file: 'anime.base.jsonlines.gz', fields: ['sid', 'name', 'updatedAt'] },
       { name: 'summary', file: 'anime.summary.jsonlines.gz', fields: ['sid', 'summary'] },
@@ -419,7 +419,7 @@ describe('LocalFileSyncSource.fetchRemoteEntries', () => {
   it('按 neededFields 带出 summary 片并按行拼接', async () => {
     mockLocalPath(MANIFEST_FILE)
     responseQueue = [
-      makeManifestText(),
+      makeManifestText(1),
       '["sid","name","updatedAt"]\n["111","条目A","2026-09-08"]',
       '["sid","summary"]\n["111","简介A"]',
     ]
@@ -435,7 +435,7 @@ describe('LocalFileSyncSource.fetchRemoteEntries', () => {
   it('neededFields 为 undefined 时全量下载（保守兜底）', async () => {
     mockLocalPath(MANIFEST_FILE)
     responseQueue = [
-      makeManifestText(),
+      makeManifestText(1),
       '["sid","name","updatedAt"]\n["111","条目A","2026-09-08"]',
       '["sid","summary"]\n["111","简介A"]',
     ]
@@ -447,7 +447,7 @@ describe('LocalFileSyncSource.fetchRemoteEntries', () => {
 
   it('分片只有表头（无数据行）时返回空数组', async () => {
     mockLocalPath(MANIFEST_FILE)
-    responseQueue = [makeManifestText(), '["sid","name","updatedAt"]']
+    responseQueue = [makeManifestText(0), '["sid","name","updatedAt"]']
     const source = new LocalFileSyncSource()
     const entries = await source.fetchRemoteEntries(undefined, { neededFields: new Set() })
 
@@ -503,7 +503,7 @@ describe('LocalFileSyncSource.fetchRemoteEntries', () => {
 
   it('AbortSignal 在读取完成后 aborted 时抛出', async () => {
     mockLocalPath(MANIFEST_FILE)
-    responseQueue = [makeManifestText(), '["sid","name","updatedAt"]\n["111","条目A","2026-09-08"]']
+    responseQueue = [makeManifestText(1), '["sid","name","updatedAt"]\n["111","条目A","2026-09-08"]']
     const controller = new AbortController()
     const source = new LocalFileSyncSource()
     const promise = source.fetchRemoteEntries(controller.signal, { neededFields: new Set() })
@@ -527,7 +527,7 @@ describe('LocalFileSyncSource.fetchRemoteEntries', () => {
 
   it('数据干净时 loadStats 归零（整体覆写，不累加）', async () => {
     mockLocalPath(MANIFEST_FILE)
-    responseQueue = [makeManifestText(), '["sid","name","updatedAt"]\n["111","条目A","2026-09-08"]']
+    responseQueue = [makeManifestText(1), '["sid","name","updatedAt"]\n["111","条目A","2026-09-08"]']
     const source = new LocalFileSyncSource()
     source.loadStats.skippedInvalidLines = 9
 
