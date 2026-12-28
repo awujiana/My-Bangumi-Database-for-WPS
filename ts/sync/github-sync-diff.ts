@@ -374,7 +374,7 @@ function toExtensionStringValue(value: string | number | undefined): string {
  * - mirror: 镜像同步（新增+更新+删除本地多余行）
  * - force-overwrite: 强制覆盖（无视字段比对，远程值全部覆盖本地，含空值）
  */
-/** 同步策略取值（唯一来源：schema 校验与 UI 下拉共用本常量，避免重复定义） */
+/** 同步策略取值常量（schema 校验与配置读取守卫共用；UI 下拉文案走语言包） */
 export const SYNC_STRATEGIES = [
   'add-update',
   'add-only',

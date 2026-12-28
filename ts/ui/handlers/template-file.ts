@@ -48,7 +48,7 @@ function renderMeta(): void {
     latest,
     tOr(
       'handlers.template.unresolved',
-      '未能解析到最新版本，按钮将打开数据仓库 Release 页（默认停在 Latest，挑最新的 -template.xlsx 即可）',
+      '未能解析到最新版本，按钮将打开数据仓库 Release 页（默认停在 Latest，请下载 type2（动漫）的 -template.xlsx）',
     ),
   )
 }

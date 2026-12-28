@@ -54,6 +54,33 @@ describe('模板资产挑选', () => {
     expect(info.downloadUrl).toContain('/releases/download/2026.10.27/')
   })
 
+  it('合并仓五种类型模板并存时优先挑 type2，而不是字母序第一的 type1', () => {
+    const info = resolveTemplateRelease(
+      releaseJson('2026.12.22', [
+        { name: 'ani-bangumi-type1-2026-12-22-template.xlsx', size: 25_842_369 },
+        { name: 'ani-bangumi-type1-2026-12-22.xlsx', size: 50_000_000 },
+        { name: 'ani-bangumi-type2-2026-12-22-template.xlsx', size: 4_651_400 },
+        { name: 'ani-bangumi-type2-2026-12-22.xlsx', size: 40_000_000 },
+        { name: 'type2_subject_261222_vs_261215.xlsx', size: 800_000 },
+      ]),
+    )
+
+    expect(info.resolved).toBe(true)
+    expect(info.assetName).toBe('ani-bangumi-type2-2026-12-22-template.xlsx')
+    expect(info.size).toBe(4_651_400)
+  })
+
+  it('没有 type2 模板但有其他类型模板时退而取第一个 -template.xlsx', () => {
+    const info = resolveTemplateRelease(
+      releaseJson('2026.12.22', [
+        { name: 'ani-bangumi-type1-2026-12-22.xlsx', size: 50_000_000 },
+        { name: 'ani-bangumi-type3-2026-12-22-template.xlsx', size: 3_000_000 },
+      ]),
+    )
+
+    expect(info.assetName).toBe('ani-bangumi-type3-2026-12-22-template.xlsx')
+  })
+
   it('没有 -template.xlsx 时退而取第一个 .xlsx（不是 undefined）', () => {
     const info = resolveTemplateRelease(
       releaseJson('2026.10.20', [{ name: 'ani-bangumi-type2-2026-10-20.xlsx', size: 42 }]),

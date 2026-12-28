@@ -11,6 +11,10 @@
 ### 修复
 
 - 配置导入：移除 `importConfig` 中已过时的 `SyncStrategySchema` 二次校验与双重断言，修复 eslint 门禁（`no-unnecessary-condition` / `no-unnecessary-type-assertion`）失败；补齐此前遗漏重建的 `dist-ts` 运行态编译产物（`SYNC_STRATEGIES` 导出），使运行态与 TS 源码一致。
+- GitHub 同步配置：修复 `92668ed` 只改 `DEFAULT_GITHUB_CONFIG` 未迁移 `PluginStorage` 存量值导致老用户仍请求已 404 的 `data/anime.manifest.json` 问题；仅对官方默认仓库 + `main` 分支 + 旧默认路径的组合定向迁移到新路径并回写存储，自定义仓库/fork/分支/路径保持不变。
+- 模板文件：`pickTemplateAsset` 在合并仓多类型 Release 下优先挑选 `type2`（动漫）模板，避免把字母序第一的 `type1` 漫画模板（约 25 MB）发给动漫用户；三语兜底文案同步提示挑选 `type2` 模板。
+- 分片说明与同步报错文案：三语 `shardHint` / `shardFormatHint` 与界面静态兜底文案中的连接键由 `subjectId` 更正为线上实际的 `sid`（说明同步时映射为 `subjectId`），修正「SID 只在 base 片里」的误述并统一新清单路径（语言包已 bump `updatedAt` 并重建索引）。
+- 代码整洁：`github-config.ts` 的 `VALID_STRATEGIES` 改为复用 `SYNC_STRATEGIES`，消除策略取值重复定义。
 
 ## [2.6.0] - 2026-11-23
 

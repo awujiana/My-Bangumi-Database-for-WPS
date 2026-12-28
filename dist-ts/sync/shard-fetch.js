@@ -1,7 +1,7 @@
 /**
  * @fileoverview 分片数据源的下载编排（清单 → 选片 → 逐片取文本 → 按行拼接）
  * @module sync/shardFetch
- * @description 数据仓库的数据文件是「6 个分片 + 一份清单 `data/anime.manifest.json`」。
+ * @description 数据仓库的数据文件是「6 个分片 + 一份清单 `data/anime/anime.manifest.json`」。
  *              各同步源（GitHub / GitLab / Gitee / 本地文件）的取数机制各不相同，但
  *              「拿到文本之后怎么拼」完全一致，因此收敛到本模块：调用方只需
  *              提供一个 `fetchText(仓库内相对路径)` 回调。
@@ -13,8 +13,8 @@
  *   3. 逐片取文本 → {@link parseShardText} → {@link joinShardRows} 按行拼接；
  *   4. 校验 `sid` 后转成 `GithubRemoteEntry[]`。
  *
- * 只支持分片清单，**不兼容**旧单片 `data/bangumi.jsonlines.gz`：存量配置里的旧
- * 默认路径由 `githubConfig` 的路径迁移表一次性改写为清单路径。
+ * 只支持分片清单，**不兼容**旧单片 `data/bangumi.jsonlines.gz`；存量官方默认配置
+ * 里的旧默认清单路径由 `githubConfig.migrateLegacyDefaultSource` 在读取时改写。
  */
 import { LOG_LEVELS } from '../core/constants.js';
 import { bgmLog, findHeaderRow, getColumnMap, getDataSheet } from '../tools/util/index.js';
@@ -35,7 +35,7 @@ export async function loadEntriesFromPath(options) {
     const { path, fetchText, neededFields, manualShards, signal, logTag } = options;
     if (!isManifestPath(path)) {
         throw new Error(`数据文件路径必须是分片清单（.json），当前为「${path}」。` +
-            `默认应为 data/anime.manifest.json；旧单片 data/bangumi.jsonlines.gz 已不再支持`);
+            `默认应为 data/anime/anime.manifest.json；旧单片 data/bangumi.jsonlines.gz 已不再支持`);
     }
     let manifestText;
     try {

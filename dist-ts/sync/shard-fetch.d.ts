@@ -1,7 +1,7 @@
 /**
  * @fileoverview 分片数据源的下载编排（清单 → 选片 → 逐片取文本 → 按行拼接）
  * @module sync/shardFetch
- * @description 数据仓库的数据文件是「6 个分片 + 一份清单 `data/anime.manifest.json`」。
+ * @description 数据仓库的数据文件是「6 个分片 + 一份清单 `data/anime/anime.manifest.json`」。
  *              各同步源（GitHub / GitLab / Gitee / 本地文件）的取数机制各不相同，但
  *              「拿到文本之后怎么拼」完全一致，因此收敛到本模块：调用方只需
  *              提供一个 `fetchText(仓库内相对路径)` 回调。
@@ -13,8 +13,8 @@
  *   3. 逐片取文本 → {@link parseShardText} → {@link joinShardRows} 按行拼接；
  *   4. 校验 `sid` 后转成 `GithubRemoteEntry[]`。
  *
- * 只支持分片清单，**不兼容**旧单片 `data/bangumi.jsonlines.gz`：存量配置里的旧
- * 默认路径由 `githubConfig` 的路径迁移表一次性改写为清单路径。
+ * 只支持分片清单，**不兼容**旧单片 `data/bangumi.jsonlines.gz`；存量官方默认配置
+ * 里的旧默认清单路径由 `githubConfig.migrateLegacyDefaultSource` 在读取时改写。
  */
 import type { GithubRemoteEntry } from './github-sync-diff.js';
 /**
@@ -26,7 +26,7 @@ import type { GithubRemoteEntry } from './github-sync-diff.js';
 export type RelativePathFetcher = (relativePath: string, signal?: AbortSignal) => Promise<string>;
 /** 一次加载的入参 */
 export interface LoadEntriesOptions {
-    /** 配置里写的路径（应指向分片清单，如 data/anime.manifest.json） */
+    /** 配置里写的路径（应指向分片清单，如 data/anime/anime.manifest.json） */
     path: string;
     /** 取文本回调 */
     fetchText: RelativePathFetcher;

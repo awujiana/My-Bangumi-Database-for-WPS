@@ -26,6 +26,8 @@ const RELEASES_BASE = `https://github.com/${TEMPLATE_OWNER}/${TEMPLATE_REPO}/rel
 const RELEASE_API = `https://api.github.com/repos/${TEMPLATE_OWNER}/${TEMPLATE_REPO}/releases/latest`;
 /** 模板资产后缀：与主数据文件、差异对比文件区分开 */
 const TEMPLATE_SUFFIX = '-template.xlsx';
+/** 动画（type2）模板文件名标识：合并仓库 Release 同时挂着 type1/2/3/4/6 五种模板 */
+const ANIME_TEMPLATE_MARK = '-type2-';
 /**
  * 兜底信息：指向 `releases/latest` 页面
  *
@@ -45,26 +47,32 @@ export function templateReleasePageUrl(tag) {
     return tag === '' ? `${RELEASES_BASE}/latest` : `${RELEASES_BASE}/tag/${encodeURIComponent(tag)}`;
 }
 /**
- * 挑模板资产：优先 `-template.xlsx`，没有才退而取第一个 `.xlsx`
+ * 挑模板资产：优先 `type2`（动画）的 `-template.xlsx`，其次其他 `-template.xlsx`，最后才退到第一个 `.xlsx`
  *
- * Release 里同时挂着三类 xlsx（主数据 / 差异对比 / 模板），只按 `.xlsx` 挑会
- * 挑到 75 列的主数据文件 —— 那不是给用户填的表。
+ * 合并仓库 `Bangumi-Archive-Excel` 的 Release 同时挂着 type1/2/3/4/6 五种模板，
+ * 按字母序 `type1` 总排在第一 —— 若只认 `-template.xlsx` 会把漫画模板发给动画插件用户。
+ * 只按 `.xlsx` 挑则会挑到 75 列的主数据文件，同样不是给用户填的表。
  */
 function pickTemplateAsset(assets) {
     if (!assets)
         return null;
+    let firstTemplate = null;
     let firstXlsx = null;
     for (const asset of assets) {
         const name = asset.name ?? '';
         const downloadUrl = asset.browser_download_url ?? '';
-        if (downloadUrl !== '' && name.toLowerCase().endsWith('.xlsx')) {
+        const lowerName = name.toLowerCase();
+        if (downloadUrl !== '' && lowerName.endsWith('.xlsx')) {
             const picked = { name, size: asset.size ?? 0, downloadUrl };
-            if (name.toLowerCase().endsWith(TEMPLATE_SUFFIX))
+            if (lowerName.includes(ANIME_TEMPLATE_MARK) && lowerName.endsWith(TEMPLATE_SUFFIX)) {
                 return picked;
+            }
+            if (lowerName.endsWith(TEMPLATE_SUFFIX))
+                firstTemplate ??= picked;
             firstXlsx ??= picked;
         }
     }
-    return firstXlsx;
+    return firstTemplate ?? firstXlsx;
 }
 /** 字节数 → 可读大小（与更新弹窗口径一致：MB 两位小数） */
 function formatSize(bytes) {
@@ -125,7 +133,7 @@ export async function fetchLatestTemplate(fetchFunction = fetch) {
 export function formatTemplateMeta(info, 
 // 未解析时那段话要跟界面语言走。本模块是纯工具（不依赖 i18n），所以由调用方
 // 传入；默认值只给测试与兜底用，UI 必须传 `tOr('handlers.template.unresolved')`。
-unresolvedText = '未能解析到最新版本，按钮将打开数据仓库 Release 页（默认停在 Latest，挑最新的 -template.xlsx 即可）') {
+unresolvedText = '未能解析到最新版本，按钮将打开数据仓库 Release 页（默认停在 Latest，请下载 type2（动漫）的 -template.xlsx）') {
     if (!info.resolved) {
         return unresolvedText;
     }

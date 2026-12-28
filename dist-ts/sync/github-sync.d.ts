@@ -51,11 +51,11 @@ export declare const fetchGithubText: (relativePath: string, signal?: AbortSigna
  * 从 GitHub 下载并拼接远程条目
  *
  * 数据仓库自 2026-09-18 起改为「6 个字段分片 + 一份清单」，因此这里委托给
- * `shardFetch.loadEntriesFromPath`：配置指向清单（`data/anime.manifest.json`）→
+ * `shardFetch.loadEntriesFromPath`：配置指向清单（`data/anime/anime.manifest.json`）→
  * 按 `neededFields` 选片下载后按行拼接。
  *
- * 只支持清单路径：旧单片 `data/bangumi.jsonlines.gz` 不再兼容，历史配置由
- * `github-config.ts` 的路径迁移表在读取时改写成清单路径。
+ * 只支持清单路径：旧单片 `data/bangumi.jsonlines.gz` 不再兼容；存量官方默认配置的旧
+ * 清单路径由 `github-config.ts` 的 `migrateLegacyDefaultSource()` 在读取时改写。
  *
  * @param signal 可选 AbortSignal，用于取消请求
  * @param neededFields 本次同步会用到的字段（来自用户表格表头）；undefined 表示全量下载

@@ -546,7 +546,7 @@
                 data-i18n-placeholder="syncPanel.remote.repoPlaceholder"
                 type="text"
                 id="githubRepo"
-                placeholder="如：Bangumi-Archive-Anime-Excel"
+                placeholder="如：Bangumi-Archive-Excel"
                 autocomplete="off"
                 spellcheck="false"
               />
@@ -568,7 +568,7 @@
                 data-i18n-placeholder="syncPanel.remote.pathPlaceholder"
                 type="text"
                 id="githubPath"
-                placeholder="如：data/anime.manifest.json"
+                placeholder="如：data/anime/anime.manifest.json"
                 autocomplete="off"
                 spellcheck="false"
               />
@@ -585,9 +585,11 @@
             <p data-i18n-html="syncPanel.remote.shardHint" class="hint">
               不勾选任何分片 = <strong>按当前表头自动选择</strong>，只下载会用到的分片（例如表里没有
               长文本列就不会下载 infobox
-              片）。勾选后以勾选结果为准；<strong>基础分片不可取消</strong>， 因为 SID / 名称 /
-              更新时间都只在它里面。<br />
-              数据仓库的清单文件是 <code>data/anime.manifest.json</code>，分片同目录。
+              片）。勾选后以勾选结果为准；<strong>基础分片不可取消</strong>，因为名称与更新时间都只在它里面（<code
+                >sid</code
+              >
+              各片都有，用于对齐数据）。<br />
+              数据仓库的清单文件是 <code>data/anime/anime.manifest.json</code>，分片同目录。
             </p>
             <button
               data-i18n="syncPanel.remote.shardListOpen"
@@ -941,11 +943,12 @@
             >
           </p>
           <p data-i18n-html="syncPanel.remote.shardFormatHint" class="hint">
-            <strong>分片清单</strong>：<code>data/anime.manifest.json</code> 列出 6 个分片（base /
-            meta / relations / stats / summary / infobox），插件按你的表头只下载需要的片<br />
+            <strong>分片清单</strong>：<code>data/anime/anime.manifest.json</code> 列出 6
+            个分片（base / meta / relations / stats / summary /
+            infobox），插件按你的表头只下载需要的片<br />
             <strong>分片格式</strong>：每片是 gzip 压缩的 JSONL，第 1
             行是表头（字段名数组），其后每行是与表头等长的值数组；各片都含
-            <code>subjectId</code>、行序一致，插件按行号拼接<br />
+            <code>sid</code>、行序一致，插件按行号拼接并核对 <code>sid</code><br />
             <code
               >["sid","name","updatedAt","date","meta_tags","nsfw","话数","导演","动画制作公司","系列构成"]</code
             ><br />
@@ -953,13 +956,14 @@
               >["8","Code Geass
               R2","2026-09-08","2008-04-06",["机战","TV","日本"],false,"25","谷口悟朗","サンライズ","大河内一楼"]</code
             ><br />
-            基础字段：<code>subjectId</code>（必填）、<code>name</code>、<code>updatedAt</code>（YYYY-MM-DD）<br />
+            基础字段：<code>sid</code>（必填，同步时映射为
+            subjectId）、<code>name</code>、<code>updatedAt</code>（YYYY-MM-DD）<br />
             扩展字段：<code>date</code>、<code>meta_tags</code>、<code>nsfw</code>、<code>话数</code>、<code>导演</code>、<code>音乐</code>、<code>动画制作公司</code>、<code
               >系列构成</code
             >
             等<br />
             默认仓库：<code
-              >awujiana/Bangumi-Archive-Anime-Excel/main/data/anime.manifest.json</code
+              >awujiana/Bangumi-Archive-Excel/main/data/anime/anime.manifest.json</code
             >
           </p>
         </section>

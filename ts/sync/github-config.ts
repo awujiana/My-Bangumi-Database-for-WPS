@@ -12,6 +12,7 @@ import { BGM_EVENTS, eventBus } from '../tools/events.js'
 import { bgmLog, getApp } from '../tools/util/index.js'
 import type { WpsPluginStorage } from '../tools/wps.js'
 
+import { SYNC_STRATEGIES } from './github-sync-diff.js'
 import type { SyncStrategy } from './github-sync-diff.js'
 
 /**
@@ -42,10 +43,10 @@ export interface GithubSyncConfig {
   /** 分支名（默认 main） */
   branch: string
   /**
-   * 文件路径（指向**分片清单** `data/anime.manifest.json`）
+   * 文件路径（指向**分片清单** `data/anime/anime.manifest.json`）
    *
    * 2026-09-18 起数据文件改为分片：插件按用户表头只下载需要的分片
-   * （`data/anime.<shard>.jsonlines.gz`），Excel 实际用到的 28 列压完仅
+   * （`data/anime/anime.<shard>.jsonlines.gz`），Excel 实际用到的 28 列压完仅
    * 3.42 MiB（相对旧单片 −83.6%）。旧单片路径不再支持。
    */
   path: string
@@ -91,9 +92,12 @@ const DEFAULT_STRATEGY: SyncStrategy = 'add-update'
  * 用户首次打开面板时自动填充此值，无需手动输入。
  * 如需修改可直接在面板覆盖。
  */
+const OFFICIAL_OWNER = 'awujiana'
+const CURRENT_OFFICIAL_REPO = 'Bangumi-Archive-Excel'
+
 export const DEFAULT_GITHUB_CONFIG: Readonly<GithubSyncConfig> = Object.freeze({
-  owner: 'awujiana',
-  repo: 'Bangumi-Archive-Excel',
+  owner: OFFICIAL_OWNER,
+  repo: CURRENT_OFFICIAL_REPO,
   branch: 'main',
   path: 'data/anime/anime.manifest.json',
   sourceType: 'github',
@@ -103,13 +107,33 @@ export const DEFAULT_GITHUB_CONFIG: Readonly<GithubSyncConfig> = Object.freeze({
 const DEFAULT_CONFIG = DEFAULT_GITHUB_CONFIG
 
 /** 合法策略集合（用于校验读取值） */
-const VALID_STRATEGIES: ReadonlySet<SyncStrategy> = new Set<SyncStrategy>([
-  'add-update',
-  'add-only',
-  'update-only',
-  'mirror',
-  'force-overwrite',
-])
+const VALID_STRATEGIES: ReadonlySet<SyncStrategy> = new Set<SyncStrategy>(SYNC_STRATEGIES)
+
+/** 2.6.0 及更早版本首次运行写入 PluginStorage 的官方默认清单路径 */
+const LEGACY_DEFAULT_MANIFEST_PATH = 'data/anime.manifest.json'
+
+/** 官方仓库改名前的名字（合并仓由 Anime 仓改名而来） */
+const LEGACY_OFFICIAL_REPO = 'Bangumi-Archive-Anime-Excel'
+
+/**
+ * 迁移存量「官方默认源」的仓库名与清单路径
+ *
+ * ≤2.6.0 首次读取会把默认 repo/path 持久化到 PluginStorage，只改 DEFAULT_GITHUB_CONFIG
+ * 无法覆盖老用户；旧路径 `data/anime.manifest.json` 在合并仓里已不存在（404）。
+ * 只改官方仓库 + main 分支 + 精确旧默认路径的组合，用户自定义仓库/fork/分支/路径不动。
+ */
+function migrateLegacyDefaultSource(
+  owner: string,
+  repo: string,
+  branch: string,
+  path: string,
+): { repo: string; path: string } {
+  if (owner !== OFFICIAL_OWNER) return { repo, path }
+  if (branch !== DEFAULT_BRANCH) return { repo, path }
+  if (path !== LEGACY_DEFAULT_MANIFEST_PATH) return { repo, path }
+  if (repo !== CURRENT_OFFICIAL_REPO && repo !== LEGACY_OFFICIAL_REPO) return { repo, path }
+  return { repo: CURRENT_OFFICIAL_REPO, path: DEFAULT_CONFIG.path }
+}
 
 /**
  * 类型守卫：判断字符串是否为合法 SyncStrategy
@@ -172,10 +196,23 @@ export function getGithubConfig(): GithubSyncConfig {
     return { ...DEFAULT_CONFIG }
   }
 
+  // 存量官方默认源路径迁移（旧仓库清单路径已 404）
+  const migrated = migrateLegacyDefaultSource(owner, repo, branch, path)
+  if (storage && (migrated.repo !== repo || migrated.path !== path)) {
+    storage.setItem(GITHUB_CONFIG_KEYS.REPO, migrated.repo)
+    storage.setItem(GITHUB_CONFIG_KEYS.PATH, migrated.path)
+    bgmLog(
+      LOG_LEVELS.INFO,
+      `[githubConfig] 存量默认同步源已迁移: ${migrated.repo} / ${migrated.path}`,
+    )
+  }
+  const effectiveRepo = migrated.repo
+  const effectivePath = migrated.path
+
   // gistId 仅在非空时附加到返回值（满足 exactOptionalPropertyTypes: 不能赋 undefined 给可选属性）
   return gistId
-    ? { owner, repo, branch, path, sourceType, gistId }
-    : { owner, repo, branch, path, sourceType }
+    ? { owner, repo: effectiveRepo, branch, path: effectivePath, sourceType, gistId }
+    : { owner, repo: effectiveRepo, branch, path: effectivePath, sourceType }
 }
 
 /**

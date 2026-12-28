@@ -86,6 +86,52 @@ describe('getGithubConfig', () => {
     const config = getGithubConfig()
     expect(config.owner).toBe(DEFAULT_GITHUB_CONFIG.owner)
   })
+
+  it('存量官方旧默认仓库 + 旧清单路径迁移到新合并仓路径并回写存储', () => {
+    const app = createMockApp({
+      github_sync_owner: 'awujiana',
+      github_sync_repo: 'Bangumi-Archive-Anime-Excel',
+      github_sync_branch: 'main',
+      github_sync_path: 'data/anime.manifest.json',
+    })
+    vi.mocked(getApp).mockReturnValue(app)
+    const config = getGithubConfig()
+    expect(config.repo).toBe('Bangumi-Archive-Excel')
+    expect(config.path).toBe('data/anime/anime.manifest.json')
+    expect(app.PluginStorage.getItem('github_sync_repo')).toBe('Bangumi-Archive-Excel')
+    expect(app.PluginStorage.getItem('github_sync_path')).toBe('data/anime/anime.manifest.json')
+  })
+
+  it('存量已是新仓库名但路径仍为旧默认清单路径时也迁移', () => {
+    vi.mocked(getApp).mockReturnValue(
+      createMockApp({
+        github_sync_owner: 'awujiana',
+        github_sync_repo: 'Bangumi-Archive-Excel',
+        github_sync_branch: 'main',
+        github_sync_path: 'data/anime.manifest.json',
+      }),
+    )
+    expect(getGithubConfig().path).toBe('data/anime/anime.manifest.json')
+  })
+
+  it('自定义路径 / 自定义分支 / 非官方仓库均不迁移', () => {
+    const cases = [
+      { owner: 'awujiana', repo: 'Bangumi-Archive-Excel', branch: 'main', path: 'data/my.json' },
+      { owner: 'awujiana', repo: 'Bangumi-Archive-Anime-Excel', branch: 'dev', path: 'data/anime.manifest.json' },
+      { owner: 'someone', repo: 'Bangumi-Archive-Anime-Excel', branch: 'main', path: 'data/anime.manifest.json' },
+    ]
+    for (const item of cases) {
+      vi.mocked(getApp).mockReturnValue(
+        createMockApp({
+          github_sync_owner: item.owner,
+          github_sync_repo: item.repo,
+          github_sync_branch: item.branch,
+          github_sync_path: item.path,
+        }),
+      )
+      expect(getGithubConfig().path).toBe(item.path)
+    }
+  })
 })
 
 describe('setGithubConfig', () => {

@@ -23,10 +23,10 @@ export interface GithubSyncConfig {
     /** 分支名（默认 main） */
     branch: string;
     /**
-     * 文件路径（指向**分片清单** `data/anime.manifest.json`）
+     * 文件路径（指向**分片清单** `data/anime/anime.manifest.json`）
      *
      * 2026-09-18 起数据文件改为分片：插件按用户表头只下载需要的分片
-     * （`data/anime.<shard>.jsonlines.gz`），Excel 实际用到的 28 列压完仅
+     * （`data/anime/anime.<shard>.jsonlines.gz`），Excel 实际用到的 28 列压完仅
      * 3.42 MiB（相对旧单片 −83.6%）。旧单片路径不再支持。
      */
     path: string;
@@ -48,11 +48,6 @@ export interface GithubSyncConfig {
      */
     gistId?: string | undefined;
 }
-/**
- * 预设默认仓库配置
- * 用户首次打开面板时自动填充此值，无需手动输入。
- * 如需修改可直接在面板覆盖。
- */
 export declare const DEFAULT_GITHUB_CONFIG: Readonly<GithubSyncConfig>;
 /**
  * 读取 GitHub 仓库配置

@@ -9,6 +9,7 @@
 import { LOG_LEVELS } from '../core/constants.js';
 import { BGM_EVENTS, eventBus } from '../tools/events.js';
 import { bgmLog, getApp } from '../tools/util/index.js';
+import { SYNC_STRATEGIES } from './github-sync-diff.js';
 /** 合法同步源类型集合（用于校验读取值） */
 const VALID_SOURCE_TYPES = new Set([
     'github',
@@ -37,9 +38,11 @@ const DEFAULT_STRATEGY = 'add-update';
  * 用户首次打开面板时自动填充此值，无需手动输入。
  * 如需修改可直接在面板覆盖。
  */
+const OFFICIAL_OWNER = 'awujiana';
+const CURRENT_OFFICIAL_REPO = 'Bangumi-Archive-Excel';
 export const DEFAULT_GITHUB_CONFIG = Object.freeze({
-    owner: 'awujiana',
-    repo: 'Bangumi-Archive-Excel',
+    owner: OFFICIAL_OWNER,
+    repo: CURRENT_OFFICIAL_REPO,
     branch: 'main',
     path: 'data/anime/anime.manifest.json',
     sourceType: 'github',
@@ -47,13 +50,29 @@ export const DEFAULT_GITHUB_CONFIG = Object.freeze({
 // 内部引用（保持向后兼容）
 const DEFAULT_CONFIG = DEFAULT_GITHUB_CONFIG;
 /** 合法策略集合（用于校验读取值） */
-const VALID_STRATEGIES = new Set([
-    'add-update',
-    'add-only',
-    'update-only',
-    'mirror',
-    'force-overwrite',
-]);
+const VALID_STRATEGIES = new Set(SYNC_STRATEGIES);
+/** 2.6.0 及更早版本首次运行写入 PluginStorage 的官方默认清单路径 */
+const LEGACY_DEFAULT_MANIFEST_PATH = 'data/anime.manifest.json';
+/** 官方仓库改名前的名字（合并仓由 Anime 仓改名而来） */
+const LEGACY_OFFICIAL_REPO = 'Bangumi-Archive-Anime-Excel';
+/**
+ * 迁移存量「官方默认源」的仓库名与清单路径
+ *
+ * ≤2.6.0 首次读取会把默认 repo/path 持久化到 PluginStorage，只改 DEFAULT_GITHUB_CONFIG
+ * 无法覆盖老用户；旧路径 `data/anime.manifest.json` 在合并仓里已不存在（404）。
+ * 只改官方仓库 + main 分支 + 精确旧默认路径的组合，用户自定义仓库/fork/分支/路径不动。
+ */
+function migrateLegacyDefaultSource(owner, repo, branch, path) {
+    if (owner !== OFFICIAL_OWNER)
+        return { repo, path };
+    if (branch !== DEFAULT_BRANCH)
+        return { repo, path };
+    if (path !== LEGACY_DEFAULT_MANIFEST_PATH)
+        return { repo, path };
+    if (repo !== CURRENT_OFFICIAL_REPO && repo !== LEGACY_OFFICIAL_REPO)
+        return { repo, path };
+    return { repo: CURRENT_OFFICIAL_REPO, path: DEFAULT_CONFIG.path };
+}
 /**
  * 类型守卫：判断字符串是否为合法 SyncStrategy
  */
@@ -107,10 +126,19 @@ export function getGithubConfig() {
         }
         return { ...DEFAULT_CONFIG };
     }
+    // 存量官方默认源路径迁移（旧仓库清单路径已 404）
+    const migrated = migrateLegacyDefaultSource(owner, repo, branch, path);
+    if (storage && (migrated.repo !== repo || migrated.path !== path)) {
+        storage.setItem(GITHUB_CONFIG_KEYS.REPO, migrated.repo);
+        storage.setItem(GITHUB_CONFIG_KEYS.PATH, migrated.path);
+        bgmLog(LOG_LEVELS.INFO, `[githubConfig] 存量默认同步源已迁移: ${migrated.repo} / ${migrated.path}`);
+    }
+    const effectiveRepo = migrated.repo;
+    const effectivePath = migrated.path;
     // gistId 仅在非空时附加到返回值（满足 exactOptionalPropertyTypes: 不能赋 undefined 给可选属性）
     return gistId
-        ? { owner, repo, branch, path, sourceType, gistId }
-        : { owner, repo, branch, path, sourceType };
+        ? { owner, repo: effectiveRepo, branch, path: effectivePath, sourceType, gistId }
+        : { owner, repo: effectiveRepo, branch, path: effectivePath, sourceType };
 }
 /**
  * 保存 GitHub 仓库配置

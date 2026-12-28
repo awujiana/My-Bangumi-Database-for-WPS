@@ -74,7 +74,7 @@ export const fetchGiteeText = createRawTextFetcher({
   messages: {
     notFound: (url) =>
       `文件不存在（404）：${url}，请检查 owner/repo/branch/path 配置` +
-      `（分片数据路径应为 data/anime.manifest.json）`,
+      `（分片清单路径，默认 data/anime/anime.manifest.json）`,
     forbidden: (url) => `访问被拒（403）：${url}，可能是私有仓库或触发 Gitee 限流`,
   },
 })
