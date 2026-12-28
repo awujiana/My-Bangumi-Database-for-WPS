@@ -11,7 +11,7 @@ export default {
   "name": "Simplified Chinese",
   "nativeName": "简体中文",
   "version": "2.6.0",
-  "updatedAt": "2026-12-28T12:55",
+  "updatedAt": "2026-12-28T14:05",
   "messages": {
     "ribbon.pluginGroup": "插件",
     "ribbon.buttonOpenPluginMarket": "插件市场",
@@ -1110,6 +1110,7 @@ export default {
     "conditionalFormat.table.notRebuildableTag": "不可重建",
     "conditionalFormat.table.stopHiddenHint": "当前 WPS 未暴露该属性，无法修改",
     "conditionalFormat.table.stopHint": "勾选后：本条命中就不再评估后续规则",
+    "conditionalFormat.table.stopAria": "第 {index} 条规则：为真则停",
     "conditionalFormat.table.editTitle": "编辑这条规则（范围 / 公式 / 颜色）",
     "conditionalFormat.table.duplicateTitle": "复制成一条新规则（同公式同格式，可换范围）",
     "conditionalFormat.table.selectAllHint": "全选 / 取消全选（当前页）",

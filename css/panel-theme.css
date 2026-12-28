@@ -122,6 +122,7 @@ body {
   min-width: 0;
 }
 .brand-title {
+  margin: 0;
   font-size: var(--fs-display);
   font-weight: 700;
   color: var(--text-1);

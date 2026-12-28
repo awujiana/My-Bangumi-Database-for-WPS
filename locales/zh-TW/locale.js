@@ -11,7 +11,7 @@ export default {
   "name": "Traditional Chinese",
   "nativeName": "繁體中文",
   "version": "2.6.0",
-  "updatedAt": "2026-12-28T12:55",
+  "updatedAt": "2026-12-28T14:05",
   "messages": {
     "ribbon.pluginGroup": "外掛",
     "ribbon.buttonOpenPluginMarket": "外掛市集",
@@ -1110,6 +1110,7 @@ export default {
     "conditionalFormat.table.notRebuildableTag": "不可重建",
     "conditionalFormat.table.stopHiddenHint": "目前 WPS 未暴露該屬性，無法修改",
     "conditionalFormat.table.stopHint": "勾選後：本條命中就不再評估後續規則",
+    "conditionalFormat.table.stopAria": "第 {index} 條規則：若為真則停",
     "conditionalFormat.table.editTitle": "編輯這條規則（範圍 / 公式 / 顏色）",
     "conditionalFormat.table.duplicateTitle": "複製成一條新規則（同公式同格式，可換範圍）",
     "conditionalFormat.table.selectAllHint": "全選 / 取消全選（目前頁）",

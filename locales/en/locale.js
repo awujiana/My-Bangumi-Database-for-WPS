@@ -16,7 +16,7 @@ export default {
   "name": "English",
   "nativeName": "English",
   "version": "2.6.0",
-  "updatedAt": "2026-12-28T12:55",
+  "updatedAt": "2026-12-28T14:05",
   "messages": {
     "ribbon.pluginGroup": "Plugins",
     "ribbon.buttonOpenPluginMarket": "Plugin market",
@@ -1144,6 +1144,7 @@ export default {
     "conditionalFormat.table.notRebuildableTag": "not rebuildable",
     "conditionalFormat.table.stopHiddenHint": "This WPS build does not expose the property, so it cannot be changed",
     "conditionalFormat.table.stopHint": "When ticked: once this rule matches, later rules are not evaluated",
+    "conditionalFormat.table.stopAria": "Rule {index}: stop if true",
     "conditionalFormat.table.editTitle": "Edit this rule (range / formula / color)",
     "conditionalFormat.table.duplicateTitle": "Copy into a new rule (same formula and format, range can change)",
     "conditionalFormat.table.selectAllHint": "Select / deselect all (current page)",

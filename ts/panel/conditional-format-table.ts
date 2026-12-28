@@ -364,7 +364,7 @@ export function buildForeignRuleRowHtml(row: ForeignRuleRow): string {
         <span class="conditional-format-col-range conditional-format-cell-editable" data-action="edit-range" title="${escapeHtml(row.range)}">${escapeHtml(row.range)}</span>
         <code class="conditional-format-col-formula conditional-format-cell-editable" data-action="edit-formula" title="${escapeHtml(row.formula)}">${escapeHtml(formulaPreview)}</code>
         <label class="conditional-format-col-stop" title="${isHiddenStop ? tOr('conditionalFormat.table.stopHiddenHint', '当前 WPS 未暴露该属性，无法修改') : tOr('conditionalFormat.table.stopHint', '勾选后：本条命中就不再评估后续规则')}">
-          <input type="checkbox" data-action="stop" ${row.stopIfTrue === true ? 'checked' : ''} ${isHiddenStop ? 'disabled' : ''} />
+          <input type="checkbox" data-action="stop" aria-label="${tOr('conditionalFormat.table.stopAria', '第 {index} 条规则：为真则停', { index: row.index })}" ${row.stopIfTrue === true ? 'checked' : ''} ${isHiddenStop ? 'disabled' : ''} />
         </label>
         <span class="conditional-format-col-actions">
           <button type="button" data-action="edit" title="${tOr('conditionalFormat.table.editTitle', '编辑这条规则（范围 / 公式 / 颜色）')}">✎</button>

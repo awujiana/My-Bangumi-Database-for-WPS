@@ -25,8 +25,10 @@
       <header class="topbar">
         <div class="brand">
           <div class="brand-text">
-            <span class="brand-title" data-i18n="dc.header.title">📊 数据中心</span>
-            <span class="brand-sub" data-i18n="dc.header.subtitle">更新对比 · 打卡统计 · 喜好推荐 · 在线搜索</span>
+            <h1 class="brand-title" data-i18n="dc.header.title">📊 数据中心</h1>
+            <span class="brand-sub" data-i18n="dc.header.subtitle"
+              >更新对比 · 打卡统计 · 喜好推荐 · 在线搜索</span
+            >
           </div>
         </div>
         <div class="topbar-actions">
@@ -41,11 +43,17 @@
         <section class="dc-card">
           <div class="dc-section-head">
             <h2 class="dc-section-title" data-i18n="dc.update.title">数据更新</h2>
-            <button id="dcCheckUpdateButton" class="bgm-btn small primary" data-action="dc-check-update">
+            <button
+              id="dcCheckUpdateButton"
+              class="bgm-btn small primary"
+              data-action="dc-check-update"
+            >
               <span data-i18n="dc.update.check">检查更新</span>
             </button>
           </div>
-          <p id="dcUpdateStatus" class="dc-hint" data-i18n="dc.update.hint">检查线上数据源是否有更新，并与上次记录对比。</p>
+          <p id="dcUpdateStatus" class="dc-hint" data-i18n="dc.update.hint">
+            检查线上数据源是否有更新，并与上次记录对比。
+          </p>
           <div id="dcUpdateDiff" class="dc-update-diff"></div>
         </section>
 
@@ -76,14 +84,18 @@
             <h2 class="dc-section-title" data-i18n="dc.recommend.title">为你推荐</h2>
             <span id="dcRecommendCount" class="dc-count"></span>
           </div>
-          <p id="dcRecommendHint" class="dc-hint" data-i18n="dc.recommend.hint">根据你看过的条目标签推荐。</p>
+          <p id="dcRecommendHint" class="dc-hint" data-i18n="dc.recommend.hint">
+            根据你看过的条目标签推荐。
+          </p>
           <div id="dcRecommendList" class="dc-recommend-list"></div>
         </section>
 
         <!-- 在线搜索 -->
         <section class="dc-card">
           <h2 class="dc-section-title" data-i18n="dc.search.title">在线搜索</h2>
-          <p class="dc-hint" data-i18n="dc.search.hint">全部选填，但至少填一项。可搜本地库与 Bangumi 的动漫 / 电视剧 / 电影。</p>
+          <p class="dc-hint" data-i18n="dc.search.hint">
+            全部选填，但至少填一项。可搜本地库与 Bangumi 的动漫 / 电视剧 / 电影。
+          </p>
           <div class="dc-search-form">
             <label class="dc-field">
               <span data-i18n="dc.search.keyword">关键词</span>
@@ -117,8 +129,13 @@
             <button id="dcSearchButton" class="bgm-btn small primary" data-action="dc-search">
               <span data-i18n="dc.search.do">搜索</span>
             </button>
-            <button id="dcWriteSheetButton" class="bgm-btn small" data-action="dc-write-sheet"
-              data-i18n-title="dc.write.title" title="把当前搜索结果写入工作簿的「搜索结果」表（覆盖旧数据）">
+            <button
+              id="dcWriteSheetButton"
+              class="bgm-btn small"
+              data-action="dc-write-sheet"
+              data-i18n-title="dc.write.title"
+              title="把当前搜索结果写入工作簿的「搜索结果」表（覆盖旧数据）"
+            >
               <span data-i18n="dc.write.button">写入 Excel</span>
             </button>
           </div>

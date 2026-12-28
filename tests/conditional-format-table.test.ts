@@ -137,6 +137,11 @@ describe('buildForeignRuleRowHtml', () => {
     expect(unknown).toMatch(/data-action="stop"[^>]*disabled/)
   })
 
+  it('StopIfTrue 复选框带可读 aria-label（含规则序号）', () => {
+    const html = buildForeignRuleRowHtml({ ...baseRow, index: 7, stopIfTrue: false })
+    expect(html).toMatch(/data-action="stop" aria-label="[^"]*7[^"]*"/)
+  })
+
   it('超长公式截断显示，但 title 保留全量', () => {
     const long = `=${'A'.repeat(120)}`
     const html = buildForeignRuleRowHtml({ ...baseRow, formula: long })

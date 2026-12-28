@@ -134,15 +134,24 @@
 
 | 批次                           | 覆盖 Finding                                  | 验证方式                                                                                    | 状态   |
 | ------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------- | ------ |
-| 第 1 批：门禁恢复与产物同步    | H4、M1（`CHANGELOG.md`）                      | eslint 改动文件、`npm run build:ts`、核对 `SYNC_STRATEGIES` 进 `dist-ts`、本地提交          | 待执行 |
-| 第 2 批：配置迁移、模板与 i18n | H1、H2、H3、M5、M2（`VALID_STRATEGIES` 同源） | 新增/更新 vitest 用例、三语 `updatedAt` bump + `npm run i18n:index`、`check:i18n`、本地提交 | 待执行 |
-| 第 3 批：分片数据完整性        | C1、M3（草案勘误）                            | 新增坏行拒收/错 `sid`/`recordCount` 单测与复现脚本回归、相关 vitest、本地提交               | 待执行 |
-| 第 4 批：无障碍与收尾项        | L1、L2、M4、`bgm-web` 路径核对                | DOM/纯逻辑 Node 脚本验证 `bgm-web`、vitest 相关用例、全量 `npm run gate`、本地提交          | 待执行 |
+| 第 1 批：门禁恢复与产物同步    | H4、M1（`CHANGELOG.md`）                      | eslint 改动文件、`npm run build:ts`、核对 `SYNC_STRATEGIES` 进 `dist-ts`、本地提交          | 已完成（`603cec7`） |
+| 第 2 批：配置迁移、模板与 i18n | H1、H2、H3、M5、M2（`VALID_STRATEGIES` 同源） | 新增/更新 vitest 用例、三语 `updatedAt` bump + `npm run i18n:index`、`check:i18n`、本地提交 | 已完成（`c25c1f7`） |
+| 第 3 批：分片数据完整性        | C1、M3（草案勘误）                            | 新增坏行拒收/错 `sid`/`recordCount` 单测与复现脚本回归、相关 vitest、本地提交               | 已完成（`f60bf01`） |
+| 第 4 批：无障碍与收尾项        | L1、L2、M4、`bgm-web` 路径核对                | DOM/纯逻辑 Node 脚本验证 `bgm-web`、vitest 相关用例、全量 `npm run gate`、本地提交          | 已完成（本地已提交，见下方序列） |
+
+### 执行补充记录
+
+- **提交序列（均只在本地 `main`，未推送远端）**：评审文档 `4de1f16` → 第 1 批 `603cec7` → 第 2 批 `c25c1f7` → 第 3 批 `f60bf01` → 第 4 批（`git log` 中紧随 `f60bf01` 之后、含本跟踪表收尾的提交）。
+- **`bgm-web/`（不在任何 git 仓库内，未伪造提交）**：修改前原始备份存于 `%TEMP%\bgm-web-prefill-backup\`（批次 1–2 前备份）。各批改动：
+  - 批次 2：`js/state.js`（`DEFAULT_SETTINGS` 改新仓库新路径 + `migrateLegacyDefaultSettings` 迁移官方旧默认清单路径）、`js/main.js`（设置表单兜底路径更新）；Node mock `localStorage` 验证默认/迁移/自定义三场景通过。
+  - 批次 3：`js/sync.js`（`parseShardText` 坏行/列数不符抛错、`joinShards` 同行 `sid` 一致性、`runSync` 表头判空与 `recordCount` 核对）；Node gzip 夹具 + mock `fetch` 4 场景全部通过。
+  - 批次 4：`js/state.js`（`saveNow` 捕获配额错误更新 `#storage-hint` 警示并返回布尔，恢复后还原）、`js/grid.js`（分页切片默认每页 200 行、可选 100/200/500/1000，保持 `data-row`/`data-r`/`data-del-row` 为全表绝对行索引；单元格/表头输入框与删除按钮补 `aria-label`；`+ 行` 自动跳末页）、`js/sync.js`（同步结束显式 `emit()` + `saveNow()`，`if (value === '') continue` 仅在 `fill` 模式生效，`overwrite` 允许远端空值清空本地旧值）、`index.html`（补分页容器 `#grid-pager` 与最小 CSP `<meta>`）、`css/app.css`（`.grid-pager` 样式）。全部经 Node stub DOM/localStorage/fetch 脚本验证通过。
+- **`文档/数据分片拆分方案-formatVersion2.md`（未跟踪文件，保持未跟踪）**：M3 勘误已落盘（正整数版本约束、`shardFiles` 去 `!` 非空断言、`joinShardRows` 同行 `sid` 预检说明、§6.2 补 `parseShardText` 返回 `null` 判空与逐 part 表头对清单比对、`recordCount` 由 `loadEntriesFromPath` 核对而非 `joinShardRows`、坏行不再静默跳过的边界说明、§8/§10 关于 `bytes` 为压缩字节数需在 `arrayBuffer` 阶段比对的说明）。
 
 ### 未纳入本次代码改动的说明
 
-- **`bgm-web` 表格虚拟滚动/复杂分页**：若涉及交互重构超出最小改动原则，采用简单分页或窗口渲染的最小实现并在执行后补记具体方案。
-- **`bgm-web/index.html` CSP**：需确认 `vendor/xlsx.full.min.js` 与内联脚本是否含 `eval`/内联事件，若与现有代码冲突则记录原因不强上。
+- **`bgm-web` 表格复杂虚拟滚动/筛选分页联动**：采用简单分页最小实现（绝对行索引不变，`highlight.js` 按 `data-r` 读取 `sheet.rows[r]` 天然兼容）；筛选结果计数在启用分页时统计当前已渲染页可见行，未重构全局筛选索引（避免扩大交互改动面）。
+- **`bgm-web/index.html` CSP**：已核实页面无内联 `<script>`、无 `onclick=`/`onchange=` 内联事件，`vendor/xlsx.full.min.js` 不含 `eval(`/`new Function(`，网络请求仅访问 `https://raw.githubusercontent.com`，因此已加入最小 CSP（`script-src 'self'`、`object-src 'none'`、`connect-src` 白名单仅 raw CDN，`style-src` 保留 `'unsafe-inline'` 以兼容内联空态样式）。若未来在本地 `file://` 下直接双击打开，浏览器本身对 ESM 的 CORS 限制仍需用本地 HTTP 静态服务器访问（与本次改动无关）。
 
 ---
 

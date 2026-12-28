@@ -16,6 +16,7 @@
 - 分片说明与同步报错文案：三语 `shardHint` / `shardFormatHint` 与界面静态兜底文案中的连接键由 `subjectId` 更正为线上实际的 `sid`（说明同步时映射为 `subjectId`），修正「SID 只在 base 片里」的误述并统一新清单路径（语言包已 bump `updatedAt` 并重建索引）。
 - 代码整洁：`github-config.ts` 的 `VALID_STRATEGIES` 改为复用 `SYNC_STRATEGIES`，消除策略取值重复定义。
 - 分片数据完整性：`parseShardText` 遇到非法 JSON 或列数与表头不符的数据行改为直接抛错（带分片名与行号），不再静默跳行导致跨片行号错位；`joinShardRows` 新增各分片同一行 `sid` 一致性预检（最多报告 5 条差异明细）；`loadEntriesFromPath` 新增拼接条数与清单 `recordCount` 核对；`parseShardManifest` 要求 `formatVersion` 为 `>= 1` 的安全整数。同步补 `shard-fetch` / `shard-manifest` 单测并修正 `local-file-sync` / `gitee-sync` / `gitlab-sync` 测试夹具的 `recordCount` 参数。
+- 无障碍与标题层级：条件格式规则表的「为真则停」复选框补充带规则序号的 `aria-label`（新增三语 key `conditionalFormat.table.stopAria` 并 bump `updatedAt`、重建索引）；各面板页品牌主标题由 `<span class="brand-title">` 改为 `<h1 class="brand-title">`，`panel-theme.css` 为 `.brand-title` 补 `margin: 0` 保持视觉一致（已跑真浏览器 `audit:layout` 9 页 × 500/400px 全部无异常）。
 
 ## [2.6.0] - 2026-11-23
 
