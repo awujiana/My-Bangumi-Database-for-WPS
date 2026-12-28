@@ -146,7 +146,7 @@
   - 批次 2：`js/state.js`（`DEFAULT_SETTINGS` 改新仓库新路径 + `migrateLegacyDefaultSettings` 迁移官方旧默认清单路径）、`js/main.js`（设置表单兜底路径更新）；Node mock `localStorage` 验证默认/迁移/自定义三场景通过。
   - 批次 3：`js/sync.js`（`parseShardText` 坏行/列数不符抛错、`joinShards` 同行 `sid` 一致性、`runSync` 表头判空与 `recordCount` 核对）；Node gzip 夹具 + mock `fetch` 4 场景全部通过。
   - 批次 4：`js/state.js`（`saveNow` 捕获配额错误更新 `#storage-hint` 警示并返回布尔，恢复后还原）、`js/grid.js`（分页切片默认每页 200 行、可选 100/200/500/1000，保持 `data-row`/`data-r`/`data-del-row` 为全表绝对行索引；单元格/表头输入框与删除按钮补 `aria-label`；`+ 行` 自动跳末页）、`js/sync.js`（同步结束显式 `emit()` + `saveNow()`，`if (value === '') continue` 仅在 `fill` 模式生效，`overwrite` 允许远端空值清空本地旧值）、`index.html`（补分页容器 `#grid-pager` 与最小 CSP `<meta>`）、`css/app.css`（`.grid-pager` 样式）。全部经 Node stub DOM/localStorage/fetch 脚本验证通过。
-- **`文档/数据分片拆分方案-formatVersion2.md`（未跟踪文件，保持未跟踪）**：M3 勘误已落盘（正整数版本约束、`shardFiles` 去 `!` 非空断言、`joinShardRows` 同行 `sid` 预检说明、§6.2 补 `parseShardText` 返回 `null` 判空与逐 part 表头对清单比对、`recordCount` 由 `loadEntriesFromPath` 核对而非 `joinShardRows`、坏行不再静默跳过的边界说明、§8/§10 关于 `bytes` 为压缩字节数需在 `arrayBuffer` 阶段比对的说明）。
+- **`文档/数据分片拆分方案-formatVersion2.md`**：M3 勘误已落盘（正整数版本约束、`shardFiles` 去 `!` 非空断言、`joinShardRows` 同行 `sid` 预检说明、§6.2 补 `parseShardText` 返回 `null` 判空与逐 part 表头对清单比对、`recordCount` 由 `loadEntriesFromPath` 核对而非 `joinShardRows`、坏行不再静默跳过的边界说明、§8/§10 关于 `bytes` 为压缩字节数需在 `arrayBuffer` 阶段比对的说明）；已随文档更新一并纳入版本控制。
 
 ### 未纳入本次代码改动的说明
 

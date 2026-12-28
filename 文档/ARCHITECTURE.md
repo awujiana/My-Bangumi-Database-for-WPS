@@ -1,6 +1,6 @@
 ﻿# Bangumi WPS Excel 加载项 - 架构与项目知识文档
 
-> 版本: 3.24 | 更新日期: 2026-10-24
+> 版本: 3.25 | 更新日期: 2026-12-28
 
 ---
 
@@ -36,6 +36,7 @@
 | v3.22 | 2026-10-24 | **性能审计 P1/P3 实施**：① P1 删除阶段连续行合并——`remote-sync-apply.ts` 新纯函数 `groupContiguousDeleteRuns(items, rowOf)`（降序删除项按行号连续分组；散乱行各自成组与旧行为逐字一致），每组一次 `Range("max:min").Delete()`；失败回退组内逐行；undo/记录/明细逐行记（顺序不变）；取消检查在 run 边界；`buildRemovalSnapshot` 删前矩形读不变。`tests/remote-sync-apply.test.ts` 8 例回归（4 纯函数 + 4 假工作表集成，钉「连续 3 行只一次 Range("30:28").Delete()」「批量失败回退」「undo 降序」「取消零删除」）。⚠️ COM 写入行为变更，真机验证后再上线。② P3：`shard-manifest.ts` `mergeRowAt` 的 `.at()`→下标（62 万次调用）；`parseShardText` 的 slice 经评估保持原样（亚毫秒级，不值得对抗 no-continue/no-for-loop）。《性能审计报告》§4/§7 同步为已实施 |
 | v3.23 | 2026-10-24 | **COM 韧性两条**（真机缺陷）：① `sheet-list.ts` `collectSheets` 整段 try/catch（抛错返回已枚举部分 + WARN）——此前 `Workbooks.Count/Item` 零防护，桥未就绪时异常顺着 `reloadSheets → initializeConditionalFormatPage` 把**事件绑定段**一起炸掉（下拉不能点击不能选中的本因）；② 条件格式页 init 重排：**绑定先装、宿主读取后置**（`populateFromHost()` 兜底 + toast + 空态渲染），`isSheetLocked` 存储读取加兜底。③ 浮动窗几何持久化：`detachable-panel.ts` 几何落 `localStorage`（`bgm:panelGeo:<id>`，同步零 COM、跨 pane 重载存活；不用 PluginStorage 因它是 COM 且宿主隔离），恢复时 `clampPosition` 钳当前视口；「首次打开」判定改动态看「内存 + 落盘」（只看内存会让 pane 重载后误判首次 → 居中覆盖恢复的位置，即「还原位置」本因）；坏数据回默认位、存储不可用静默降级、测试复位一并清持久化键。测试：sheet-list 5 例 + 页面韧性 1 例 + 几何持久化 1 例 |
 | v3.24 | 2026-10-24 | **配置轮询合并**（真机：原生下拉卡顿）：新增 `ts/tools/config-poll.ts`——主题 / 导航模式 / 导航顺序 / 模块折叠四处各自 2s 定时器（合计 5 次 PluginStorage 读 / 2s、每 400ms 一次跨进程停顿）合并为**单定时器 + 键去重 + 单任务读完**；空闲 3s、命中变化后 600ms 快拍 4s；`visibilityState === hidden` 跳过；**select 交互让路**（最近 pointerdown/focusin 或焦点在 select 上时跳过该拍，焦点态最多 10s）；`startThemeSync`/`startNavModeSync`/`startNavOrderSync` 改返回退订函数（不再各挂 beforeunload）。测试：config-poll 7 例 + 四个既有同步测试按新节奏更新（109 例） |
+| v3.25 | 2026-12-28 | **多技能代码评审修复（4 批，本地提交）**：① 配置导入移除冗余二次校验；② `getGithubConfig` 新增 `migrateLegacyDefaultSource` 定向迁移存量官方默认旧仓库/旧清单路径并回写存储，`pickTemplateAsset` 优先挑 `type2`（动漫）模板，三语 `shardHint`/`shardFormatHint` 与静态 HTML 将连接键更正为 `sid`；③ 分片完整性：`parseShardText` 坏行抛错（带分片名与 1-based 非空行号，不再静默跳行）、`joinShardRows` 同行 `sid` 一致性预检（最多 5 条明细）、`loadEntriesFromPath` 核对 `manifest.recordCount`、`parseShardManifest` 要求 `formatVersion` 为 `>=1` 安全整数（`bgm-web/js/sync.js` 同步修复）；④ 无障碍：条件格式 `stop` 复选框补 `stopAria`（三语 key 2076）、9 个面板页 `.brand-title` 由 `<span>` 改为 `<h1>` 并补 `margin:0`。`bgm-web` 另加配额失败 `#storage-hint` 告警、简单分页（默认 200 行/页、保持绝对行索引）、同步收尾 `emit()+saveNow()` 与 `overwrite` 空值语义、最小 CSP；草案 `文档/数据分片拆分方案-formatVersion2.md` 同步勘误并入库。全量 `npm run gate` 绿（199 文件 / 5843 用例） |
 
 ## 一、架构概览
 
@@ -314,7 +315,8 @@ ts/index.ts (thin barrel — 仅 re-export)
 #### `github-config.ts` — 配置存储中心
 
 - **PluginStorage 键清单**（详见第三章）
-- **默认配置**: `DEFAULT_GITHUB_CONFIG = { owner: 'awujiana', repo: 'Bangumi-Archive-Anime-Excel', branch: 'main', path: 'data/anime.manifest.json', sourceType: 'github' }`（`path` 指向**分片清单**，不是数据文件本身）
+- **默认配置**: `DEFAULT_GITHUB_CONFIG = { owner: 'awujiana', repo: 'Bangumi-Archive-Excel', branch: 'main', path: 'data/anime/anime.manifest.json', sourceType: 'github' }`（`path` 指向**分片清单**，不是数据文件本身）
+- **存量官方默认迁移**（`migrateLegacyDefaultSource`）: 读取配置时，仅当 `owner === 'awujiana'`、`branch === 'main'`、`path === 'data/anime.manifest.json'` 且 `repo` 为新旧官方仓库名（`Bangumi-Archive-Excel` / `Bangumi-Archive-Anime-Excel`）时，改写为新仓库 + 新清单路径并回写 PluginStorage；自定义仓库/fork/分支/路径保持不变
 - **同步策略** (`SyncStrategy`): 'add-update' | 'add-only' | 'update-only' | 'mirror' | 'force-overwrite'
 - **同步源类型** (`SyncSourceType`): 'github' | 'gitlab' | 'gitee' | 'local' | 'gist'
 - **配置完整性校验**: `isGithubConfigComplete()` 检查 owner/repo/path 非空
@@ -401,14 +403,16 @@ ts/index.ts (thin barrel — 仅 re-export)
   与 `local-file-sync.ts`（本地 `.jsonlines.gz` 同样可读）
 - **不支持 gzip 的源**: `gist-sync.ts` 走 Gist REST API 的 `files[*].content` 文本字段，
   GitHub 对二进制文件会省略 content，故 Gist 源只能读明文 JSONL
-- **旧配置自愈**: `github-config.ts` 的 `LEGACY_PATH_MIGRATIONS` 在读取配置时把历史的
-  `data/bangumi.jsonlines` 与 `data/bangumi.jsonlines.gz` 都改写为 `data/anime.manifest.json`，避免老配置 404。
-  **旧单片本身已不再兼容**：路径不是 `.json` 时 `shard-fetch.loadEntriesFromPath` 直接给出明确报错。
+- **旧配置自愈**: 存量「官方默认源」由 `github-config.ts` 的 `migrateLegacyDefaultSource` 在读取配置时把
+  `awujiana` + 新旧官方仓库 + `main` + `data/anime.manifest.json` 的旧组合改写为新仓库 `Bangumi-Archive-Excel` 与
+  `data/anime/anime.manifest.json`（并回写存储），避免老用户请求已 404 的旧清单。
+  **旧单片已不再兼容**：`data/bangumi.jsonlines` / `data/bangumi.jsonlines.gz` 不再自动改写，路径不是 `.json` 时
+  `shard-fetch.loadEntriesFromPath` 直接给出明确报错（提示默认应为 `data/anime/anime.manifest.json`）。
 
 #### `shard-manifest.ts` — 清单解析 / 选片 / 拼接（纯函数）
 
 - **零项目依赖**（只用 `github-sync-diff.ts` 的类型与映射表），可在 Node 测试环境直接运行
-- **`parseShardManifest()`**: 解析 `anime.manifest.json`；结构非法/版本不认识/无分片一律返回 `null`，不抛异常
+- **`parseShardManifest()`**: 解析 `anime.manifest.json`；结构非法/版本不认识/无分片一律返回 `null`，不抛异常；`formatVersion` 要求为安全整数且 `1 <= version <= SUPPORTED_FORMAT_VERSION`（拒绝 `0`/负数/小数）
 - **`isManifestPath()`**: 只做前置校验（认 `.json` 结尾）—— 指向旧单片时直接给明确报错，而不是拿二进制去 `JSON.parse`
 - **`resolveSiblingPath()`**: 清单里的 `file` 只写文件名，按**清单所在目录**拼出仓库内路径（`data/` 改名不用改插件）
 - **`selectShards(manifest, neededFields?, manual?)`**: 选片规则 ——
@@ -418,14 +422,14 @@ ts/index.ts (thin barrel — 仅 re-export)
   否则每片都含 `sid`，任何非空 `neededFields` 都会把全部片选中，选片彻底失效
 - **`neededFieldsForColumns()`**: 按 `EXTENDED_FIELD_MAP` + 列名别名反查需要的字段；
   另补 `话数`（写「集数」列）与 `meta_tags`（写「标签/分级」列），它们不在映射表里
-- **`parseShardText()` / `joinShardRows()`**: 单片解析与按行拼接；拼接时校验行数一致、除 `sid` 外字段不重复、每行长度与表头一致
+- **`parseShardText()` / `joinShardRows()`**: 单片解析与按行拼接；`parseShardText` 对非数组行或列数与表头不符的行**直接抛错**（带分片名与 1-based 非空行号，禁止静默跳行造成跨片错位）；`joinShardRows` 校验各片行数一致、除 `sid` 外字段不重复、**同一行各片 `sid` 必须一致**（不一致收集最多 5 条明细后返回 `{ errors }`）
 
 #### `shard-fetch.ts` — 分片下载编排
 
 - **`loadEntriesFromPath({ path, fetchText, neededFields, manualShards, signal, logTag })`**:
-  清单 → 选片 → 逐片取文本 → 拼接 → 校验 `sid`，返回 `{ entries, shards, updatedAt }`
+  清单 → 选片 → 逐片取文本 → 拼接 → **核对拼接条数等于 `manifest.recordCount`** → 校验 `sid`，返回 `{ entries, shards, updatedAt }`
 - **四个同步源共用本模块**，只替换 `fetchText(仓库内相对路径)` 回调（`github-sync` / `gitee-sync` / `gitlab-sync` / `local-file-sync`）
-- **失败面全部包成可读错误**：路径不是清单 / 清单读取失败 / 清单格式非法 / 某片读取失败 / 分片表头非法 / 拼接失败 / 拼接后无合法记录
+- **失败面全部包成可读错误**：路径不是清单 / 清单读取失败 / 清单格式非法 / 某片读取失败 / 分片表头非法 / 分片数据非法（坏行/列数不符） / 拼接失败（行数不等、字段重复、同行 `sid` 不一致） / 拼接行数与 `recordCount` 不符 / 拼接后无合法记录
 - **`collectNeededFieldsFromSheet()`**: 读当前表头推导字段，**只读**（不调 `ensureSheetHeaders` ——
   下载阶段动表会闪烁且失败留副作用）；读不到工作表或读不到任何列时返回 `undefined`，调用方按**全量下载**处理
   （空表本来就要写全部标准列，全量下载正是正确行为）
@@ -865,9 +869,9 @@ if (range !== null && oldArray.length < colCount) {
 | 键名                      | 类型   | 默认值                          | 说明                                            |
 | ------------------------- | ------ | ------------------------------- | ----------------------------------------------- |
 | `github_sync_owner`       | string | `'awujiana'`                    | GitHub 仓库所有者                               |
-| `github_sync_repo`        | string | `'Bangumi-Archive-Anime-Excel'` | GitHub 仓库名                                   |
+| `github_sync_repo`        | string | `'Bangumi-Archive-Excel'`       | GitHub 仓库名（合并仓）                         |
 | `github_sync_branch`      | string | `'main'`                        | 分支名                                          |
-| `github_sync_path`        | string | `'data/anime.manifest.json'`    | 分片清单路径                                    |
+| `github_sync_path`        | string | `'data/anime/anime.manifest.json'` | 分片清单路径（多类型按 `<label>/` 子目录）   |
 | `github_sync_shards`      | string | `''` (空)                       | 手动指定的分片（逗号分隔）；空 = 按表头自动选片 |
 | `github_sync_strategy`    | string | `'add-update'`                  | 同步策略                                        |
 | `github_sync_source_type` | string | `'github'`                      | 同步源类型                                      |

@@ -308,7 +308,7 @@ console.log(window.BGM ? 'BGM 已挂载' : '❌ BGM 未挂载')
 #### C-3 数据下发（`raw.githubusercontent.com` + 分片 gzip）
 
 - [ ] **执行**：点「从 GitHub 同步数据」（远程数据同步）
-- [ ] **预期**：先取到清单 `data/anime.manifest.json`，再按表头选片，逐片取回 `data/anime.<shard>.jsonlines.gz` 并解压成功；条目数正常
+- [ ] **预期**：先取到清单 `data/anime/anime.manifest.json`，再按表头选片，逐片取回 `data/anime/anime.<shard>.jsonlines.gz` 并解压成功；条目数正常
 - [ ] **重点 1**：raw CDN 对二进制不做透明 gzip，**必须走原生 `DecompressionStream`**
 - [ ] **重点 2**：Console 里应看到「清单 … 本次下载 N 片 [base, …]」的日志；表里没有长文本列时**不应**出现 `summary` / `infobox`
 - [ ] **结果**：______
