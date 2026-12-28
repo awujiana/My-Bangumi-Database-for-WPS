@@ -1,10 +1,11 @@
 import type { infer as zInfer, ZodSchema } from '../tools/zod-compat.js';
-/** 同步策略 Schema */
+export type { SyncStrategy } from '../sync/github-sync-diff.js';
+/** 同步策略 Schema（取值复用 sync/github-sync-diff 的唯一来源） */
 export declare const SyncStrategySchema: {
     [k: string]: any;
     readonly __isZodLite: true;
     readonly _values: readonly string[];
-    optional(): ZodSchema<string | undefined>;
+    optional(): ZodSchema<"add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite" | undefined>;
     default(d: any): any;
     safeParse(input: unknown): {
         success: false;
@@ -13,11 +14,10 @@ export declare const SyncStrategySchema: {
         };
     } | {
         success: true;
-        data: string;
+        data: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
     };
-    parse(input: unknown): string;
+    parse(input: unknown): "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
 };
-export type SyncStrategy = zInfer<typeof SyncStrategySchema>;
 /** GitHub 同步配置 Schema */
 export declare const GithubConfigSchema: {
     [k: string]: any;
@@ -31,7 +31,7 @@ export declare const GithubConfigSchema: {
         repo: string;
         branch: string;
         path: string;
-        strategy: string;
+        strategy: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
         sourceType: "local" | "github" | "gitlab" | "gitee" | "gist";
         gistId: string | undefined;
     } | undefined>;
@@ -48,7 +48,7 @@ export declare const GithubConfigSchema: {
             repo: string;
             branch: string;
             path: string;
-            strategy: string;
+            strategy: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
             sourceType: "local" | "github" | "gitlab" | "gitee" | "gist";
             gistId: string | undefined;
         };
@@ -58,7 +58,7 @@ export declare const GithubConfigSchema: {
         repo: string;
         branch: string;
         path: string;
-        strategy: string;
+        strategy: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
         sourceType: "local" | "github" | "gitlab" | "gitee" | "gist";
         gistId: string | undefined;
     };
@@ -82,7 +82,7 @@ export declare const FullConfigSchema: {
             repo: string;
             branch: string;
             path: string;
-            strategy: string;
+            strategy: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
             sourceType: "local" | "github" | "gitlab" | "gitee" | "gist";
             gistId: string | undefined;
         } | undefined;
@@ -105,7 +105,7 @@ export declare const FullConfigSchema: {
                 repo: string;
                 branch: string;
                 path: string;
-                strategy: string;
+                strategy: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
                 sourceType: "local" | "github" | "gitlab" | "gitee" | "gist";
                 gistId: string | undefined;
             } | undefined;
@@ -121,7 +121,7 @@ export declare const FullConfigSchema: {
             repo: string;
             branch: string;
             path: string;
-            strategy: string;
+            strategy: "add-update" | "add-only" | "update-only" | "mirror" | "force-overwrite";
             sourceType: "local" | "github" | "gitlab" | "gitee" | "gist";
             gistId: string | undefined;
         } | undefined;

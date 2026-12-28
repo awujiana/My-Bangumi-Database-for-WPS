@@ -16,7 +16,7 @@
  */
 // 直接从子模块导入，避开 index.ts 的副作用链（index → handlers → document.readyState）
 import { BgmError, Result } from '../core/result.js';
-import { FullConfigSchema, SyncStrategySchema } from '../schemas/plugin-storage.js';
+import { FullConfigSchema } from '../schemas/plugin-storage.js';
 import { getGithubConfig, setGithubConfig, getSyncStrategy, setSyncStrategy, } from '../sync/github-config.js';
 import { CONFIG_KEYS, getConfig, setConfig } from '../tools/config.js';
 import { loadBgToken, storeBgToken, _getBgmUserId, _setBgmUserId } from '../tools/util/index.js';
@@ -290,16 +290,8 @@ export function importConfig(json) {
             sourceType: gc.sourceType,
             ...restoredGistFields,
         });
-        if (gc.strategy) {
-            // 配置里的 default 已经保证 value ∈ SyncStrategy；这里用一次 schema 缩窄
-            const sResult = SyncStrategySchema.safeParse(gc.strategy);
-            if (sResult.success) {
-                setSyncStrategy(sResult.data);
-            }
-            else {
-                setSyncStrategy('add-update');
-            }
-        }
+        // FullConfigSchema.safeParse 已通过，strategy 经 schema 校验且带默认值，无需二次校验
+        setSyncStrategy(gc.strategy);
     }
     // 恢复偏好配置（从原始 parsed 读取：zod 校验会剥离 schema 未声明的字段）
     if (parsed && typeof parsed === 'object') {
