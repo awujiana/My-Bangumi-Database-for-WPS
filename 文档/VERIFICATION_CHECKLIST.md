@@ -8,7 +8,7 @@
 > 用户需在 WPS 加载项中逐项执行，记录结果（✓ 通过 / ✗ 失败 / ⚠️ 部分通过）。
 > 失败项需附控制台截图和日志片段。
 
-> ⚠️ **历史文档**：本文档编写于 2026-06，早于 v3.2 的 `taskpane` → `panel` 命名规范重构。文中 "Taskpane" 指代当前的主面板（`ui/panel.html`），旧路径 `ui/taskpane.html` 已重命名为 `ui/panel.html`。验证步骤仍具参考价值。
+> ⚠️ **历史文档**：本文档编写于 2026-06，早于 v3.2 的 `taskpane` → `panel` 命名规范重构。文中 "Taskpane" 指代主面板（当时名 `ui/panel.html`，现名 `ui/sync-panel.html`），旧路径 `ui/taskpane.html` 已重命名为 `ui/panel.html`。验证步骤仍具参考价值。
 
 ## 修复摘要
 

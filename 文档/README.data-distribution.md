@@ -1,17 +1,21 @@
-# Bangumi-Archive-Anime-Excel
+# Bangumi-Archive-Excel
 
-> Bangumi 动画存档数据下发仓库 · 提供 JSONL 数据源与差异摘要供 BGM 插件同步使用
+> 本文件按数据仓库 [Bangumi-Archive-Excel/README.md](../../../../Bangumi-Archive-Excel/README.md) 整理，并按 2026-12-22 期实际清单与分片（`data/anime/anime.manifest.json`）校正数值与字段；数据仓库根目录 README 尚未同步该期统计，冲突时以清单与分片实测为准。
+>
+> Bangumi 全类型存档数据下发仓库 · 提供 JSONL 分片数据源与差异摘要供 BGM 插件同步使用
 
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-2da44e.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-2da44e.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Data Update](https://img.shields.io/badge/更新频率-每周三-2da44e.svg)](https://github.com/bangumi/Archive)
-[![Last Update](https://img.shields.io/badge/更新日期-2026--09--15-2da44e.svg)](../../../../Bangumi-Archive-Anime-Excel/data/anime.manifest.json)
-[![Records](https://img.shields.io/badge/记录数-30889-2da44e.svg)](../../../../Bangumi-Archive-Anime-Excel/data/anime.manifest.json)
+[![Last Update](https://img.shields.io/badge/更新日期-2026--12--22-2da44e.svg)](../../../../Bangumi-Archive-Excel/data/anime/anime.manifest.json)
+[![Records](https://img.shields.io/badge/记录数-31699-2da44e.svg)](../../../../Bangumi-Archive-Excel/data/anime/anime.manifest.json)
 
 ---
 
 ## 📖 项目简介
 
-本仓库是 [Bangumi Archive](https://github.com/bangumi/Archive) 数据处理链路的**数据下发仓库**，由上游 Archive 项目 每周处理后同步而来。
+本仓库是 [Bangumi Archive](https://github.com/bangumi/Archive) 数据处理链路的**数据下发仓库**，由上游 Archive 项目每周处理后同步而来。
+
+> **五类数据（2026-11-24 起合并）**：原五个独立数据仓库（Anime / Manga / Music / Game / Real）已合并为本仓库 `Bangumi-Archive-Excel`，按类型分子目录存放（`data/manga|anime|music|game|real`）。Bangumi 有效类型为 **1/2/3/4/6（无 type=5）**，每类都是独立的「6 分片 + 清单」契约，互不影响。
 
 **数据链路**：
 
@@ -19,19 +23,19 @@
 Bangumi 官方 Archive (每周三 dump)
         ↓
 Archive 项目 (处理 dump、生成 Excel 与差异)
-        ↓ step09_build_jsonl.py + step10_sync_diff.py + push_data_repository.py
-本仓库 (Bangumi-Archive-Anime-Excel)
+        ↓ bgm-pipeline（Rust）：step09 + step10_sync + push_repository + create_release
+本仓库 (Bangumi-Archive-Excel)
         ↓ raw URL
 BGM 插件 (读取 JSONL → 写入 Excel → 同步 Bangumi API)
 ```
 
-本项目的Releases页面仅包含以下三类 Excel 文件:
+本项目每周发布**一个合并发行版**，tag 为 `YYYY.MM.DD`，一次打包全部五个条目类型，每类各含以下三类 Excel 文件（合计 15 个附件）：
 
 | 文件名                                       | 类型         | 说明                                                                  |
 | -------------------------------------------- | ------------ | --------------------------------------------------------------------- |
-| `ani-bangumi-type2-YYYY-MM-DD.xlsx`          | 主数据文件   | 完整原始导出字段(75 列),按日期归档的全量动画条目数据                  |
-| `type2_subject_YYMMDD_vs_YYMMDD.xlsx`        | 差异对比文件 | 相邻期次之间的差异记录(新增、删除、修改),命名格式为"新日期_vs_旧日期" |
-| `ani-bangumi-type2-YYYY-MM-DD-template.xlsx` | 模板转换文件 | 在主数据文件基础上精简的 42 列模板,面向用户填写收藏信息               |
+| `ani-bangumi-typeN-YYYY-MM-DD.xlsx`          | 主数据文件   | 完整原始导出字段(75 列),按日期归档的该类型全量条目数据                |
+| `typeN_subject_YYMMDD_vs_YYMMDD.xlsx`        | 差异对比文件 | 相邻期次之间的差异记录(新增、删除、修改),命名格式为"新日期_vs_旧日期" |
+| `ani-bangumi-typeN-YYYY-MM-DD-template.xlsx` | 模板转换文件 | 在主数据文件基础上精简的 42 列模板,面向用户填写收藏信息               |
 
 ### 数据预览图
 
@@ -46,34 +50,43 @@ ani-bangumi-type2-YYYY-MM-DD-template.xlsx
 ## 📂 目录结构
 
 ```
-Bangumi-Archive-Anime-Excel/
-├── data/                                # BGM 插件数据源（~21 MB，30889 条，gzip，共 6 片）
-│   ├── anime.manifest.json              # 清单：各片文件名/字段/大小/哈希（插件先读它）
-│   ├── anime.base.jsonlines.gz          # 基础字段（7 列，~1.1 MB）
-│   ├── anime.meta.jsonlines.gz          # infobox 解析扩展（20 列，~2.0 MB）
-│   ├── anime.relations.jsonlines.gz     # 关联条目 ID（3 列，~0.4 MB）
-│   ├── anime.stats.jsonlines.gz         # 平台/系列/评分/排名/收藏/标签（8 列，~1.6 MB）
-│   ├── anime.summary.jsonlines.gz       # 简介（2 列，~7.8 MB）
-│   └── anime.infobox.jsonlines.gz       # infobox 原文（2 列，~8.4 MB）
-├── differences/                         # 差异摘要（每周对比）
-│   ├── 2026-07-21_to_2026-07-28/
-│   │   ├── diff_report.html             # 差异报告（浏览器可读）
-│   │   ├── diff_summary.json            # 差异统计
-│   │   ├── type2_subject_*_added.jsonlines      # 新增条目
-│   │   ├── type2_subject_*_deleted.jsonlines    # 删除条目
-│   │   └── 差异数据_type2_*.html         # 差异可视化
-│   └── 2026-07-28_to_2026-08-04/
-│       └── ...
+Bangumi-Archive-Excel/
+├── data/                                # BGM 插件数据源，按类型分子目录（每类 6 片 + 清单，gzip）
+│   ├── anime/                           # 动画 type=2（31,699 条，~22.3 MB，2026-12-22）
+│   │   ├── anime.manifest.json          # 清单：各片文件名/字段/大小/哈希（插件先读它）
+│   │   ├── anime.base.jsonlines.gz      # 基础字段（7 列，~1.1 MB）
+│   │   ├── anime.meta.jsonlines.gz      # infobox 解析扩展（20 列，~2.1 MB）
+│   │   ├── anime.relations.jsonlines.gz # 关联条目 ID（4 列，~0.7 MB）
+│   │   ├── anime.stats.jsonlines.gz     # 平台/系列/评分/排名/收藏/标签（8 列，~1.6 MB）
+│   │   ├── anime.summary.jsonlines.gz   # 简介（2 列，~7.8 MB）
+│   │   └── anime.infobox.jsonlines.gz   # infobox 原文（2 列，~9.1 MB）
+│   ├── manga/                           # 漫画 type=1
+│   ├── music/                           # 音乐 type=3
+│   ├── game/                            # 游戏 type=4
+│   └── real/                            # 三次元 type=6
+├── differences/                         # 差异摘要（每周对比，按类型分子目录）
+│   └── anime/                           # 例如 2026-12-15_to_2026-12-22/
+│       ├── diff_report.html             # 差异报告（浏览器可读）
+│       ├── diff_summary.json            # 差异统计
+│       ├── typeN_subject_*_added.jsonlines      # 新增条目
+│       ├── typeN_subject_*_deleted.jsonlines    # 删除条目
+│       ├── typeN_subject-relations_*_{added,deleted}.jsonlines
+│       ├── typeN_episode_*_{added,deleted}.jsonlines
+│       └── 差异数据_typeN_*.html         # 差异可视化
+├── docs/                                # 数据仓库补充说明
+├── tests/                               # 发行版附件清单与文档同步测试（npm test）
 ├── .gitattributes                       # `*.gz` 按二进制处理（不做行尾归一化/文本 diff）
 ├── LICENSE
 └── README.md
 ```
 
-> 文件名里的 `anime` 即表示**仅 type=2（动画）**，因此数据里不再输出 `type` 字段 ——
+> 子目录名 / 文件名前缀（`anime` / `manga` / `music` / `game` / `real`）即表示条目类型，因此数据里不再输出 `type` 字段 ——
 > 它恒定且冗余，还容易与 BGM 插件里同名的「观看状态」（1=想看…5=抛弃）混淆。
+> 每类的 6 个分片都用各自标签作前缀（如 `manga.base.jsonlines.gz`），清单里的 `file` 只写文件名，
+> 插件按清单所在目录解析同目录下的分片 —— 因此数据挪到子目录**无需改插件逻辑**。
 >
 > 本仓库**只存放数据**（分片数据源与差异摘要），不存放任何处理脚本；
-> 流水线与运维脚本统一位于业务仓库 [`Archive/scripts/`](../../../../Archive/scripts)。
+> 流水线与运维脚本统一位于业务仓库 [`Archive/rust/bgm-pipeline`](../../../../Archive/rust/bgm-pipeline)。
 
 > **注意**：`*.xlsx` 文件仅在本地使用，不上传到 GitHub。
 
@@ -81,23 +94,23 @@ Bangumi-Archive-Anime-Excel/
 
 ## 📊 数据文件说明
 
-### 1. `data/anime.*`（核心数据源）
+### 1. `data/anime/anime.*`（动画核心数据源）
 
 BGM 插件通过 raw URL 读取的动画数据，**按字段类别切成 6 片**；每片仍是「**表头 + 值数组**」两段式 JSON Lines 格式，再经 gzip 压缩。
 
-- **大小**：约 21 MB（22,260,889 字节，解压后 57.84 MiB）
-- **记录数**：30889 条
+- **大小**：约 22.3 MB（23,382,819 字节，2026-12-22）
+- **记录数**：31,699 条
 - **编码**：UTF-8 无 BOM，LF 换行
 - **更新频率**：每周三（跟随 Bangumi 官方 dump 节奏）
-- **最近更新**：2026-09-15
+- **最近更新**：2026-12-22
 - **访问地址**：
   ```
-  https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Anime-Excel/main/data/anime.manifest.json
+  https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Excel/main/data/anime/anime.manifest.json
   ```
 
 > 上面的大小是**全部分片之和**；记录数是每片的行数（各片行数完全一致）。
 
-#### 分片清单 `data/anime.manifest.json`
+#### 分片清单 `data/anime/anime.manifest.json`
 
 插件**先读清单**再决定下载哪些片。清单只有 2 KB 出头，一次 GET 就能拿到全部分片的文件名、字段列表、字节数与 sha256 —— 不必靠 404 试探某个片存不存在。
 
@@ -106,15 +119,15 @@ BGM 插件通过 raw URL 读取的动画数据，**按字段类别切成 6 片**
   "formatVersion": 1,
   "subjectType": 2,
   "typeLabel": "anime",
-  "updatedAt": "2026-09-15",
-  "recordCount": 30889,
+  "updatedAt": "2026-12-22",
+  "recordCount": 31699,
   "shards": [
     {
       "name": "base",
       "file": "anime.base.jsonlines.gz",
       "fields": ["sid", "name", "name_original", "updatedAt", "date", "meta_tags", "nsfw"],
-      "bytes": 1116384,
-      "sha256": "bfd21edbdda100f2a082e787d190e98471bf8e1c536ed583586356df5fec3cee"
+      "bytes": 1134931,
+      "sha256": "8a895ca9f8f7d052c260ca7477497ed2e1a80187c30fc01603ce4c6e3fad23ee"
     }
   ]
 }
@@ -141,7 +154,7 @@ BGM 插件通过 raw URL 读取的动画数据，**按字段类别切成 6 片**
 用法四步：
 
 1. **选片**：拿你需要的字段名与各片 `fields` 求交集，命中即下载该片（`base` 恒为必选）
-2. **下载**：`https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Anime-Excel/main/data/` + `shard.file`
+2. **下载**：`https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Excel/main/data/anime/` + `shard.file`
 3. **校验**：比对实际字节数与 `bytes`（更严格可再算 `sha256`）
 4. **拼接**：各片行序一致且都带 `sid`，按**行号**对齐合并即可
 
@@ -149,7 +162,7 @@ BGM 插件通过 raw URL 读取的动画数据，**按字段类别切成 6 片**
 import json
 import urllib.request
 
-BASE = "https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Anime-Excel/main/data/"
+BASE = "https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Excel/main/data/anime/"
 manifest = json.load(urllib.request.urlopen(BASE + "anime.manifest.json"))
 
 wanted = {"sid", "name", "date", "score", "rank"}          # 你的表格要用到的列
@@ -164,14 +177,14 @@ print([shard["file"] for shard in picked], sum(s["bytes"] for s in picked))
 > ⚠️ **选片的坑**：`sid` 出现在**每一片**的 `fields` 里，所以「包含 `sid` 就说明这片必需」会让 6 片全中、选片彻底失效。
 > 正确做法是把 `sid` 从判据里排除，并用 `updatedAt`、`name`（两者只在 `base` 里）作为「必须下 `base`」的锚点。
 
-| 分片        | 文件                           | 字段数 | 大小    | 内容                                                                       |
-| ----------- | ------------------------------ | ------ | ------- | -------------------------------------------------------------------------- |
-| `base`      | `anime.base.jsonlines.gz`      | 7      | ~1.1 MB | `sid`、`name`、`name_original`、`updatedAt`、`date`、`meta_tags`、`nsfw`   |
-| `meta`      | `anime.meta.jsonlines.gz`      | 20     | ~2.0 MB | infobox 解析出的 19 个中文列                                               |
-| `relations` | `anime.relations.jsonlines.gz` | 3      | ~0.4 MB | `关联条目ID`（全部关联条目）、`关联的动漫ID`（只含 type=2 动画）           |
-| `stats`     | `anime.stats.jsonlines.gz`     | 8      | ~1.6 MB | `platform`、`series`、`score`、`rank`、`score_details`、`favorite`、`tags` |
-| `summary`   | `anime.summary.jsonlines.gz`   | 2      | ~7.8 MB | `summary`（简介）                                                          |
-| `infobox`   | `anime.infobox.jsonlines.gz`   | 2      | ~8.4 MB | `infobox`（wiki 原文）                                                     |
+| 分片        | 文件                           | 字段数 | 大小    | 内容                                                                         |
+| ----------- | ------------------------------ | ------ | ------- | ---------------------------------------------------------------------------- |
+| `base`      | `anime.base.jsonlines.gz`      | 7      | ~1.1 MB | `sid`、`name`、`name_original`、`updatedAt`、`date`、`meta_tags`、`nsfw`     |
+| `meta`      | `anime.meta.jsonlines.gz`      | 20     | ~2.1 MB | infobox 解析出的 19 个中文列                                                 |
+| `relations` | `anime.relations.jsonlines.gz` | 4      | ~0.7 MB | `关联条目ID`（全部关联条目）、`关联的动漫ID`（只含 type=2 动画）、`关联关系` |
+| `stats`     | `anime.stats.jsonlines.gz`     | 8      | ~1.6 MB | `platform`、`series`、`score`、`rank`、`score_details`、`favorite`、`tags`   |
+| `summary`   | `anime.summary.jsonlines.gz`   | 2      | ~7.8 MB | `summary`（简介）                                                            |
+| `infobox`   | `anime.infobox.jsonlines.gz`   | 2      | ~9.1 MB | `infobox`（wiki 原文）                                                       |
 
 > **每片都带 `sid`**：它是唯一的连接键；各片行序与 dump 完全一致，所以按**行号**即可拼接（不必建索引）。
 > 除 `sid` 外各片字段**两两不重叠**，任意组合下载都不会互相覆盖。
@@ -180,23 +193,23 @@ print([shard["file"] for shard in picked], sum(s["bytes"] for s in picked))
 
 插件**按用户表格的表头**决定要下哪些片，只下用得到的，并支持手动增删：
 
-| 场景                       | 下载分片                      | 体积     | 相对旧单片 |
-| -------------------------- | ----------------------------- | -------- | ---------- |
-| 极简（只同步条目名与日期） | `base`                        | ~1.1 MB  | **−94.9%** |
-| **默认**（Excel 标准列）   | `base` + `meta` + `relations` | ~3.4 MB  | **−83.6%** |
-| 含评分/排名列              | + `stats`                     | ~5.0 MB  | −76.1%     |
-| 含简介列                   | + `summary`                   | ~12.8 MB | −38.8%     |
-| 全量                       | 全部 6 片                     | ~21.2 MB | —          |
+| 场景                       | 下载分片                      | 体积      | 相对旧单片（20.86 MiB 历史基线） |
+| -------------------------- | ----------------------------- | --------- | -------------------------------- |
+| 极简（只同步条目名与日期） | `base`                        | ~1.1 MB   | **−94.8%**                       |
+| **默认**（Excel 标准列）   | `base` + `meta` + `relations` | ~4.0 MB   | **−81.5%**                       |
+| 含评分/排名列              | + `stats`                     | ~5.7 MB   | −73.9%                           |
+| 含简介列                   | + `summary`                   | ~13.9 MB  | −36.5%                           |
+| 全量                       | 全部 6 片                     | ~22.3 MiB | —（+6.9%）                       |
 
-> 旧单片为 20.86 MiB。Excel 实际用到的 28 列压缩后只有 **3.42 MiB**，所以默认方案能省掉约 84% 的下载量。
-> `summary`（29%）与 `infobox`（48%）两片占了全部体积的 77%，因此单独成片 —— 只要简介的场景不必把 infobox 一起拖下来。
+> 旧单片为 20.86 MiB（历史基线）。动漫 Excel 实际用到的 28 列压缩后约 3.4 MiB，所以默认方案能省掉约 81% 的下载量。
+> `summary`（7.8 MB）与 `infobox`（9.1 MB）两片占了全部体积的 76%，因此单独成片 —— 只要简介的场景不必把 infobox 一起拖下来。
 
 > **为什么数据文件要 gzip 压缩？**
-> JSONL 明文为 55.83 MiB，超过 GitHub 单文件 50 MB 的建议上限（push 时会报 `GH001` 警告）；
+> 原始明文超过 GitHub 单文件 50 MB 的建议上限（push 时会报 `GH001` 警告）；
 > 且 GitHub raw CDN **不会**对它做透明压缩——实测 `.jsonlines` 返回 `Content-Type: application/octet-stream`
-> 且**没有** `Content-Encoding` 头，客户端每次同步都要拉满 55.83 MiB。
+> 且**没有** `Content-Encoding` 头，客户端每次同步都要拉满。
 > 因此在**生产端**就压成 gzip（`compresslevel=9` + `mtime=0`，相同内容产出完全相同的字节，便于哈希比对）：
-> 仓库体积与单次下载量都降到 **21.23 MiB（−62%）**。
+> 动漫 6 片合计 **22.30 MiB**（2026-12-22），最大单片约 9.5 MiB。
 > 消费端（BGM 插件）用浏览器原生 `DecompressionStream('gzip')` 解压，不引入任何第三方依赖，
 > 并按 gzip 魔数（`1f 8b`）自动识别，明文数据源同样可以直接读取。
 
@@ -208,7 +221,7 @@ print([shard["file"] for shard in picked], sum(s["bytes"] for s in picked))
 
 ```jsonl
 ["sid","name","name_original","updatedAt","date","meta_tags","nsfw"]
-["8","Code Geass 反叛的鲁路修R2","コードギアス 反逆のルルーシュR2","2026-09-08","2008-04-06",["机战","TV","日本","原创","战斗"],false]
+["8","Code Geass 反叛的鲁路修R2","コードギアス 反逆のルルーシュR2","2026-12-22","2008-04-06",["机战","TV","日本","原创","战斗"],false]
 ```
 
 以 `meta` 片为例（`sid` 之后是 infobox 解析出的 19 个中文列）：
@@ -218,23 +231,24 @@ print([shard["file"] for shard in picked], sum(s["bytes"] for s in picked))
 ["8","2008年9月28日","サンライズ、david production、スタジオガッツ；作画协力：GONZO","25","","","","","谷口悟朗","中川幸太郎、黒石ひとみ","木村貴宏","寺岡賢司、沙倉拓実；Knightmare设计：安田朗、中田栄治、阿久津潤一","","","","","故事原案：大河内一楼、谷口悟朗","大河内一楼","","叛逆的鲁路修R2 | Code Geass: Hangyaku no Lelouch R2 | …"]
 ```
 
-再以 `relations` 片为例（`sid` + 两个语义不同的关联列）：
+再以 `relations` 片为例（`sid` + 三个语义不同的关联列）：
 
 ```jsonl
-["sid","关联条目ID","关联的动漫ID"]
-["8","85 | 344 | 793 | … | 667019","793 | 35866 | 99952 | 199228 | 199229 | 199230 | 199231"]
+["sid","关联条目ID","关联的动漫ID","关联关系"]
+["8","85 | 344 | 793 | … | 667019","793 | 35866 | 99952 | 199228 | 199229 | 199230 | 199231","续集:793 | 衍生:35866 | …"]
 ```
 
 > `关联条目ID` 是 **全部** 关联条目（书籍/音乐/游戏/三次元都算），`关联的动漫ID` 只保留其中
-> **属于动画（type=2）** 的那部分，所以后者恒为前者的子集。实测 84,183 条关联里只有 35.2% 指向动画，
-> 且 5,351 个条目的关联**全部**不是动画（这些行的 `关联的动漫ID` 为空、`关联条目ID` 非空）。
+> **属于动画（type=2）** 的那部分，所以后者恒为前者的子集。`关联关系` 为 `关系类型:关联ID` 列表，
+> 供站点按关系类型筛选。
 
 > 为便于阅读，上例中 `别名`、`关联条目ID` 等长值已用 `…` 截断，第二条记录已省略。
 > 仍然是合法的 JSON Lines：**每行一个合法的 JSON 值**（这里是数组）。
 > 值数组的顺序与长度**严格对应该片的表头**；缺失字段补默认值（字符串 `""`、`meta_tags`/`score_details`/`favorite` 补数组、`nsfw`/`series` 补 `false`、`platform`/`score`/`rank` 补 `0`）。
 > 字段名只在各片表头出现一次；嵌套结构（`tags`/`score_details`/`favorite`）再做结构压缩，合计省约 7 MiB，且完全无损。
 > 消费端解析约定：**每个分片的首个非空行必须是纯字符串数组（表头）**，其后每行必须是等长数组。
-> 各片**行序一致**且都带 `sid`，所以拼接时按行号对齐即可。
+> 各片**行序一致**且都带 `sid`，所以拼接时按行号对齐即可；拼接时还会校验同行各片 `sid` 一致、总行数等于清单 `recordCount`。
+> 若某行不是合法 JSON 或列数与表头不符，插件直接抛错并指明分片名与行号（不静默跳行）。
 
 #### 解压方式
 
@@ -257,10 +271,10 @@ print([shard["file"] for shard in picked], sum(s["bytes"] for s in picked))
 
 #### 使用方法：下载 → 解压 → 校验 → 拼接
 
-一次把 6 片全部下下来（约 21 MiB），解压后按行号拼成完整记录：
+一次把 6 片全部下下来（约 22.3 MiB），解压后按行号拼成完整记录：
 
 ```bash
-BASE=https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Anime-Excel/main/data
+BASE=https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Excel/main/data/anime
 mkdir -p bangumi-data && cd bangumi-data
 
 # 1) 取清单
@@ -306,7 +320,7 @@ print(len(rows), rows[0]["name"], rows[0]["date"])
 BGM 插件（浏览器 / Node 18+）走的是同一条链路，只是用原生 `DecompressionStream` 解压，不引第三方依赖：
 
 ```js
-const BASE = 'https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Anime-Excel/main/data/'
+const BASE = 'https://raw.githubusercontent.com/awujiana/Bangumi-Archive-Excel/main/data/anime/'
 const manifest = await (await fetch(`${BASE}anime.manifest.json`)).json()
 
 const rows = Array.from({ length: manifest.recordCount }, () => ({}))
@@ -333,7 +347,7 @@ console.log(rows.length, rows[0].name)
 
 #### 字段说明
 
-输出字段共 **37 个**（不含 `type`），按分片归为 6 组；`sid` 为唯一必填主键，其余字段均为可选。
+输出字段共 **38 个**（不含 `type`），按分片归为 6 组；`sid` 为唯一必填主键，其余字段均为可选。
 每个字段出现在**且仅出现**在一个分片里（`sid` 例外，每片都有）。
 
 ##### 基础字段（4 个）
@@ -379,12 +393,13 @@ console.log(rows.length, rows[0].name)
 | <span style="color:#2da44e">**系列构成**</span>     | 系列构成                          | 字符串   |
 | <span style="color:#2da44e">**在线播放平台**</span> | 在线播放平台                      | 字符串   |
 
-##### 关联字段（2 个）<span style="color:#2da44e"> 新增 2026-06-19</span>
+##### 关联字段（3 个）<span style="color:#2da44e"> 新增 2026-06-19</span>
 
 | 字段名                                              | 含义                                                                                                                                     | 数据类型                   |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
 | <span style="color:#2da44e">**关联条目ID**</span>   | **全部**关联条目 ID，不分被关联条目的类型（书籍 1 / 音乐 3 / 游戏 4 / 三次元 6 都算）<span style="color:#2da44e"> 新增 2026-09-18</span> | 字符串（多个ID以`\|`分隔） |
 | <span style="color:#2da44e">**关联的动漫ID**</span> | 只保留其中属于**动画（type=2）**的关联条目 ID，**恒为 `关联条目ID` 的子集**<span style="color:#2da44e"> 语义收窄 2026-09-18</span>       | 字符串（多个ID以`\|`分隔） |
+| <span style="color:#2da44e">**关联关系**</span>     | `关系类型:关联ID` 列表，供站点按关系类型筛选                                                                                             | 字符串（多个项以`\|`分隔） |
 
 ##### 全量保真扩展（9 个，`stats` 片 7 个 + `summary`/`infobox` 各 1 个）<span style="color:#2da44e"> 新增 2026-09-13</span>
 
@@ -402,7 +417,7 @@ console.log(rows.length, rows[0].name)
 | <span style="color:#2da44e">**summary**</span>       | 条目简介                                                  | 字符串   |
 | <span style="color:#2da44e">**infobox**</span>       | infobox 原文（不裁剪，含全部 7361 种键）                  | 字符串   |
 
-> **`type` 字段已移除（2026-09-18）**：文件名里的 `anime` 即表示 `type=2`，字段本身恒定且冗余；
+> **`type` 字段已移除（2026-09-18）**：目录名 / 文件名前缀 `<label>`（如 `anime`）即表示条目类型，字段本身恒定且冗余；
 > 更麻烦的是它与 BGM 插件里同名的「观看状态」（1=想看 … 5=抛弃）语义冲突，留着容易被误读。
 > 因此**任何数据文件都不再输出 `type`**。移除它本身只省 30,836 字节（0.05%），体积收益来自分片而非此字段。
 
@@ -414,12 +429,12 @@ console.log(rows.length, rows[0].name)
 
 ##### 未包含字段
 
-| 字段名    | 说明                                                                     |
-| --------- | ------------------------------------------------------------------------ |
-| `type`    | 条目类型恒为 2（动画），由文件名 `anime` 表达，不再输出（2026-09-18 起） |
-| `url`     | dump 不含，消费端从 `sid` 构造（`https://bgm.tv/subject/{sid}`）         |
-| `episode` | dump 不含观看集数，消费端使用 infobox 的「话数」字段                     |
-| `comment` | dump 不含个人评论，由用户在 Excel「剧透/感言」列自行维护                 |
+| 字段名    | 说明                                                                                           |
+| --------- | ---------------------------------------------------------------------------------------------- |
+| `type`    | 条目类型由目录名 / 文件名前缀 `<label>` 表达（如 `anime` = type 2），不再输出（2026-09-18 起） |
+| `url`     | dump 不含，消费端从 `sid` 构造（`https://bgm.tv/subject/{sid}`）                               |
+| `episode` | dump 不含观看集数，消费端使用 infobox 的「话数」字段                                           |
+| `comment` | dump 不含个人评论，由用户在 Excel「剧透/感言」列自行维护                                       |
 
 #### <span style="color:#2da44e"> 新增 2026-07-05</span> infobox字段解析说明
 
@@ -483,32 +498,33 @@ infobox字段包含条目原始wiki字符串，其中可能包含以下信息（
 
 ### 2. `differences/`（差异摘要）
 
-每周 dump 对比生成的差异摘要，保留新增/删除的小文件和可视化报告。
+每周 dump 对比生成的差异摘要，按类型存放在 `differences/<label>/{old}_to_{new}/`，保留新增/删除的小文件和可视化报告。
 
-| 文件                                | 说明                       |
-| ----------------------------------- | -------------------------- |
-| `diff_report.html`                  | 差异对比报告（浏览器可读） |
-| `diff_summary.json`                 | 差异统计数据               |
-| `type2_subject_*_added.jsonlines`   | 新增条目列表               |
-| `type2_subject_*_deleted.jsonlines` | 删除条目列表               |
-| `差异数据_type2_*.html`             | 差异可视化页面             |
+| 文件                                                  | 说明                       |
+| ----------------------------------------------------- | -------------------------- |
+| `diff_report.html`                                    | 差异对比报告（浏览器可读） |
+| `diff_summary.json`                                   | 差异统计数据               |
+| `typeN_subject_*_{added,deleted}.jsonlines`           | 新增 / 删除条目列表        |
+| `typeN_subject-relations_*_{added,deleted}.jsonlines` | 关联关系差异               |
+| `typeN_episode_*_{added,deleted}.jsonlines`           | 剧集差异                   |
+| `差异数据_typeN_*.html`                               | 差异可视化页面             |
 
 ---
 
 ## 🔄 数据更新流程
 
 1. **Bangumi 官方**每周三凌晨发布 wiki 数据 dump
-2. **Archive 项目**下载 dump 并处理：
+2. **Archive 项目**（Rust 主入口 `Archive/rust/bgm-pipeline`，即 `bgm-pipeline`）下载 dump 并处理：
    - 解析 infobox、生成 Excel 全量存档与差异报告
-   - 执行 `step09_build_jsonl.py` 生成 6 个字段分片 `anime.<shard>.jsonlines.gz` + 清单 `anime.manifest.json`（各片为「表头 + 值数组」，gzip 压缩）
-   - 执行 `step10_sync_diff.py` 同步差异摘要到本仓库
-3. **本仓库**由 Archive 项目的 `push_data_repository.py` 自动提交：
-   - 先执行 `Archive/scripts/update_badges.py`，把本 README 的徽章与统计信息对齐到最新的 `data/anime.manifest.json`
+   - 执行 `step09` 逐类型生成 6 个字段分片 `data/<label>/<label>.<shard>.jsonlines.gz` + 清单 `<label>.manifest.json`（各片为「表头 + 值数组」，gzip 压缩）
+   - 执行 `step10_sync` 同步差异摘要到本仓库 `differences/<label>/`
+3. **本仓库**由 Archive 项目的 `push_repository` 步骤自动提交：
+   - 先对齐 README 的徽章与统计信息到最新清单（`bgm-pipeline update-badges`）
    - 再 `git add` + `git commit` + `git push` 更新到 GitHub
-4. **BGM 插件**先拉 `data/anime.manifest.json`，按用户表头决定要哪些分片，再逐个下载并解压
+4. **BGM 插件**先拉 `data/anime/anime.manifest.json`，按用户表头决定要哪些分片，再逐个下载并解压
 
-> 本 README 中所有数字（记录数、大小、更新日期）均由业务仓库的 `Archive/scripts/update_badges.py` 从 `data/anime.manifest.json` 自动生成，无需手工维护。
-> 手动校验是否已对齐：`python scripts/update_badges.py --check`（在 Archive 仓库根目录执行，过期时退出码为 1）。
+> 本 README 中所有数字（记录数、大小、更新日期）均由业务仓库的 `bgm-pipeline update-badges` 从 `data/<label>/<label>.manifest.json` 自动生成，无需手工维护。
+> 手动校验是否已对齐：`bgm-pipeline update-badges --repo-dir ../Bangumi-Archive-Excel --check`（过期时退出码为 1）。
 
 ---
 
@@ -524,10 +540,10 @@ infobox字段包含条目原始wiki字符串，其中可能包含以下信息（
 
 ## 📜 许可协议
 
-本数据集遵循 [知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议 (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)。
+本数据集遵循 [知识共享署名-相同方式共享 4.0 国际许可协议 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)。
 
-- ✅ **允许**：个人使用、学习、研究、非商业分享、数据分析
-- ❌ **禁止**：商业用途、未署名使用、移除许可声明
+- ✅ **允许**：个人使用、学习、研究、商业使用、分享、数据分析（需署名并以相同方式共享）
+- ❌ **禁止**：未署名使用、移除许可声明
 
 数据来源：[Bangumi Archive](https://github.com/bangumi/Archive)
 

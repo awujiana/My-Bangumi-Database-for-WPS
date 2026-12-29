@@ -1,8 +1,15 @@
 # Bangumi 同步工具 — UI 与交互流程文档
 
-> **版本**: v3.6  
-> **最后更新**: 2026-10-17  
+> **版本**: v3.6（历史快照）  
+> **最后更新**: 2026-10-17（2026-12-28 补记现状）  
 > **适用**: WPS/Excel 加载项 Bangumi 同步工具
+>
+> ⚠️ **时点提示**：本文 §2～§5 描述 2026-10-17 的「主面板 `ui/panel.html` + 设置面板 `ui/settings.html`」双面板架构。
+> 当前（2026-12-28，插件 v2.6.0）已演进为 **9 个独立页面 + 多任务窗格/模块导航** 架构：
+> `ui/sync-panel.html`（原 `ui/panel.html`）、`settings.html`、`enrich.html`、`clean.html`、
+> `conditional-format.html`、`highlight.html`、`plugin-market.html`、`data-center.html`、`donate.html`。
+> 页面标识统一 `sync-panel`（见 `ts/tools/page-key.ts`），持久化键按页面名区分（如 `bgm_locked_sheet_<page>` / `bgm_nav_order` / `bgm_module_hidden`）。
+> 当前操作说明以 [`USER_OPERATIONS.md`](USER_OPERATIONS.md) 为准，架构以 [`ARCHITECTURE.md`](ARCHITECTURE.md) 为准。
 
 ---
 
@@ -16,7 +23,8 @@ Bangumi 同步工具是一个 WPS/Excel 加载项，用于在本地 Excel 表格
 - 📥 **数据同步**：从远程仓库（GitHub/GitLab/Gitee）下载 Bangumi 资料数据到 Excel
 - ↩️ **收藏下载**：从 Bangumi 拉取收藏列表；工作表为空时可自动填充为 Bangumi 账号的收藏条目，再标记到 Excel
 
-**界面模式**：采用"主面板 + 设置面板"的双面板（WPS 任务窗格）设计，支持动态位置协调。
+**界面模式（2026-10-17 时点）**：采用"主面板 + 设置面板"的双面板（WPS 任务窗格）设计，支持动态位置协调；
+当前为 9 页多任务窗格架构（详见文首时点提示）。
 
 ---
 
@@ -30,7 +38,7 @@ Bangumi 同步工具是一个 WPS/Excel 加载项，用于在本地 Excel 表格
 │                                                           │
 │  ┌──────────────────┐  ┌──────────────────┐              │
 │  │   主面板          │  │   设置面板        │              │
-│  │   panel.html     │  │   settings.html   │              │
+│  │   sync-panel.html│  │   settings.html   │              │
 │  │                  │  │                  │              │
 │  │   默认停靠: 左侧  │  │   动态停靠:       │              │
 │  │                  │  │ 主面板可见 → 右侧  │              │
@@ -42,10 +50,10 @@ Bangumi 同步工具是一个 WPS/Excel 加载项，用于在本地 Excel 表格
 
 | 属性      | 主面板               | 设置面板           |
 | --------- | -------------------- | ------------------ |
-| URL       | `ui/panel.html`      | `ui/settings.html` |
+| URL       | `ui/sync-panel.html` | `ui/settings.html` |
 | 默认停靠  | 左侧                 | 动态（见下方）     |
 | 生命周期  | 持久化，由功能区创建 | 按需创建/销毁      |
-| 持久化 ID | `panel_id`           | `settings_pane_id` |
+| 持久化 ID | `panel_id`（历史名） | `settings_pane_id` |
 
 ### 2.2 动态停靠逻辑
 
@@ -607,7 +615,7 @@ WPS/Excel 加载项的 Task Pane 本质是一个嵌在 Office 宿主内的 WebVi
 python -m http.server 5173 --directory .
 
 # 打开预览页
-# http://localhost:5173/ui/panel.html       （真实面板）
+# http://localhost:5173/ui/sync-panel.html  （真实面板）
 # http://localhost:5173/ui/settings.html    （设置面板）
 ```
 

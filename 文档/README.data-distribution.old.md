@@ -1,4 +1,11 @@
-# Bangumi-Archive-Anime-Excel.xlsx
+# Bangumi-Archive-Anime-Excel.xlsx（历史快照 2026-07-05）
+
+> ⚠️ **历史快照**：本文件是旧数据仓库 `Bangumi-Archive-Anime-Excel.xlsx` 时期的 README 归档，
+> 描述的是**未分片的单文件 Excel 分发方式**（73 列主存档 / 41 列模板 / 差异 xlsx）。
+> 当前事实已演进为合并仓 `Bangumi-Archive-Excel`（五类数据按 `data/<label>/` 分目录、每类「6 分片 + 清单」gzip、
+> 动漫 31,699 条 / 38 字段 / 22.30 MiB、许可证 CC BY-SA 4.0），请以
+> [`README.data-distribution.md`](README.data-distribution.md)、[`github-data-distribution.md`](github-data-distribution.md)
+> 及数据仓库 `Bangumi-Archive-Excel/README.md` 为准；本文仅作历史对照留存。
 
 > **图例**：<span style="color:#2da44e">**🆕 新增 2026-07-05**</span> 标记表示本项目在 [官方 README](https://github.com/bangumi/Archive) 基础上新增/扩展的内容（对比日期：2026-07-05）。未标记的章节为官方 Archive 已有内容（如基础字段、评分字段等）。
 
