@@ -71,7 +71,6 @@
 .update-modal__close:focus-visible {
   background: var(--bg-surface-2);
   color: var(--text-1);
-  outline: none;
 }
 
 .update-modal__version {

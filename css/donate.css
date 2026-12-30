@@ -173,7 +173,6 @@ body[data-page='donate'] .donate-main {
   background: var(--bg-surface-2);
   border-color: var(--accent-blue);
   transform: translateY(-1px);
-  outline: none;
 }
 
 .donate-link-ico {

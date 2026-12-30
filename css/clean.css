@@ -149,20 +149,20 @@
 
 .clean-risk-low {
   color: var(--success);
-  background: rgba(166, 227, 161, 0.12);
-  border-color: rgba(166, 227, 161, 0.35);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  border-color: color-mix(in srgb, var(--success) 35%, transparent);
 }
 
 .clean-risk-medium {
   color: var(--warning);
-  background: rgba(249, 226, 175, 0.12);
-  border-color: rgba(249, 226, 175, 0.35);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
 }
 
 .clean-risk-high {
   color: var(--danger);
-  background: rgba(243, 139, 168, 0.12);
-  border-color: rgba(243, 139, 168, 0.35);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 /* ---- 预览明细表（横向滚动） ---- */
@@ -414,12 +414,12 @@
 /* ---- 危险按钮 ---- */
 .bgm-btn.danger {
   color: var(--danger);
-  border-color: rgba(243, 139, 168, 0.4);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
 }
 
 .bgm-btn.danger:hover:not(:disabled) {
-  background: rgba(243, 139, 168, 0.12);
-  border-color: rgba(243, 139, 168, 0.7);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 70%, transparent);
 }
 
 /* ============================ 窄任务窗格适配（P2-11） ============================ */
