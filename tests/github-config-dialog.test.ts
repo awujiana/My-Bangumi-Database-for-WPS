@@ -52,7 +52,7 @@ describe('showConnectionTestDialog · 成功路径', () => {
     expect(body.textContent).toContain('GitHub')
     expect(body.textContent).toContain('123ms')
     expect(body.textContent).toContain('200')
-    expect(body.innerHTML).toContain('color:#4CAF50')
+    expect(body.innerHTML).toContain('color:var(--text-success)')
     // 成功时没有错误行
     expect(body.querySelector('.error-row')).toBeNull()
     expect(modal.style.display).toBe('block')
@@ -94,7 +94,7 @@ describe('showConnectionTestDialog · 失败路径', () => {
     expect(body.textContent).toContain('Gist')
     expect(body.textContent).toContain('401')
     expect(body.textContent).toContain('Bad credentials')
-    expect(body.innerHTML).toContain('color:#f44336')
+    expect(body.innerHTML).toContain('color:var(--text-danger)')
     expect(body.querySelector('.error-row')).not.toBeNull()
     expect(modal.style.display).toBe('block')
   })

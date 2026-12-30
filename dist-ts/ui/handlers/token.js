@@ -8,6 +8,30 @@ import { _T } from './_constants.js';
 // tOr 直连 locale-store：i18n/index 桶会经 locale-install 拉进 ts/index（模块顶层写 window），
 // node 单测一 import 就 ReferenceError。别改回桶。
 import { tOr } from '../../i18n/locale-store.js';
+/** Token 状态文字色：只引用 tokens.css 的主题化文字 token，深浅主题自动满足对比度 */
+const TOKEN_STATUS_COLORS = {
+    ok: 'var(--text-success)',
+    warning: 'var(--text-warn)',
+    danger: 'var(--accent-amber)',
+    expired: 'var(--text-danger)',
+};
+/** 过期紧迫程度 → 状态文字色（三处展示共用同一映射） */
+function resolveExpiryColor(status) {
+    switch (status) {
+        case 'warning': {
+            return TOKEN_STATUS_COLORS.warning;
+        }
+        case 'danger': {
+            return TOKEN_STATUS_COLORS.danger;
+        }
+        case 'expired': {
+            return TOKEN_STATUS_COLORS.expired;
+        }
+        default: {
+            return TOKEN_STATUS_COLORS.ok;
+        }
+    }
+}
 // ========== 业务对话框 ==========
 export function showTokenDialog(currentToken) {
     const defaultValue = (currentToken || loadBgToken()) ?? '';
@@ -43,7 +67,7 @@ export function updateTokenStatus() {
         return;
     const token = loadBgToken();
     if (token && token.length > 10) {
-        tokenStatus.style.color = '#4CAF50';
+        tokenStatus.style.color = TOKEN_STATUS_COLORS.ok;
         // 如果已经有用户名缓存，直接显示
         if (BGM.cache.username) {
             tokenStatus.textContent = `${_T.set}: ${BGM.cache.username}`;
@@ -66,7 +90,7 @@ export function updateTokenStatus() {
                 try {
                     const { userInfo, errorType } = await fetchBgmUserInfo();
                     if (userInfo?.username) {
-                        tokenStatus.style.color = '#4CAF50';
+                        tokenStatus.style.color = TOKEN_STATUS_COLORS.ok;
                         tokenStatus.textContent = `${_T.set}: ${userInfo.username}`;
                         updateUserIdStatus();
                         showUserProfile();
@@ -84,7 +108,7 @@ export function updateTokenStatus() {
                         // 网络错误：Token 本身可能有效，但无法连接到 BGM API
                         // 常见原因：被 GFW 墙、断网、DNS 失败
                         // 橙色警告
-                        tokenStatus.style.color = '#ff9800';
+                        tokenStatus.style.color = TOKEN_STATUS_COLORS.danger;
                         tokenStatus.textContent = `${_T.set} (${token.substring(0, 4)}...) ${tOr('handlers.token.networkStatus', '⚠ 网络无法连接')}`;
                         bgmLog(LOG_LEVELS.WARN, '[updateTokenStatus] 网络错误：无法连接到 BGM API（可能被 GFW 墙）');
                         showToast(tOr('handlers.token.networkToast', 'Token 已设置，但无法连接到 Bangumi API\n可能原因：网络被墙（GFW）或断网\nToken 本身可能有效，请在网络恢复后重试'), 'warn');
@@ -96,7 +120,7 @@ export function updateTokenStatus() {
                     }
                     else if (errorType === 'http') {
                         // HTTP 错误（如 401）：Token 失效
-                        tokenStatus.style.color = '#f44336';
+                        tokenStatus.style.color = TOKEN_STATUS_COLORS.expired;
                         tokenStatus.textContent = `${_T.set} (${tOr('handlers.token.invalidStatus', 'Token 可能失效')})`;
                         bgmLog(LOG_LEVELS.WARN, '[updateTokenStatus] HTTP 错误：Token 可能已失效');
                     }
@@ -112,7 +136,7 @@ export function updateTokenStatus() {
     }
     else {
         tokenStatus.textContent = _T.notSet;
-        tokenStatus.style.color = '#f44336';
+        tokenStatus.style.color = TOKEN_STATUS_COLORS.expired;
         BGM.cache.userId = null;
         BGM.cache.username = null;
         clearTokenExpires();
@@ -140,13 +164,13 @@ export function updateUserIdStatus() {
         const text = `${_T.set}: ${display}`;
         userIdStatusEls.forEach((element) => {
             element.textContent = text;
-            element.style.color = '#4CAF50';
+            element.style.color = TOKEN_STATUS_COLORS.ok;
         });
     }
     else {
         userIdStatusEls.forEach((element) => {
             element.textContent = _T.notSet;
-            element.style.color = '#f44336';
+            element.style.color = TOKEN_STATUS_COLORS.expired;
         });
     }
 }
@@ -392,49 +416,12 @@ export function showTokenExpiryInfo(expires) {
         expiresElement.textContent = `${_T.tokenExpiresLabel}: ${remaining.label}`;
         expiresElement.style.display = '';
         // 根据状态设置颜色
-        // green
-        let color = '#4CAF50';
-        switch (remaining.status) {
-            case 'warning': {
-                color = '#ffc107';
-                break;
-            }
-            case 'danger': {
-                color = '#ff9800';
-                break;
-            }
-            case 'expired': {
-                color = '#f44336';
-                break;
-            }
-            default: {
-                // 其余状态（normal）保持默认绿色
-                break;
-            }
-        }
+        const color = resolveExpiryColor(remaining.status);
         expiresElement.style.color = color;
     }
     // 更新 tokenStatus 状态颜色
     if (tokenStatusElement) {
-        let color = '#4CAF50';
-        switch (remaining.status) {
-            case 'warning': {
-                color = '#ffc107';
-                break;
-            }
-            case 'danger': {
-                color = '#ff9800';
-                break;
-            }
-            case 'expired': {
-                color = '#f44336';
-                break;
-            }
-            default: {
-                // 其余状态（normal）保持默认绿色
-                break;
-            }
-        }
+        const color = resolveExpiryColor(remaining.status);
         tokenStatusElement.style.color = color;
     }
     // 如果有用户头像区域，也在那里显示过期信息
@@ -461,25 +448,7 @@ export function showTokenExpiryInfo(expires) {
         }
         profileExpiresElement.textContent = `${icon} ${remaining.label}`;
         profileExpiresElement.style.display = '';
-        let color = '#4CAF50';
-        switch (remaining.status) {
-            case 'warning': {
-                color = '#ffc107';
-                break;
-            }
-            case 'danger': {
-                color = '#ff9800';
-                break;
-            }
-            case 'expired': {
-                color = '#f44336';
-                break;
-            }
-            default: {
-                // 其余状态（normal）保持默认绿色
-                break;
-            }
-        }
+        const color = resolveExpiryColor(remaining.status);
         profileExpiresElement.style.color = color;
     }
 }

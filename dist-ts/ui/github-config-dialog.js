@@ -18,8 +18,8 @@ export function showConnectionTestDialog(result) {
         local: '本地文件',
     };
     const sourceLabel = sourceTypeNames[sourceType] ?? sourceType;
-    // 构造结果详情 HTML
-    const statusColor = success ? '#4CAF50' : '#f44336';
+    // 构造结果详情 HTML（状态色走主题化文字 token，深浅主题都满足对比度）
+    const statusColor = success ? 'var(--text-success)' : 'var(--text-danger)';
     const statusText = success ? '✅ 连接成功' : '❌ 连接失败';
     const responseText = responseTime > 0 ? `${String(responseTime)}ms` : '超时';
     const statusCodeText = statusCode === null ? '无响应' : String(statusCode);

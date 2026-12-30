@@ -337,7 +337,7 @@ describe('token · updateTokenStatus', () => {
 
     const status = getElement('tokenStatus')
     expect(status.textContent).toBe(_T.notSet)
-    expect(status.style.color).toBe('rgb(244, 67, 54)')
+    expect(status.style.color).toBe('var(--text-danger)')
     expect(bgmCache.userId).toBeNull()
     expect(bgmCache.username).toBeNull()
     expect(m.clearTokenExpires).toHaveBeenCalled()
@@ -424,7 +424,7 @@ describe('token · updateTokenStatus', () => {
     await settle()
 
     // 无缓存 → 不会被 showTokenExpiryInfo 重刷，网络告警的橙色得以保留
-    expect(getElement('tokenStatus').style.color).toBe('rgb(255, 152, 0)')
+    expect(getElement('tokenStatus').style.color).toBe('var(--accent-amber)')
     expect(getElement('tokenExpiresDisplay').textContent).toBe('')
   })
 
@@ -437,7 +437,7 @@ describe('token · updateTokenStatus', () => {
     await settle()
 
     expect(getElement('tokenStatus').textContent).toContain('Token 可能失效')
-    expect(getElement('tokenStatus').style.color).toBe('rgb(244, 67, 54)')
+    expect(getElement('tokenStatus').style.color).toBe('var(--text-danger)')
   })
 
   it('解析错误 → 保持原显示（不改文案）', async () => {
@@ -489,7 +489,7 @@ describe('token · updateUserIdStatus', () => {
     expect(elements).toHaveLength(2)
     for (const element of elements) {
       expect(element.textContent).toBe(`${_T.set}: momo (100)`)
-      expect(element.style.color).toBe('rgb(76, 175, 80)')
+      expect(element.style.color).toBe('var(--text-success)')
     }
   })
 
@@ -510,7 +510,7 @@ describe('token · updateUserIdStatus', () => {
     token.updateUserIdStatus()
 
     expect(getElement('userIdStatus').textContent).toBe(_T.notSet)
-    expect(getElement('userIdStatus').style.color).toBe('rgb(244, 67, 54)')
+    expect(getElement('userIdStatus').style.color).toBe('var(--text-danger)')
   })
 
   it('状态未变化 → 跳过重复的 DOM 写入（内部快照去重）', () => {
@@ -941,10 +941,10 @@ describe('token · queryTokenStatus', () => {
 
 describe('token · showTokenExpiryInfo', () => {
   it.each([
-    ['normal', 'rgb(76, 175, 80)', '✅'],
-    ['warning', 'rgb(255, 193, 7)', '⚠️'],
-    ['danger', 'rgb(255, 152, 0)', '🔴'],
-    ['expired', 'rgb(244, 67, 54)', '⛔'],
+    ['normal', 'var(--text-success)', '✅'],
+    ['warning', 'var(--text-warn)', '⚠️'],
+    ['danger', 'var(--accent-amber)', '🔴'],
+    ['expired', 'var(--text-danger)', '⛔'],
   ])('状态 %s → 三处元素同步换色/换图标', (status, color, icon) => {
     mountExpiryElements()
     m.getTokenRemainingTime.mockReturnValue({ label: '剩余 3 天', status })
