@@ -104,7 +104,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--gap);
-  padding: clamp(10px, 0.9vw, 16px) clamp(16px, 1.4vw, 28px);
+  padding: clamp(var(--sp-2-5), 0.9vw, var(--sp-4)) clamp(var(--sp-4), 1.4vw, 28px);
   background: var(--bg-topbar);
   /* 不用 backdrop-filter: blur() 做毛玻璃：sticky 顶栏在滚动时要对背后内容
      逐帧模糊，WebView 里这一项就能让整页滚动掉帧；浮动窗口拖过顶栏区域时
@@ -141,7 +141,7 @@ body {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-1-5);
   flex-shrink: 0;
 }
 
@@ -217,7 +217,7 @@ body {
 .side-card .user-profile {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-2-5);
 }
 .side-card .user-avatar {
   width: 42px;
@@ -246,32 +246,32 @@ body {
 .token-status-line {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2-5);
   font-size: var(--fs-sm);
 }
 
 .nav-label {
-  font-size: 11px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-3);
-  margin: 4px 2px 8px;
+  margin: var(--sp-1) 2px var(--sp-2);
 }
 .nav {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sp-1);
 }
 .nav a {
   position: relative;
   z-index: 1; /* 高于滑动胶囊，保证文字/图标不被其背景覆盖 */
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
+  gap: var(--sp-2-5);
+  padding: 9px var(--sp-3);
   border-radius: var(--r-md);
   color: var(--text-2);
   text-decoration: none;
@@ -375,9 +375,9 @@ body.nav-icons-only .nav a::after {
   background: var(--bg-mantle);
   color: var(--text-1);
   border: 1px solid var(--border);
-  padding: 4px 10px;
+  padding: var(--sp-1) var(--sp-2-5);
   border-radius: var(--r-sm);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -401,7 +401,7 @@ body.nav-icons-only .nav a:hover::after {
 /* ---- 主区 ---- */
 .main {
   grid-area: main;
-  padding: clamp(12px, 1vw, 20px);
+  padding: clamp(var(--sp-3), 1vw, var(--sp-5));
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -414,7 +414,7 @@ body.nav-icons-only .nav a:hover::after {
   background: var(--bg-hero);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
-  padding: clamp(16px, 1.4vw, 24px);
+  padding: clamp(var(--sp-4), 1.4vw, var(--sp-6));
   box-shadow: var(--shadow-card);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -424,7 +424,7 @@ body.nav-icons-only .nav a:hover::after {
 .command-head {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--sp-1);
   min-width: 0;
 }
 .command-title {
@@ -432,7 +432,7 @@ body.nav-icons-only .nav a:hover::after {
      与标题同一行、右端对齐 —— div 块级时按钮会被挤到下一行（momo 反馈不对齐）。 */
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
   font-size: var(--fs-h2);
   font-weight: 700;
   color: var(--text-1);
@@ -451,7 +451,7 @@ body.nav-icons-only .nav a:hover::after {
 }
 /* 指令中心主按钮加大，作为视觉锚点 */
 .command-actions .bgm-btn {
-  padding: clamp(12px, 1vw, 15px) clamp(18px, 1.4vw, 26px);
+  padding: clamp(var(--sp-3), 1vw, 15px) clamp(18px, 1.4vw, 26px);
   font-size: var(--fs-ctrl);
   min-width: 0;
   justify-content: center; /* 等宽网格下居中，避免文字挤在左侧 */
@@ -500,12 +500,12 @@ body.nav-icons-only .nav a:hover::after {
   color: var(--text-1);
   font-size: var(--fs-h2);
   font-weight: 600;
-  margin-bottom: clamp(10px, 0.6vw, 14px);
-  padding-bottom: clamp(8px, 0.5vw, 12px);
+  margin-bottom: clamp(var(--sp-2-5), 0.6vw, var(--sp-3-5));
+  padding-bottom: clamp(var(--sp-2), 0.5vw, var(--sp-3));
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 .section h3::before {
   content: '';
@@ -518,7 +518,7 @@ body.nav-icons-only .nav a:hover::after {
 
 /* ============================ 6. 按钮 ==================================== */
 .bgm-btn {
-  padding: 11px 16px;
+  padding: 11px var(--sp-4);
   border: 1px solid transparent;
   border-radius: var(--r-md);
   cursor: pointer;
@@ -531,7 +531,7 @@ body.nav-icons-only .nav a:hover::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--sp-2);
   transition:
     transform var(--dur) var(--ease),
     background var(--dur),
@@ -585,12 +585,12 @@ body.nav-icons-only .nav a:hover::after {
 }
 
 .bgm-btn.small {
-  padding: 7px 12px;
+  padding: 7px var(--sp-3);
   font-size: var(--fs-sm);
 }
 .bgm-btn.tiny {
   padding: 5px 9px;
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 .bgm-btn-group {
@@ -649,8 +649,8 @@ body.nav-icons-only .nav a:hover::after {
 }
 .bgm-btn-split > .bgm-btn:last-child {
   flex: 0 0 auto;
-  padding-right: 8px;
-  padding-left: 8px;
+  padding-right: var(--sp-2);
+  padding-left: var(--sp-2);
   border-left: 1px solid var(--border);
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
@@ -666,7 +666,7 @@ body.nav-icons-only .nav a:hover::after {
 .form-group > label,
 .form-row > label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-1-5);
   color: var(--text-2);
   font-weight: 500;
   font-size: var(--fs-sm);
@@ -674,8 +674,8 @@ body.nav-icons-only .nav a:hover::after {
 .form-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: var(--sp-2-5);
+  margin-bottom: var(--sp-2-5);
 }
 .form-row label {
   flex: 0 0 96px;
@@ -687,7 +687,7 @@ select.input,
 .form-row input,
 .form-row select {
   width: 100%;
-  padding: 9px 12px;
+  padding: 9px var(--sp-3);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
   font-size: var(--fs-ctrl);
@@ -723,16 +723,16 @@ select.input option,
 .sheet-select-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: var(--sp-2);
 }
 
 /* 路径选择行：只读输入框 + 选择/清除按钮，输入框弹性占据剩余宽度 */
 .path-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 .path-row input[type='text'] {
   flex: 1 1 auto;
@@ -747,7 +747,7 @@ select.input option,
 .mode-selector {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 .radio-label {
   display: flex;
@@ -785,9 +785,9 @@ select.input option,
 .check-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  margin: 8px 0;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  margin: var(--sp-2) 0;
   background: var(--bg-surface);
   border-radius: var(--r-md);
   font-size: var(--fs-body);
@@ -805,8 +805,8 @@ select.input option,
 .token-display {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: var(--sp-2-5);
+  padding: var(--sp-3) var(--sp-3-5);
   background: var(--bg-surface);
   border-radius: var(--r-md);
   border: 1px solid var(--border);
@@ -814,21 +814,21 @@ select.input option,
 .token-status-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
   flex-wrap: wrap;
   justify-content: space-between;
 }
 .token-status-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
   flex-wrap: wrap;
   min-width: 0;
 }
 .token-status-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-2-5);
   flex-shrink: 0;
 }
 .token-user-info {
@@ -866,7 +866,7 @@ select.input option,
 }
 .token-buttons {
   display: flex;
-  gap: 6px;
+  gap: var(--sp-1-5);
   flex-wrap: wrap;
 }
 .token-expires,
@@ -893,15 +893,15 @@ select.input option,
   color: var(--text-3);
   font-size: var(--fs-sm);
   line-height: 1.6;
-  margin-top: 10px;
+  margin-top: var(--sp-2-5);
 }
 .hint code {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   background: var(--bg-surface);
   color: var(--text-2);
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 1px var(--sp-1-5);
+  border-radius: var(--r-xs);
   border: 1px solid var(--border);
 }
 .hint a {
@@ -924,9 +924,9 @@ select.input option,
 .range-info {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  margin: 10px 0;
+  gap: var(--sp-2);
+  padding: var(--sp-2-5) var(--sp-3);
+  margin: var(--sp-2-5) 0;
   background: var(--bg-surface);
   border-radius: var(--r-md);
   font-size: var(--fs-sm);
@@ -951,7 +951,7 @@ select.input option,
 
 /* 状态徽标（成功/错误/警告） */
 .status {
-  padding: 10px 14px;
+  padding: var(--sp-2-5) var(--sp-3-5);
   border-radius: var(--r-md);
   text-align: center;
   font-size: var(--fs-body);
@@ -973,7 +973,7 @@ select.input option,
   background: var(--bg-surface);
   border-radius: var(--r-md);
   padding: 3px;
-  margin-bottom: 12px;
+  margin-bottom: var(--sp-3);
   border: 1px solid var(--border);
   /* 不要在这里再套一层 overflow-x：外层先滚会吃掉 .preview-box 的横向滚动条，
      而外层高度随内容走，滚动条被推到最底下，鼠标根本够不到 */
@@ -997,7 +997,7 @@ select.input option,
 .preview-box th {
   background: var(--bg-surface);
   color: var(--text-1);
-  padding: 10px 10px;
+  padding: var(--sp-2-5) var(--sp-2-5);
   text-align: left;
   font-weight: 600;
   position: sticky;
@@ -1006,7 +1006,7 @@ select.input option,
   white-space: nowrap;
 }
 .preview-box td {
-  padding: 9px 10px;
+  padding: 9px var(--sp-2-5);
   border-bottom: 1px solid var(--border);
   color: var(--text-2);
   vertical-align: middle;
@@ -1021,7 +1021,7 @@ select.input option,
 .preview-box .row-num {
   font-weight: 600;
   color: var(--text-3);
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 /* ---- 放大预览（🔍 按钮）----
@@ -1035,7 +1035,7 @@ select.input option,
   flex-direction: column;
   padding: 0;
   background: var(--bg-base);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
 }
 .enlarge-preview-header {
@@ -1043,7 +1043,7 @@ select.input option,
   align-items: center;
   justify-content: space-between;
   margin-bottom: 0;
-  padding: 14px 20px;
+  padding: var(--sp-3-5) var(--sp-5);
   border-bottom: 1px solid var(--border-strong);
 }
 .enlarge-preview-header .bgm-dialog-title {
@@ -1080,7 +1080,7 @@ select.input option,
 }
 .enlarged-preview-box::-webkit-scrollbar-thumb {
   background: var(--text-3);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 }
 .enlarged-preview-box::-webkit-scrollbar-thumb:hover {
   background: var(--text-2);
@@ -1090,13 +1090,13 @@ select.input option,
 .guide {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sp-2-5);
 }
 .step {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: var(--sp-3);
+  padding: var(--sp-2-5) var(--sp-3);
   background: var(--bg-surface);
   border-radius: var(--r-md);
   font-size: var(--fs-body);
@@ -1112,7 +1112,7 @@ select.input option,
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--fs-body);
 }
 
 .format-table table {
@@ -1182,7 +1182,7 @@ select.input option,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: var(--sp-4) var(--sp-5);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
@@ -1201,15 +1201,15 @@ select.input option,
 }
 .modal-body,
 .detail-modal-body {
-  padding: 18px 20px;
+  padding: 18px var(--sp-5);
   overflow-y: auto;
   flex: 1;
 }
 .modal-footer {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 12px 20px;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
   border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
@@ -1250,7 +1250,7 @@ select.input option,
 .preview-box::-webkit-scrollbar-thumb,
 .detail-modal-body::-webkit-scrollbar-thumb {
   background: var(--bg-surface-2);
-  border-radius: 4px;
+  border-radius: var(--r-xs);
 }
 .sidebar::-webkit-scrollbar-thumb:hover,
 .preview-box::-webkit-scrollbar-thumb:hover {
@@ -1327,12 +1327,12 @@ select.input option,
     min-width: 0; /* 允许收缩，保证 flex-wrap 在窄态真正换行显示全部项 */
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--sp-1-5);
   }
   .nav a,
   body.nav-icons-only .nav a {
     white-space: nowrap;
-    padding: 8px 12px;
+    padding: var(--sp-2) var(--sp-3);
     justify-content: flex-start;
     position: relative;
     z-index: 1; /* 窄态同样需置于滑动胶囊之上 */
@@ -1344,7 +1344,7 @@ select.input option,
      （样式化 ::after 定位于条目右侧，横排换行时会被侧栏 overflow 裁剪，故窄态不启用） */
   body.nav-icons-only .nav a {
     justify-content: center;
-    padding: 8px 10px;
+    padding: var(--sp-2) var(--sp-2-5);
   }
   body.nav-icons-only .nav a .nav-text {
     display: none;
@@ -1373,14 +1373,14 @@ select.input option,
     display: none;
   }
   .section {
-    padding: 14px;
+    padding: var(--sp-3-5);
   }
   .nav {
-    gap: 4px;
+    gap: var(--sp-1);
   }
   .nav a {
-    padding: 7px 10px;
-    font-size: 12.5px;
+    padding: 7px var(--sp-2-5);
+    font-size: var(--fs-sm);
   }
 }
 
@@ -1389,7 +1389,7 @@ select.input option,
    把页面撑出横向滚动条，用户要左右拖才能看完一块卡片。 */
 @media (max-width: 400px) {
   .section {
-    padding: 10px;
+    padding: var(--sp-2-5);
   }
   /* 行容器统一允许换行：按钮行 / 下拉行 / 统计条在极窄下各占一行 */
   .bgm-btn-row,
@@ -1411,10 +1411,10 @@ select.input option,
   }
   /* 顶栏品牌副标题在 620px 已隐藏，极窄下把主标题也收紧 */
   .topbar {
-    padding: 8px 10px;
+    padding: var(--sp-2) var(--sp-2-5);
   }
   .brand-title {
-    font-size: 14px;
+    font-size: var(--fs-body);
   }
 }
 
@@ -1532,13 +1532,13 @@ select.input option,
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sp-1-5);
 }
 .module-order-item {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 8px 10px;
+  padding: var(--sp-2) var(--sp-2-5);
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -1557,9 +1557,9 @@ select.input option,
   cursor: grab;
   user-select: none;
   color: var(--text-3);
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 1;
-  padding: 2px 4px;
+  padding: 2px var(--sp-1);
   border-radius: var(--r-sm);
 }
 .module-order-handle:active {
@@ -1578,12 +1578,12 @@ select.input option,
 }
 .module-order-btns {
   display: flex;
-  gap: 4px;
+  gap: var(--sp-1);
   flex: 0 0 auto;
 }
 .module-order-btns .bgm-btn {
   min-width: 0;
-  padding: 2px 8px;
+  padding: 2px var(--sp-2);
   line-height: 1.4;
 }
 .module-order-item .bgm-btn[disabled] {
@@ -1597,8 +1597,8 @@ select.input option,
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  padding: var(--sp-2) var(--sp-2-5);
+  margin-bottom: var(--sp-1-5);
   background: var(--bg-surface-2);
   border: 1px dashed var(--border-strong);
   border-radius: var(--r-md);
@@ -1615,14 +1615,14 @@ select.input option,
 .shortcut-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sp-1-5);
   margin-bottom: var(--sp-3);
 }
 .shortcut-row {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 8px 10px;
+  padding: var(--sp-2) var(--sp-2-5);
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -1650,7 +1650,7 @@ select.input option,
 }
 .shortcut-conflicts {
   margin: 0 0 var(--sp-3);
-  padding: 8px 10px;
+  padding: var(--sp-2) var(--sp-2-5);
   border: 1px solid var(--warning);
   border-radius: var(--r-md);
   color: var(--warning);
@@ -1702,14 +1702,14 @@ body.is-nav-hidden .global {
 .account-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sp-1-5);
   margin-bottom: var(--sp-3);
 }
 .account-row {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 8px 10px;
+  padding: var(--sp-2) var(--sp-2-5);
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -1738,7 +1738,7 @@ body.is-nav-hidden .global {
   z-index: 900;
   min-width: 200px;
   max-width: 260px;
-  padding: 6px;
+  padding: var(--sp-1-5);
   background: var(--bg-surface-2);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
@@ -1750,7 +1750,7 @@ body.is-nav-hidden .global {
 .account-menu-item {
   display: block;
   width: 100%;
-  padding: 8px 10px;
+  padding: var(--sp-2) var(--sp-2-5);
   border: none;
   border-radius: var(--r-sm);
   background: transparent;
@@ -1766,14 +1766,14 @@ body.is-nav-hidden .global {
   color: var(--primary);
 }
 .account-menu-hint {
-  margin: 4px 6px 8px;
+  margin: var(--sp-1) var(--sp-1-5) var(--sp-2);
   font-size: var(--fs-sm);
   color: var(--text-2);
   line-height: 1.5;
 }
 .account-menu-manage {
   border-top: 1px solid var(--border);
-  margin-top: 4px;
-  padding-top: 8px;
+  margin-top: var(--sp-1);
+  padding-top: var(--sp-2);
   color: var(--text-2);
 }

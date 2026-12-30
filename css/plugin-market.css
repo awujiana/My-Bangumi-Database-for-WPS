@@ -16,8 +16,8 @@ body[data-page='plugin-market'] .global {
 .plugin-market-main {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
   overflow-y: auto;
 }
 
@@ -25,47 +25,47 @@ body[data-page='plugin-market'] .global {
   background: var(--bg-base);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
-  padding: 12px 14px;
+  padding: var(--sp-3) var(--sp-3-5);
 }
 
 .plugin-section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
 }
 
 .plugin-section-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--text-1);
 }
 
 .plugin-count {
-  font-size: 12px;
+  font-size: var(--fs-sm);
   color: var(--text-2);
 }
 
 .plugin-hint {
-  margin: 4px 0 10px;
-  font-size: 12px;
+  margin: var(--sp-1) 0 var(--sp-2-5);
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--text-2);
 }
 
 .plugin-hint code {
-  font-size: 11px;
-  padding: 1px 4px;
-  border-radius: 4px;
+  font-size: var(--fs-sm);
+  padding: 1px var(--sp-1);
+  border-radius: var(--r-xs);
   background: var(--bg-surface);
   color: var(--text-1);
 }
 
 .plugin-source-row {
   display: flex;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 
 .plugin-source-input {
@@ -76,16 +76,16 @@ body[data-page='plugin-market'] .global {
 .plugin-checkbox-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  font-size: 12px;
+  gap: var(--sp-1-5);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
   color: var(--text-2);
   cursor: pointer;
 }
 
 .plugin-message {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   min-height: 16px;
   color: var(--text-2);
@@ -106,40 +106,40 @@ body[data-page='plugin-market'] .global {
 .plugin-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sp-2);
 }
 
 .plugin-item {
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 10px 12px;
+  border-radius: var(--r-base);
+  padding: var(--sp-2-5) var(--sp-3);
   background: var(--bg-surface);
 }
 
 .plugin-item-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--sp-2);
   flex-wrap: wrap;
 }
 
 .plugin-item-name {
-  font-size: 13px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--text-1);
 }
 
 .plugin-item-version {
-  font-size: 11px;
-  padding: 1px 6px;
+  font-size: var(--fs-sm);
+  padding: 1px var(--sp-1-5);
   border-radius: var(--r-pill);
   background: var(--bg-base);
   color: var(--text-2);
 }
 
 .plugin-item-badge {
-  font-size: 11px;
-  padding: 1px 6px;
+  font-size: var(--fs-sm);
+  padding: 1px var(--sp-1-5);
   border-radius: var(--r-pill);
   /* 深蓝实心底 + 恒定白字：#4a9eff 上白字只有 2.75:1，
      而 --text-on-accent 在深色主题会给深字 → 深底深字同样失守。 */
@@ -149,8 +149,8 @@ body[data-page='plugin-market'] .global {
 
 /* 签名徽标：只有「已验证」用成功色，其余都是提示/警告 —— 颜色本身就在告诉用户该不该信 */
 .plugin-signature-badge {
-  font-size: 11px;
-  padding: 1px 6px;
+  font-size: var(--fs-sm);
+  padding: 1px var(--sp-1-5);
   border-radius: var(--r-pill);
   border: 1px solid currentColor;
   color: var(--text-3);
@@ -170,15 +170,15 @@ body[data-page='plugin-market'] .global {
 }
 
 .plugin-item-desc {
-  margin: 6px 0 0;
-  font-size: 12px;
+  margin: var(--sp-1-5) 0 0;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--text-2);
 }
 
 .plugin-item-meta {
-  margin: 6px 0 0;
-  font-size: 11px;
+  margin: var(--sp-1-5) 0 0;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--text-3);
   word-break: break-all;
@@ -187,14 +187,14 @@ body[data-page='plugin-market'] .global {
 .plugin-permissions {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
 }
 
 .plugin-permission {
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 4px;
+  font-size: var(--fs-sm);
+  padding: 1px var(--sp-1-5);
+  border-radius: var(--r-xs);
   border: 1px solid var(--border-subtle);
   color: var(--text-2);
 }
@@ -206,14 +206,14 @@ body[data-page='plugin-market'] .global {
 
 .plugin-item-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--sp-1-5);
+  margin-top: var(--sp-2-5);
   flex-wrap: wrap;
 }
 
 .plugin-empty {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
   color: var(--text-3);
 }
 
@@ -221,12 +221,12 @@ body[data-page='plugin-market'] .global {
   margin: 0;
   max-height: 200px;
   overflow: auto;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: var(--sp-2) var(--sp-2-5);
+  border-radius: var(--r-base);
   background: var(--bg-surface);
   color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-all;
@@ -236,7 +236,7 @@ body[data-page='plugin-market'] .global {
   background: transparent;
   border: none;
   color: var(--text-link);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   cursor: pointer;
   padding: 0;
 }
@@ -246,8 +246,8 @@ body[data-page='plugin-market'] .global {
 }
 
 .plugin-spec-row {
-  margin: 10px 0 0;
-  font-size: 12px;
+  margin: var(--sp-2-5) 0 0;
+  font-size: var(--fs-sm);
 }
 
 .plugin-spec-link {

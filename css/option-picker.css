@@ -8,14 +8,14 @@
 .bgm-option-picker-radio {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--sp-1-5);
 }
 
 .bgm-option-picker-radio-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: var(--sp-1-5);
+  padding: var(--sp-1-5) var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-surface);
@@ -36,7 +36,7 @@
 
 .bgm-option-picker-select {
   width: 100%;
-  padding: 7px 10px;
+  padding: 7px var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-surface);
@@ -46,8 +46,8 @@
 
 .bgm-option-picker-search {
   width: 100%;
-  margin-bottom: 6px;
-  padding: 7px 10px;
+  margin-bottom: var(--sp-1-5);
+  padding: 7px var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-surface);
@@ -66,7 +66,7 @@
 .bgm-option-picker-item {
   display: block;
   width: 100%;
-  padding: 7px 10px;
+  padding: 7px var(--sp-2-5);
   border: none;
   border-bottom: 1px solid var(--border);
   background: transparent;
@@ -93,7 +93,7 @@
 
 .bgm-option-picker-empty {
   margin: 0;
-  padding: 8px 10px;
+  padding: var(--sp-2) var(--sp-2-5);
   color: var(--text-3);
   font-size: var(--fs-sm);
 }

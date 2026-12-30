@@ -27,7 +27,7 @@
 .conditional-format-select {
   flex: 1;
   min-width: 0;
-  padding: 7px 30px 7px 10px;
+  padding: 7px 30px 7px var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   /* 自定义下拉箭头：原生箭头被自定义 background 盖住后，深色主题下看不清 /
@@ -68,7 +68,7 @@
 .conditional-format-toolbar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px var(--sp-3);
+  gap: var(--sp-1-5) var(--sp-3);
   margin: var(--sp-3) 0;
   align-items: center;
 }
@@ -76,7 +76,7 @@
 .conditional-format-search {
   grid-column: span 2;
   min-width: 0;
-  padding: 7px 10px;
+  padding: 7px var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-surface);
@@ -120,7 +120,7 @@
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: 4px 0;
+  padding: var(--sp-1) 0;
   color: var(--text-2);
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -136,11 +136,11 @@
 }
 
 .conditional-format-group-count {
-  padding: 0 8px;
+  padding: 0 var(--sp-2);
   border-radius: var(--r-pill);
   background: var(--bg-surface-2);
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 400;
 }
 
@@ -149,14 +149,14 @@
 .conditional-format-group-actions {
   margin-left: auto;
   display: flex;
-  gap: 4px;
+  gap: var(--sp-1);
 }
 
 .conditional-format-group-action {
   width: 24px;
   height: 24px;
   padding: 0;
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1;
   color: var(--text-3);
   background: transparent;
@@ -185,14 +185,14 @@
 }
 
 .conditional-format-existing-group .conditional-format-group-title {
-  padding: 6px 0;
+  padding: var(--sp-1-5) 0;
   border-bottom: 1px solid var(--border-faint);
 }
 
 /* 组名多半是公式模式串（=$J2="*"），等宽更好读 */
 .conditional-format-existing-group .conditional-format-group-name {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 /* 组标题的组级操作：✎ 重命名 / ✕ 解散（见 buildForeignRuleGroupsHtml）。
@@ -208,7 +208,7 @@
   border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1;
   cursor: pointer;
 }
@@ -240,13 +240,13 @@
 .conditional-format-cell-input {
   width: 100%;
   min-width: 0;
-  padding: 2px 6px;
+  padding: 2px var(--sp-1-5);
   border: 1px solid var(--accent);
   border-radius: var(--r-sm);
   background: var(--bg-surface);
   color: var(--text-1);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 /* 分组折叠：只藏规则行，标题与计数仍在——用户看得见「这组有多少条、收起着」。
@@ -269,7 +269,7 @@
   border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1;
   cursor: pointer;
 }
@@ -283,7 +283,7 @@
   flex: 0 0 auto;
   min-width: 1.6em;
   text-align: center;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   opacity: 0.7;
 }
 
@@ -303,7 +303,7 @@
   align-items: center;
   gap: var(--sp-3);
   min-height: var(--table-row-h, auto);
-  padding: 8px 0;
+  padding: var(--sp-2) 0;
   border-bottom: 1px solid var(--border-faint);
 }
 
@@ -313,8 +313,8 @@
 
 /* 规则库的表头行：比数据行紧一点（它是标签，不是内容） */
 .conditional-format-rule--head {
-  padding: 4px 0;
-  font-size: 12px;
+  padding: var(--sp-1) 0;
+  font-size: var(--fs-sm);
 }
 
 .conditional-format-rule-hidden {
@@ -336,7 +336,7 @@
   height: 24px;
   padding: 0;
   border: 0.5px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   cursor: pointer;
 }
 
@@ -364,7 +364,7 @@
 
 .conditional-format-rule-meta {
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -387,7 +387,7 @@
   border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
-  font-size: 13px;
+  font-size: var(--fs-body);
   cursor: pointer;
 }
 
@@ -508,9 +508,9 @@
   align-items: center;
   gap: var(--sp-2);
   min-height: var(--table-row-h, auto);
-  padding: 6px 10px;
+  padding: var(--sp-1-5) var(--sp-2-5);
   border-bottom: 1px solid var(--border-faint);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   cursor: pointer;
 }
 
@@ -577,7 +577,7 @@
 .conditional-format-input,
 .conditional-format-textarea {
   width: 100%;
-  padding: 7px 10px;
+  padding: 7px var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-surface);
@@ -588,7 +588,7 @@
 
 .conditional-format-textarea {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-body);
   resize: vertical;
 }
 
@@ -632,7 +632,7 @@
   gap: var(--sp-2);
   align-items: center;
   min-height: var(--table-row-h, auto);
-  padding: 6px 8px;
+  padding: var(--sp-1-5) var(--sp-2);
   border-bottom: 0.5px solid var(--border);
   font-size: var(--fs-sm);
 }
@@ -670,7 +670,7 @@
   width: 18px;
   height: 18px;
   border: 0.5px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--r-xs);
 }
 
 .conditional-format-color-row {
@@ -702,13 +702,13 @@
 
 .conditional-format-color-text {
   width: 92px;
-  padding: 6px 8px;
+  padding: var(--sp-1-5) var(--sp-2);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--bg-surface);
   color: var(--text-1);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-body);
 }
 
 /* 规则行拖拽把手（⋮⋮）：从把手起拖，行内其余交互元素不抢手势。
@@ -718,7 +718,7 @@
   color: var(--text-3);
   cursor: grab;
   user-select: none;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   letter-spacing: -2px;
 }
 
@@ -727,7 +727,7 @@
 }
 
 .conditional-format-bold-box {
-  padding-bottom: 6px;
+  padding-bottom: var(--sp-1-5);
   color: var(--text-1);
   font-size: var(--fs-body);
 }
@@ -761,7 +761,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 20px 16px;
+  padding: var(--sp-5) var(--sp-4);
   background: var(--bg-overlay);
 }
 
@@ -799,14 +799,14 @@
 .conditional-format-modal-list {
   max-height: 180px;
   margin: 0 0 var(--sp-3);
-  padding-left: 20px;
+  padding-left: var(--sp-5);
   overflow: auto;
   color: var(--text-2);
-  font-size: 13px;
+  font-size: var(--fs-body);
 }
 
 .conditional-format-modal-list li {
-  margin-bottom: 4px;
+  margin-bottom: var(--sp-1);
   word-break: break-all;
 }
 
@@ -843,7 +843,7 @@
    ===================================================================== */
 .conditional-format-table {
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--r-base);
   overflow: hidden;
   background: var(--fill-1);
 }
@@ -869,9 +869,9 @@
   gap: var(--sp-2);
   align-items: center;
   min-height: var(--table-row-h, auto);
-  padding: 6px var(--sp-2);
+  padding: var(--sp-1-5) var(--sp-2);
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 .conditional-format-table .conditional-format-row:last-child {
@@ -916,18 +916,18 @@
 .conditional-format-col-type {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--sp-1);
   min-width: 0;
   color: var(--text-1);
 }
 
 .conditional-format-tag-warn {
   flex: 0 0 auto;
-  padding: 0 4px;
-  border-radius: 3px;
+  padding: 0 var(--sp-1);
+  border-radius: var(--r-xs);
   background: color-mix(in srgb, var(--warning) 18%, transparent);
   color: var(--warn);
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   font-style: normal;
 }
 
@@ -942,7 +942,7 @@
 
 .conditional-format-col-formula {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-sm);
 }
 
 .conditional-format-col-stop {
@@ -966,10 +966,10 @@
   height: 24px;
   padding: 0;
   border: none;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: transparent;
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1;
   cursor: pointer;
 }
@@ -989,7 +989,7 @@
   width: 30px;
   height: 24px;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   overflow: hidden;
 }
 
@@ -1017,7 +1017,7 @@
 
 .conditional-format-pager-label {
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 
 /* =====================================================================
@@ -1048,7 +1048,7 @@
   gap: var(--sp-2);
   padding: var(--sp-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--r-base);
   background: var(--fill-2);
 }
 
@@ -1059,7 +1059,7 @@
 .conditional-format-batch-count {
   margin-right: auto;
   color: var(--text-2);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
@@ -1101,7 +1101,7 @@
   align-items: center;
   gap: var(--sp-2);
   color: var(--text-2);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   white-space: nowrap;
 }
 
@@ -1128,7 +1128,7 @@
 
 .conditional-format-dialog-label {
   color: var(--text-2);
-  font-size: 12px;
+  font-size: var(--fs-sm);
   white-space: nowrap;
 }
 
@@ -1164,7 +1164,7 @@
   width: 24px;
   height: 24px;
   padding: 0;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1;
   color: var(--text-3);
   background: transparent;
@@ -1272,7 +1272,7 @@
   border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
-  font-size: 11px;
+  font-size: var(--fs-sm);
   line-height: 1;
   cursor: pointer;
 }
@@ -1320,8 +1320,8 @@
 /* 阻断标记：红色语义色（这条不修就写不进去，必须让用户第一眼看见） */
 .conditional-format-doctor-flag {
   flex: 0 0 auto;
-  padding: 1px 6px;
-  font-size: 11px;
+  padding: 1px var(--sp-1-5);
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--danger);
   border: 1px solid currentColor;
@@ -1335,14 +1335,14 @@
 .conditional-format-doctor-issues {
   margin: var(--sp-2) 0;
   padding-left: 1.2em;
-  font-size: 12px;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--text-2);
 }
 
 .conditional-format-doctor-issue code {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--fs-sm);
   word-break: break-all;
 }
 
@@ -1355,7 +1355,7 @@
 .conditional-format-doctor-fields label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 11px;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
   color: var(--text-3);
 }

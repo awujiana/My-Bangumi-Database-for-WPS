@@ -43,7 +43,7 @@ body[data-page='donate'] .donate-main {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: clamp(16px, 2vw, 28px);
+  padding: clamp(var(--sp-4), 2vw, 28px);
 }
 
 .donate-card {
@@ -53,7 +53,7 @@ body[data-page='donate'] .donate-main {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-card);
-  padding: clamp(20px, 2.4vw, 32px);
+  padding: clamp(var(--sp-5), 2.4vw, var(--sp-8));
   text-align: center;
 }
 
@@ -119,7 +119,7 @@ body[data-page='donate'] .donate-main {
   max-width: calc(100% - 26px);
   height: auto;
   /* 静区：二维码四周留白，扫码器需要 */
-  padding: 12px;
+  padding: var(--sp-3);
   box-sizing: content-box;
   /* 有意硬编码纯白：二维码静区必须是不透明白，扫码器才认（两套主题一致），
      换成 --bg-base 会在深色主题变成一片黑，扫码直接失败。 */
