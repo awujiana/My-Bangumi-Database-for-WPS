@@ -22,8 +22,8 @@
   border-radius: var(--r-sm);
   cursor: pointer;
   transition:
-    color 0.15s,
-    border-color 0.15s;
+    color var(--dur-fast),
+    border-color var(--dur-fast);
 }
 
 .detachable-trigger:hover {

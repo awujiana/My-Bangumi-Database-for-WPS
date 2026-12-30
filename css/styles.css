@@ -56,7 +56,9 @@
     padding: var(--sp-1) var(--sp-2);
     line-height: 1;
     border-radius: var(--r-sm);
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      color var(--dur) var(--ease);
     width: 32px;
     height: 32px;
     display: flex;
@@ -141,7 +143,10 @@
     font-size: var(--fs-body);
     background: linear-gradient(135deg, var(--accent-blue-deep) 0%, var(--accent-blue-deeper) 100%);
     color: var(--on-solid-dark);
-    transition: all 0.2s;
+    transition:
+      transform var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease),
+      background var(--dur) var(--ease);
 }
 
 .modal-action-btn:hover {
@@ -167,7 +172,9 @@
     padding: var(--sp-1) var(--sp-2);
     line-height: 1;
     border-radius: var(--r-sm);
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      color var(--dur) var(--ease);
     width: 32px;
     height: 32px;
     display: flex;
@@ -250,7 +257,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
     padding: 0;
 }
 
@@ -280,7 +290,7 @@ body {
     padding: 18px;
     margin-bottom: var(--sp-3);
     box-shadow: var(--shadow-md);
-    transition: transform 0.2s;
+    transition: transform var(--dur);
     overflow: hidden;
 }
 
@@ -323,7 +333,12 @@ body {
     border-radius: var(--r-base);
     cursor: pointer;
     font-size: var(--fs-body);
-    transition: all 0.3s;
+    transition:
+      background var(--dur-slow) var(--ease),
+      color var(--dur-slow) var(--ease),
+      border-color var(--dur-slow) var(--ease),
+      box-shadow var(--dur-slow) var(--ease),
+      transform var(--dur-slow) var(--ease);
     background: var(--bg-surface);
     color: var(--text-1);
     display: flex;
@@ -409,7 +424,7 @@ body {
     padding: 2px var(--sp-1-5);
     border-radius: var(--r-xs);
     background: var(--fill-3);
-    transition: color 0.3s, background 0.3s;
+    transition: color var(--dur-slow), background var(--dur-slow);
 }
 
 .profile-expires {
@@ -418,7 +433,7 @@ body {
     padding: 1px var(--sp-1);
     border-radius: var(--r-xs);
     margin-top: 2px;
-    transition: color 0.3s;
+    transition: color var(--dur-slow);
 }
 
 #tokenStatus, #userIdStatus {
@@ -470,7 +485,7 @@ body {
     color: var(--text-1);
     font-size: var(--fs-body);
     font-family: 'Maple Mono', monospace;
-    transition: border-color 0.2s;
+    transition: border-color var(--dur);
 }
 
 .form-row input:focus {
@@ -588,7 +603,7 @@ body {
     font-size: var(--fs-body);
     font-family: 'Maple Mono', monospace;
     cursor: pointer;
-    transition: border-color 0.2s;
+    transition: border-color var(--dur);
 }
 
 .form-row select:focus {
@@ -625,7 +640,10 @@ body {
     border: 2px solid var(--border-strong);
     border-radius: var(--r-base);
     font-size: var(--fs-body);
-    transition: all 0.3s;
+    transition:
+      border-color var(--dur-slow) var(--ease),
+      box-shadow var(--dur-slow) var(--ease),
+      background var(--dur-slow) var(--ease);
     background: var(--bg-surface-2);
     color: var(--text-1);
 }
@@ -864,7 +882,10 @@ select.input {
     background: var(--bg-surface-2);
     border-radius: var(--r-base);
     cursor: pointer;
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
     border: 2px solid transparent;
 }
 
@@ -1214,7 +1235,9 @@ select.input {
     padding: var(--sp-1) var(--sp-2);
     line-height: 1;
     border-radius: var(--r-sm);
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      color var(--dur) var(--ease);
     width: 32px;
     height: 32px;
     display: flex;
@@ -1537,7 +1560,12 @@ select.input {
     font-size: var(--fs-body);
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
     min-width: 80px;
 }
 
@@ -1601,7 +1629,10 @@ select.input {
     background: var(--bg-surface-2);
     color: var(--text-1);
     margin-top: var(--sp-3);
-    transition: all 0.2s;
+    transition:
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease),
+      background var(--dur) var(--ease);
 }
 
 .bgm-input-field:focus {
@@ -1625,7 +1656,7 @@ select.input {
     color: var(--text-1);
     box-shadow: var(--shadow-md);
     opacity: 0;
-    transition: opacity 0.3s, transform 0.3s;
+    transition: opacity var(--dur-slow), transform var(--dur-slow);
     pointer-events: none;
 }
 
@@ -1887,7 +1918,10 @@ select.input {
     color: var(--text-2);
     font-size: var(--fs-sm);
     cursor: pointer;
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease);
     white-space: nowrap;
 }
 
@@ -1917,7 +1951,7 @@ select.input {
     border-radius: var(--r-base);
     margin-bottom: var(--sp-1-5);
     overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color var(--dur), box-shadow var(--dur);
 }
 
 .detail-item:hover {
@@ -1979,7 +2013,9 @@ select.input {
     font-size: var(--fs-sm);
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition:
+      background var(--dur) var(--ease),
+      transform var(--dur) var(--ease);
     background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-strong));
     color: var(--text-on-accent);
     flex-shrink: 0;
@@ -2431,7 +2467,7 @@ select.input {
     color: var(--base);
     font-size: var(--fs-sm);
     font-weight: 600;
-    transition: width 0.3s;
+    transition: width var(--dur-slow);
 }
 
 .bgm-progress__current {
@@ -2828,7 +2864,10 @@ select.input {
     color: var(--text-1) !important;
     min-height: 44px;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition:
+      border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease),
+      background var(--dur) var(--ease);
 }
 
 .time-filter-select:hover {
@@ -2915,7 +2954,7 @@ select.input {
     padding: var(--sp-3-5) var(--sp-2-5);
     text-align: center;
     border-top: 3px solid var(--overlay0);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .bgm-result-stat-card:hover {
@@ -3395,7 +3434,7 @@ body {
     border-radius: var(--r-pill);
     overflow: hidden;
     box-shadow: 0.06em 0.06em 0.125em var(--shadow-highlight);
-    transition: background-color 0.3s ease;
+    transition: background-color var(--dur-slow) var(--ease);
 }
 
 .theme-toggle__container::after {
@@ -3425,7 +3464,7 @@ html[data-theme='dark'] .theme-toggle__container {
         0.05em 0.05em 0.05em 0em rgba(254, 255, 239, 0.61) inset,
         0em -0.05em 0.05em 0em #a1872a inset, 0 0 0 0.625em var(--halo-color),
         0 0 0 1.25em var(--halo-color), 0 0 0 1.875em var(--halo-color);
-    transition: transform 0.3s ease;
+    transition: transform var(--dur-slow) var(--ease);
 }
 
 html[data-theme='dark'] .theme-toggle__sun {
@@ -3440,7 +3479,7 @@ html[data-theme='dark'] .theme-toggle__sun {
     background-color: var(--color-moon);
     border-radius: inherit;
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    transition: transform var(--dur-slow) var(--ease);
     box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset,
         0em -0.062em 0.062em 0em #969696 inset;
 }
@@ -3486,7 +3525,7 @@ html[data-theme='dark'] .theme-toggle__moon-mask {
     width: 2.75em;
     color: var(--color-star);
     transform: translateY(-2em);
-    transition: transform 0.3s ease;
+    transition: transform var(--dur-slow) var(--ease);
 }
 
 .theme-toggle__stars svg {
@@ -3519,7 +3558,7 @@ html[data-theme='dark'] .theme-toggle__stars {
         2.625em 0em var(--color-cloud-back), 3.375em -0.437em var(--color-cloud-back),
         4em -0.625em var(--color-cloud-back),
         4.125em -2.125em 0 0.437em var(--color-cloud-back);
-    transition: transform 0.3s ease;
+    transition: transform var(--dur-slow) var(--ease);
 }
 
 html[data-theme='dark'] .theme-toggle__clouds {
@@ -3744,7 +3783,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 }
 
 .bgm-donut-svg circle {
-    transition: stroke-dasharray 0.6s ease, stroke-dashoffset 0.6s ease;
+    transition: stroke-dasharray 0.6s var(--ease), stroke-dashoffset 0.6s var(--ease);
 }
 
 .bgm-donut-center {
@@ -3827,7 +3866,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 .bgm-bar-fill {
     height: 100%;
     border-radius: var(--r-xs);
-    transition: width 0.6s ease;
+    transition: width 0.6s var(--ease);
     min-width: 0;
     position: relative;
     overflow: hidden;
@@ -4316,7 +4355,7 @@ body.solo-mode .main > .command-center:not([hidden]) {
     cursor: pointer;
     z-index: var(--z-float);
     box-shadow: var(--shadow-sm);
-    transition: background 0.2s, transform 0.15s, opacity 0.2s;
+    transition: background var(--dur), transform var(--dur-fast), opacity var(--dur);
     user-select: none;
 }
 

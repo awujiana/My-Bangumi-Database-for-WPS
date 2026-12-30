@@ -40,8 +40,8 @@ body.sortable-dragging {
 /* 放置动画：松手后浮层从指针处飞到新位置（JS 写 left/top transition） */
 .sortable-overlay.is-dropping {
   transition:
-    left 140ms var(--ease),
-    top 140ms var(--ease);
+    left var(--dur-fast) var(--ease),
+    top var(--dur-fast) var(--ease);
   opacity: 0;
 }
 

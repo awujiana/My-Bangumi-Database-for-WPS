@@ -48,7 +48,7 @@
   padding: 18px;
   margin-bottom: var(--sp-3);
   box-shadow: var(--shadow-md);
-  transition: transform 0.2s;
+  transition: transform var(--dur);
 }
 
 /* 外壳布局（panel-theme.css .main）已用 flex gap 控制区块间距，去掉双重 margin */
@@ -106,7 +106,7 @@
   font-size: var(--fs-body);
   font-family: 'Maple Mono', 'Consolas', monospace;
   cursor: default;
-  transition: border-color 0.2s;
+  transition: border-color var(--dur);
   min-height: 38px;
 }
 
@@ -210,7 +210,7 @@
   color: var(--text-1);
   font-size: var(--fs-sm);
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color var(--dur);
   min-width: 110px;
 }
 
@@ -242,7 +242,10 @@
   color: var(--text-3);
   font-size: var(--fs-body);
   cursor: pointer;
-  transition: all 0.2s;
+  transition:
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
   font-weight: 500;
 }
 
@@ -304,7 +307,7 @@
 }
 
 .preview-table tbody tr {
-  transition: background 0.15s;
+  transition: background var(--dur-fast);
 }
 
 .preview-table tbody tr:nth-child(even) {
@@ -503,9 +506,9 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+    background var(--dur-fast),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
 }
 .workbook-tab:hover {
   border-color: var(--primary);
@@ -992,7 +995,10 @@
   border: 2px solid var(--border-strong);
   border-radius: var(--r-base);
   font-size: var(--fs-body);
-  transition: all 0.3s;
+  transition:
+    border-color var(--dur-slow) var(--ease),
+    box-shadow var(--dur-slow) var(--ease),
+    background var(--dur-slow) var(--ease);
   background: var(--bg-surface);
   color: var(--text-1);
 }
@@ -1106,7 +1112,7 @@
   height: 100%;
   border-radius: var(--r-2xs);
   background: var(--accent-blue);
-  transition: width 0.25s ease;
+  transition: width var(--dur) var(--ease);
 }
 
 .conflict-body {

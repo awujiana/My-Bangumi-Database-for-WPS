@@ -90,9 +90,9 @@ body {
 .sidebar,
 .side-card {
   transition:
-    background-color 120ms var(--ease),
-    color 120ms var(--ease),
-    border-color 120ms var(--ease);
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
 }
 
 .topbar {
@@ -488,8 +488,8 @@ body.nav-icons-only .nav a:hover::after {
     /* 主题切换时底色平滑过渡（120ms），而不是硬切。
        注意是**追加**进既有列表，不能整条覆盖——会盖掉 hover 的
        transform / box-shadow，让悬停反馈失效。 */
-    background-color 120ms var(--ease),
-    color 120ms var(--ease);
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
   overflow: hidden;
 }
 .section:hover {

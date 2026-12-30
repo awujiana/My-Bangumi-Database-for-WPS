@@ -45,7 +45,7 @@
   cursor: col-resize;
   /* 竖线只在悬停/拖动时显形：常显会像「每列都有边框」 */
   background: transparent;
-  transition: background-color 0.12s ease;
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
 .table-resize-handle:hover,
@@ -65,7 +65,7 @@
   pointer-events: auto;
   cursor: row-resize;
   background: transparent;
-  transition: background-color 0.12s ease;
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
 .table-resize-row-handle:hover,
