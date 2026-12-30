@@ -292,7 +292,7 @@ function renderSearchResults(results: SearchResult[]): void {
   if (host === null) return
   cachedResults = results
   if (results.length === 0) {
-    host.innerHTML = `<p class="dc-empty">${escapeHtml(tOr('dc.search.noResult', '没有找到匹配结果'))}</p>`
+    host.innerHTML = `<p class="dc-empty">${escapeHtml(tOr('dc.search.noResult', '没有找到匹配结果，试试更短的关键词或清空筛选条件'))}</p>`
     return
   }
   host.innerHTML = results

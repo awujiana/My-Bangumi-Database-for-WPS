@@ -405,7 +405,7 @@ describe('token · updateTokenStatus', () => {
     await settle()
 
     const status = getElement('tokenStatus')
-    expect(status.textContent).toContain('⚠ 网络无法连接')
+    expect(status.textContent).toContain('⚠️ 网络无法连接')
     expect(m.showToast).toHaveBeenCalledWith(
       expect.stringContaining('无法连接到 Bangumi API'),
       'warn',

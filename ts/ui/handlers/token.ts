@@ -137,7 +137,7 @@ export function updateTokenStatus(): void {
             tokenStatus.style.color = TOKEN_STATUS_COLORS.danger
             tokenStatus.textContent = `${_T.set} (${token.substring(0, 4)}...) ${tOr(
               'handlers.token.networkStatus',
-              '⚠ 网络无法连接',
+              '⚠️ 网络无法连接',
             )}`
             bgmLog(
               LOG_LEVELS.WARN,

@@ -109,7 +109,7 @@ export function updateTokenStatus() {
                         // 常见原因：被 GFW 墙、断网、DNS 失败
                         // 橙色警告
                         tokenStatus.style.color = TOKEN_STATUS_COLORS.danger;
-                        tokenStatus.textContent = `${_T.set} (${token.substring(0, 4)}...) ${tOr('handlers.token.networkStatus', '⚠ 网络无法连接')}`;
+                        tokenStatus.textContent = `${_T.set} (${token.substring(0, 4)}...) ${tOr('handlers.token.networkStatus', '⚠️ 网络无法连接')}`;
                         bgmLog(LOG_LEVELS.WARN, '[updateTokenStatus] 网络错误：无法连接到 BGM API（可能被 GFW 墙）');
                         showToast(tOr('handlers.token.networkToast', 'Token 已设置，但无法连接到 Bangumi API\n可能原因：网络被墙（GFW）或断网\nToken 本身可能有效，请在网络恢复后重试'), 'warn');
                         // 离线时仍显示本地缓存的过期信息

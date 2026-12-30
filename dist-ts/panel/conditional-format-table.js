@@ -366,7 +366,7 @@ export function buildForeignRuleGroupsHtml(rows, groups, collapsed) {
           <button type="button" class="conditional-format-group-export" data-action="export-existing-group" title="${tOr('conditionalFormat.table.exportGroupTitle', '导出本组规则为 JSON（选保存位置）')}">📤</button>
           <button type="button" class="conditional-format-group-anchor" data-action="anchor-existing-group" data-group="${escapeHtml(group)}" title="${tOr('conditionalFormat.table.anchorColumnTitle', '锚定本组为整列（$J:$J）：公式不变，增删行不再影响')}">${tOr('conditionalFormat.table.anchorColumnText', '列')}</button>
           <button type="button" class="conditional-format-group-anchor" data-action="anchor-existing-group-rows" data-group="${escapeHtml(group)}" title="${tOr('conditionalFormat.table.anchorRowTitle', '锚定本组为整行（$5:$5）：公式不变，增删列不再影响')}">${tOr('conditionalFormat.table.anchorRowText', '行')}</button>
-          <button type="button" class="conditional-format-group-delete" data-action="delete-existing-group" title="${tOr('conditionalFormat.table.deleteGroupTitle', '从工作表删除本组全部规则')}">🗑</button>
+          <button type="button" class="conditional-format-group-delete" data-action="delete-existing-group" title="${tOr('conditionalFormat.table.deleteGroupTitle', '从工作表删除本组全部规则')}">🗑️</button>
         </div>
         ${groupRows.map((row) => buildForeignRuleRowHtml(row)).join('')}
       </div>`;

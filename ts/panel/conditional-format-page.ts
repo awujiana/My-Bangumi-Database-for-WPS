@@ -691,7 +691,7 @@ function renderExistingBatchBar(): void {
   }).length
   bar.innerHTML = `
     <span class="conditional-format-batch-count">${tOr('conditionalFormat.batch.selected', '已选 {count} 条', { count: String(selectedCount) })}</span>
-    <button type="button" class="bgm-btn small" data-batch-action="group" title="${tOr('conditionalFormat.batch.groupTitle', '把所选规则归入一个分组（本地视图分组，可收起展开；导入时组名会带进规则库）')}">${tOr('conditionalFormat.batch.group', '🏷 归入分组')}</button>
+    <button type="button" class="bgm-btn small" data-batch-action="group" title="${tOr('conditionalFormat.batch.groupTitle', '把所选规则归入一个分组（本地视图分组，可收起展开；导入时组名会带进规则库）')}">${tOr('conditionalFormat.batch.group', '🏷️ 归入分组')}</button>
     <button type="button" class="bgm-btn small" data-batch-action="edit" title="${tOr('conditionalFormat.batch.editTitle', '批量修改所选规则的应用范围 / 公式 / 颜色（可统一为某一条已有的值，也可自己填；改完立刻写表）')}">${tOr('conditionalFormat.batch.edit', '✎ 批量修改')}</button>
     <button type="button" class="bgm-btn small" data-batch-action="import" ${
       rebuildableCount === 0 ? 'disabled' : ''
@@ -3127,7 +3127,7 @@ function renderRuleList(): void {
           <span class="conditional-format-group-count">${String(rules.length)}</span>
           <span class="conditional-format-group-actions">
             <button type="button" class="conditional-format-group-action" data-action="pick-group" data-group="${escapeHtml(group)}" title="${tOr('conditionalFormat.group.pickTitle', '全选 / 取消本组')}">☑</button>
-            <button type="button" class="conditional-format-group-action" data-action="delete-group" data-group="${escapeHtml(group)}" title="${tOr('conditionalFormat.group.deleteTitle', '删除本组全部规则')}">🗑</button>
+            <button type="button" class="conditional-format-group-action" data-action="delete-group" data-group="${escapeHtml(group)}" title="${tOr('conditionalFormat.group.deleteTitle', '删除本组全部规则')}">🗑️</button>
             <button type="button" class="conditional-format-group-action" data-action="export-group" data-group="${escapeHtml(group)}" title="${tOr('conditionalFormat.group.exportTitle', '导出本组所选规则')}">📤</button>
           </span>
         </div>
@@ -3271,7 +3271,7 @@ function renderRuleBatchBar(): void {
     <span class="conditional-format-batch-count">${tOr('conditionalFormat.batch.selected', '已选 {count} 条', { count: String(count) })}</span>
     <button type="button" class="bgm-btn small" data-rule-batch="copy" title="${tOr('conditionalFormat.ruleBatch.copyTitle', '把所选规则复制进剪贴板（多条一起复制后，「粘贴」会以表格列出，可批量改范围）')}">${tOr('conditionalFormat.ruleBatch.copy', '⧉ 复制所选')}</button>
     <button type="button" class="bgm-btn small" data-rule-batch="edit" title="${tOr('conditionalFormat.ruleBatch.editTitle', '批量修改所选规则的应用范围 / 公式 / 颜色（可统一为某一条已有的值，也可自己填）')}">${tOr('conditionalFormat.ruleBatch.edit', '✎ 批量修改')}</button>
-    <button type="button" class="bgm-btn small" data-rule-batch="delete" title="${tOr('conditionalFormat.ruleBatch.deleteTitle', '删除所选规则')}">${tOr('conditionalFormat.ruleBatch.delete', '🗑 删除所选')}</button>
+    <button type="button" class="bgm-btn small" data-rule-batch="delete" title="${tOr('conditionalFormat.ruleBatch.deleteTitle', '删除所选规则')}">${tOr('conditionalFormat.ruleBatch.delete', '🗑️ 删除所选')}</button>
     <button type="button" class="bgm-btn small" data-rule-batch="export" title="${tOr('conditionalFormat.ruleBatch.exportTitle', '导出所选规则为 JSON（选保存位置）')}">${tOr('conditionalFormat.ruleBatch.export', '📤 导出所选')}</button>
     <button type="button" class="bgm-btn small" data-rule-batch="clear" title="${tOr('conditionalFormat.batch.clearTitle', '取消选择')}">${tOr('conditionalFormat.batch.clear', '取消选择')}</button>`
 }
@@ -5833,8 +5833,8 @@ function setupSortablesAndMenus(): void {
         {
           id: 'hide',
           label: isHidden
-            ? tOr('conditionalFormat.menu.unhide', '👁 取消隐藏')
-            : tOr('conditionalFormat.menu.hide', '👁 隐藏（留在库内不应用）'),
+            ? tOr('conditionalFormat.menu.unhide', '👁️ 取消隐藏')
+            : tOr('conditionalFormat.menu.hide', '👁️ 隐藏（留在库内不应用）'),
           onSelect: () => {
             toggleHidden(id, !isHidden)
           },
@@ -5906,7 +5906,7 @@ function setupSortablesAndMenus(): void {
         },
         {
           id: 'group',
-          label: tOr('conditionalFormat.menu.assignGroup', '🏷 归入分组'),
+          label: tOr('conditionalFormat.menu.assignGroup', '🏷️ 归入分组'),
           onSelect: () => {
             state.existingSelection = new Set<number>([index])
             renderExistingRules()
