@@ -267,6 +267,18 @@
 - 动词表与 JSON 术语统一（D19）——三语文案批量整理，单独排期。
 - `sync-panel` 标题 emoji（D10）——三语一致，判定可接受。
 
+**后续批次完成记录（2026-12-30，本地提交未 push）**：
+
+| 批次 | 提交主题 | 覆盖 Findings / 待办 | 主要改动与验证 |
+| ---- | -------- | -------------------- | -------------- |
+| 6 | `refactor(css): 补齐圆角/间距/字号 token 刻度并全量收敛` | D11、D13、D14、D15；U-07、U-06 部分、U-09 别名项（`--radius-md`） | 补 `--r-2xs/--r-xs/--r-base`、`--sp-1-5/2-5/3-5`；收敛 131 处圆角、245 处字号、678 处间距；`--radius-md` 8px 别名退休；`audit:layout` 对比基线 0 差异 |
+| 7 | `refactor(css): 新增 z-index 层叠刻度与阴影分档并全量收敛` | D11、D13；U-08 | `--shadow-sm/-md/-card/-float/-pop` 五档 + `--z-*` 18 档；22 处字面阴影、43 处数字 `z-index` 全部 token 化 |
+| 8 | `refactor(css): 动效时长/缓动 token 化并消除 transition: all` | D16 | 补 `--dur-fast/--dur-slow`；15 处 `transition: all` 展开为显式属性列表，41 处时长、13 处缓动收敛；0.6s/0.8s 进度条动画保留字面值 |
+| 9 | `refactor(html): 模块标题统一为 h2，消除 h1→h3 标题层级跳级` | D19（标题层级） | 6 页 40 个模块 `<h3>`→`<h2>`，弹窗/嵌套 `h3` 保留；同步 CSS、折叠门禁正则与 `verify-guards-reverse.mjs` 新增 `nav-order-heading` 用例；`audit:layout` 0 差异 |
+| 10 | `docs(i18n): 建立动词表、统一删除/清空/清除/移除与规则文本（JSON）术语` | D19（动词与术语）；U-09、U-10 | 《动词表》与「规则文本（JSON）」写入 `locales/术语表.md` §八；三语 27 处 key + 源码兜底同步，`updatedAt`→`2026-12-30T16:42`、`i18n:index` 重建；三语布局复测简体/繁体 0 异常 |
+
+每批均通过 `CODEBUDDY_SAFE_DELETE_ENABLED=0 NODE_OPTIONS= npm run gate`（199 文件 / 5843 用例）；`ux-audit.py` 对比度 380 组 0 失守、无重复/未定义 token。仍留待办：U-06 剩余非网格间距、U-11 减边框、U-14 Catppuccin 底色档，以及判定可接受的 D10 标题 emoji。
+
 ---
 
 ## 附录 A：度量口径

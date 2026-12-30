@@ -227,6 +227,16 @@ CODEBUDDY_SAFE_DELETE_ENABLED=0 npm run gate
 
 > **2026-12-30 补记**：上述「回退值 0」仅指 `var(--x, #hex)` 十六进制回退；设计语言评审（[`DESIGN_LANGUAGE_REVIEW_2026_12_29.md`](DESIGN_LANGUAGE_REVIEW_2026_12_29.md)）复测发现 `var(--token, <literal>)` 形式的死回退值仍有 78 处（多为 `rgba(...)` 与 token 同值的 px），其中 40 处（token 已在 `tokens.css` 定义、回退永不生效）已在批次 5 剥离；剩余 38 处为运行时注入变量（`--table-col-*` / `--table-row-h` / `--topbar-h` / `--nav-h` / `--detachable-collapsed-h` / `--theme-toggle-scale`，保留回退是设计意图）与 `--radius-md`（`styles.css` 历史别名，8px，待后续统一圆角刻度时退休）。同一轮评审还修复了 `panel-theme.css` 末尾覆盖 `tokens.css` 浅色语义色导致 `--teal`/`--amber`/`--danger` 对比度失守的问题，并把 `panel-theme.css` 纳入 `ux-audit.py` 的对比度矩阵与「重复定义 token」守卫。
 
+> **2026-12-30 续记（批次 6–10，均为本地提交未 push）**：
+>
+> - **U-08 ✅ 已修**（`9ed3bc0`）：`--shadow-sm/-md/-card/-float/-pop` 五档语义阴影 + `--z-*` 18 档层叠刻度，22 处字面阴影、43 处数字 `z-index` 全部 token 化。
+> - **U-10 ✅ 已修**（`7d6bd5f`）：条件格式页手写/粘贴规则文案统一为「规则文本（JSON）」（繁体「規則文字（JSON）」、英文 `rule text (JSON)`）；`Token` 与 `.json` 文件名保留。规范写入 [`locales/术语表.md`](../locales/术语表.md) §8.1。
+> - **U-09 ✅ 已修**（`7d6bd5f`）：《动词表》写入 [`locales/术语表.md`](../locales/术语表.md) §八——单条=删除、整表/整列表=清空、筛选/临时状态/凭证=清除、移出列表=移除；三语 27 处 key + 源码兜底同步，bump `updatedAt` 至 `2026-12-30T16:42` 并重建 `locales/index.js`。
+> - **U-06 部分修**（`574a091`、`91d83de`）：补齐 `--sp-1-5/2-5/3-5` 与 `--r-2xs/--r-xs/--r-base` 刻度，收敛 678 处间距、131 处圆角、245 处字号、15 处 `transition: all` 与 `--dur-fast/--dur/--dur-slow`；仍余 72 处非网格间距（2px/3px/5px/7px 等细调）；`--radius-md` 8px 历史别名已退休（`styles.css:2145` 留注释）。
+> - **标题层级 h3→h2**（`66dc3d7`）：6 页 40 个模块标题改 `<h2>`，弹窗/嵌套 `h3` 保留并沿用 `.section h3` 样式；同步 CSS、折叠门禁正则与 `verify-guards-reverse.mjs` 的 `nav-order-heading` 变异用例。
+> - **验证**：每批 `npm run gate` 199 文件 / 5843 用例全过；`node scripts/check-nav-order.mjs` 与 `verify-guards-reverse.mjs nav-order` 通过；`audit:layout` 简体/繁体 0 异常、英文 8 处既有折行未增加；`ux-audit.py` 对比度 380 组 0 失守、无重复/未定义 token。
+> - **仍未处理**：U-06 剩余非网格间距、U-11 减边框、U-14 Catppuccin 底色档（需逐屏真机截图回归）。
+
 **前 4 项验收保持原状**：`check:i18n` 一度报红，原因是改过 `locales/*/locale.js` 却没重新生成 `locales/index.js` 清单（sha256 / 字节数陈旧会被自己的下载校验拒掉），跑 `npm run i18n:index` 后复检通过（3 语言 / 2008 个 key 三语全对齐）。
 
 ---
