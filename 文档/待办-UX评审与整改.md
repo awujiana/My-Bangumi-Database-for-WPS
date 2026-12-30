@@ -225,6 +225,8 @@ CODEBUDDY_SAFE_DELETE_ENABLED=0 npm run gate
 
 顺带还发现 `ts/ui/sync-stats-chart.ts:357` 在引用 **已被删除的 `--sapphire`**，靠 `#74c7ec` 回退在跑（浅色主题下是一条几乎看不见的浅蓝环）。已换成 `--info`，并把 `ts/` 里剩余 12 处 `var(--x, #hex)` 回退值一并剥掉 —— 现在全仓（CSS + TS + HTML）的回退值引用为 **0**。
 
+> **2026-12-30 补记**：上述「回退值 0」仅指 `var(--x, #hex)` 十六进制回退；设计语言评审（[`DESIGN_LANGUAGE_REVIEW_2026_12_29.md`](DESIGN_LANGUAGE_REVIEW_2026_12_29.md)）复测发现 `var(--token, <literal>)` 形式的死回退值仍有 78 处（多为 `rgba(...)` 与 token 同值的 px），其中 40 处（token 已在 `tokens.css` 定义、回退永不生效）已在批次 5 剥离；剩余 38 处为运行时注入变量（`--table-col-*` / `--table-row-h` / `--topbar-h` / `--nav-h` / `--detachable-collapsed-h` / `--theme-toggle-scale`，保留回退是设计意图）与 `--radius-md`（`styles.css` 历史别名，8px，待后续统一圆角刻度时退休）。同一轮评审还修复了 `panel-theme.css` 末尾覆盖 `tokens.css` 浅色语义色导致 `--teal`/`--amber`/`--danger` 对比度失守的问题，并把 `panel-theme.css` 纳入 `ux-audit.py` 的对比度矩阵与「重复定义 token」守卫。
+
 **前 4 项验收保持原状**：`check:i18n` 一度报红，原因是改过 `locales/*/locale.js` 却没重新生成 `locales/index.js` 清单（sha256 / 字节数陈旧会被自己的下载校验拒掉），跑 `npm run i18n:index` 后复检通过（3 语言 / 2008 个 key 三语全对齐）。
 
 ---

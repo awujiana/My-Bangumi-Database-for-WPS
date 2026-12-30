@@ -17,6 +17,7 @@
 - 代码整洁：`github-config.ts` 的 `VALID_STRATEGIES` 改为复用 `SYNC_STRATEGIES`，消除策略取值重复定义。
 - 分片数据完整性：`parseShardText` 遇到非法 JSON 或列数与表头不符的数据行改为直接抛错（带分片名与行号），不再静默跳行导致跨片行号错位；`joinShardRows` 新增各分片同一行 `sid` 一致性预检（最多报告 5 条差异明细）；`loadEntriesFromPath` 新增拼接条数与清单 `recordCount` 核对；`parseShardManifest` 要求 `formatVersion` 为 `>= 1` 的安全整数。同步补 `shard-fetch` / `shard-manifest` 单测并修正 `local-file-sync` / `gitee-sync` / `gitlab-sync` 测试夹具的 `recordCount` 参数。
 - 无障碍与标题层级：条件格式规则表的「为真则停」复选框补充带规则序号的 `aria-label`（新增三语 key `conditionalFormat.table.stopAria` 并 bump `updatedAt`、重建索引）；各面板页品牌主标题由 `<span class="brand-title">` 改为 `<h1 class="brand-title">`，`panel-theme.css` 为 `.brand-title` 补 `margin: 0` 保持视觉一致（已跑真浏览器 `audit:layout` 9 页 × 500/400px 全部无异常）。
+- 设计语言（详见 [`文档/DESIGN_LANGUAGE_REVIEW_2026_12_29.md`](文档/DESIGN_LANGUAGE_REVIEW_2026_12_29.md)）：移除 `panel-theme.css` 末尾与 `tokens.css` 冲突的浅色语义色覆盖（修复 `--teal`/`--amber`/`--danger` 浅色对比度失守），`ux-audit.py` 纳入 `panel-theme.css` 并新增「`tokens.css` 之外重复定义 token」守卫；`token.ts` / `github-config-dialog.ts` 状态色改用 `--text-*`/`--accent-amber` token 并同步测试；弹窗遮罩、蓝色/语义色半透明底与焦点环改用 `--bg-overlay`/`color-mix()`/`--focus-ring`，补齐 3 处被 `outline: none` 抹掉的焦点环；三语 emoji 补 VS16、数据中心搜索空态补「原因 + 下一步」（bump `updatedAt` + 重建索引）；数据中心/插件市场字号、圆角、等宽字体对齐 token，9 页 `theme-color` 统一，清理 40 处死 `var()` 回退值与 `--radius-pill` 旧名。
 
 ## [2.6.0] - 2026-11-23
 

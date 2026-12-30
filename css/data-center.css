@@ -23,7 +23,7 @@ body[data-page='data-center'] .global {
 .dc-card {
   background: var(--bg-base);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   padding: 12px 14px;
 }
 
@@ -163,7 +163,7 @@ body[data-page='data-center'] .global {
 }
 
 .dc-bar-label {
-  font-size: 10px;
+  font-size: var(--fs-sm);
   color: var(--text-3);
   white-space: nowrap;
 }
@@ -203,7 +203,7 @@ body[data-page='data-center'] .global {
   gap: 8px;
   padding: 6px 8px;
   background: var(--bg-surface);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-size: 12px;
   color: var(--text-1);
 }
@@ -249,7 +249,7 @@ body[data-page='data-center'] .global {
 .dc-result-item {
   padding: 6px 8px;
   background: var(--bg-surface);
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   font-size: 12px;
   color: var(--text-1);
 }

@@ -205,7 +205,7 @@
   height: 20px;
   padding: 0;
   border: none;
-  border-radius: var(--r-sm, 4px);
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
   font-size: 11px;
@@ -266,7 +266,7 @@
   height: 20px;
   padding: 0;
   border: none;
-  border-radius: var(--r-sm, 4px);
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
   font-size: 12px;
@@ -401,7 +401,7 @@
 .conditional-format-modal-grip {
   display: flex;
   align-items: center;
-  gap: var(--sp-1, 4px);
+  gap: var(--sp-1);
   cursor: move;
   user-select: none;
   touch-action: none;
@@ -843,7 +843,7 @@
    ===================================================================== */
 .conditional-format-table {
   border: 1px solid var(--border);
-  border-radius: var(--radius-md, 6px);
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--fill-1);
 }
@@ -866,10 +866,10 @@
     var(--table-col-5, minmax(140px, 1.6fr))
     var(--table-col-6, 46px)
     var(--table-col-7, 46px);
-  gap: var(--sp-2, 6px);
+  gap: var(--sp-2);
   align-items: center;
   min-height: var(--table-row-h, auto);
-  padding: 6px var(--sp-2, 6px);
+  padding: 6px var(--sp-2);
   border-bottom: 1px solid var(--border);
   font-size: 12px;
 }
@@ -1006,8 +1006,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--sp-2, 6px);
-  margin-top: var(--sp-2, 6px);
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
   min-height: 24px;
 }
 
@@ -1045,10 +1045,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-2, 6px);
-  padding: var(--sp-2, 6px);
+  gap: var(--sp-2);
+  padding: var(--sp-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md, 6px);
+  border-radius: var(--radius-md);
   background: var(--fill-2);
 }
 
@@ -1088,7 +1088,7 @@
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--sp-2, 6px);
+  gap: var(--sp-2);
   min-width: 0;
 }
 
@@ -1099,7 +1099,7 @@
 .conditional-format-float-field {
   display: flex;
   align-items: center;
-  gap: var(--sp-2, 6px);
+  gap: var(--sp-2);
   color: var(--text-2);
   font-size: 12px;
   white-space: nowrap;
@@ -1114,14 +1114,14 @@
    表格区吃掉剩余高度并独立滚动（347 条规则下不能把整页撑长）。 */
 .conditional-format-dialog {
   margin: 0;
-  padding: var(--sp-3, 10px);
+  padding: var(--sp-3);
   overflow: hidden;
 }
 
 .conditional-format-dialog-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2, 6px);
+  gap: var(--sp-2);
   height: 100%;
   min-height: 0;
 }
@@ -1269,7 +1269,7 @@
   height: 20px;
   padding: 0;
   border: none;
-  border-radius: var(--r-sm, 4px);
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--text-3);
   font-size: 11px;
@@ -1325,7 +1325,7 @@
   font-weight: 500;
   color: var(--danger);
   border: 1px solid currentColor;
-  border-radius: var(--r-pill, 999px);
+  border-radius: var(--r-pill);
 }
 
 .conditional-format-doctor-flag--warn {

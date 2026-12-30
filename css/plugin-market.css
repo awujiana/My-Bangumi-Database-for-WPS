@@ -24,7 +24,7 @@ body[data-page='plugin-market'] .global {
 .plugin-card {
   background: var(--bg-base);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   padding: 12px 14px;
 }
 
@@ -132,7 +132,7 @@ body[data-page='plugin-market'] .global {
 .plugin-item-version {
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--bg-base);
   color: var(--text-2);
 }
@@ -140,7 +140,7 @@ body[data-page='plugin-market'] .global {
 .plugin-item-badge {
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   /* 深蓝实心底 + 恒定白字：#4a9eff 上白字只有 2.75:1，
      而 --text-on-accent 在深色主题会给深字 → 深底深字同样失守。 */
   background: var(--accent-blue-deep);
@@ -151,7 +151,7 @@ body[data-page='plugin-market'] .global {
 .plugin-signature-badge {
   font-size: 11px;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 1px solid currentColor;
   color: var(--text-3);
 }
@@ -225,7 +225,7 @@ body[data-page='plugin-market'] .global {
   border-radius: 8px;
   background: var(--bg-surface);
   color: var(--text-2);
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.6;
   white-space: pre-wrap;

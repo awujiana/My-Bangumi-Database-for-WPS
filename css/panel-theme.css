@@ -1640,7 +1640,7 @@ select.input option,
 .shortcut-key {
   flex: 0 0 auto;
   min-width: 96px;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono);
   letter-spacing: 0.02em;
 }
 .shortcut-key.is-recording {

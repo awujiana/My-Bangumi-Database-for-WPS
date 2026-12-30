@@ -728,7 +728,7 @@
   padding: 14px 20px;
   font-size: 15px;
   font-weight: 600;
-  background: var(--bg-surface-2, var(--bg-surface-2));
+  background: var(--bg-surface-2);
   color: var(--text-1);
   border: 1px solid var(--border-strong);
   box-shadow: none;

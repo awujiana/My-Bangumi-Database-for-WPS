@@ -156,7 +156,7 @@
 
 .highlight-preview-view-btn.is-active {
   background: var(--bg-surface-2);
-  border-color: var(--accent, var(--border-strong));
+  border-color: var(--accent);
   color: var(--text-1);
   font-weight: 600;
 }
