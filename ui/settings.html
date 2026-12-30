@@ -154,7 +154,7 @@
       <main class="main">
         <!-- 外观与导航（主题模式 + 界面语言 + 导航显示模式） -->
         <section class="section" id="sec-appearance" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.appearance.title">🎨 外观与导航</span
             ><button
               type="button"
@@ -165,7 +165,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <div class="form-group">
             <label data-i18n="settings.appearance.themeLabel">主题模式</label>
             <!-- 按钮式分段控件（替代原下拉栏，momo：用 CodePen 那种按钮形式）。
@@ -371,7 +371,7 @@
 
         <!-- 模块排序（设置其他页面功能模块的显示顺序） -->
         <section class="section" id="sec-modules" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.modules.title">🧩 模块排序</span
             ><button
               type="button"
@@ -382,7 +382,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n="settings.modules.hint" class="hint">
             调整各页面功能模块的显示顺序。侧栏导航与主区模块会同步重排，调整后立即保存并同步到对应页面。支持
             ↑↓ 按钮（键盘可达）与鼠标拖拽两种方式。
@@ -396,7 +396,7 @@
 
         <!-- 快捷键（键盘组合 + 侧栏导航上的鼠标手势） -->
         <section class="section" id="sec-shortcuts" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.shortcuts.title">⌨️ 快捷键</span
             ><button
               type="button"
@@ -407,7 +407,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <div id="shortcutPanel">
             <label class="check-row">
               <input type="checkbox" id="checkboxShortcutsEnabled" />
@@ -438,7 +438,7 @@
 
         <!-- 账号（多账号切换：记录多个 Token，长按头像切换） -->
         <section class="section" id="sec-accounts" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.accounts.title">👤 账号</span
             ><button
               type="button"
@@ -449,7 +449,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n-html="settings.accounts.hint" class="hint">
             记录多个 Bangumi 账号的
             Token，之后可<strong>长按右上角头像</strong>一键切换。切换只改写当前生效的 Token / 用户
@@ -476,7 +476,7 @@
 
         <!-- 同步偏好（跨会话生效的同步相关默认值） -->
         <section class="section" id="sec-sync-pref" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.syncPref.title">🔄 同步偏好</span
             ><button
               type="button"
@@ -487,7 +487,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <label class="check-row">
             <input
               type="checkbox"
@@ -572,7 +572,7 @@
 
         <!-- 富化预览 -->
         <section class="section" id="sec-enrich-preview" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.enrichPreview.title">✨ 富化预览</span
             ><button
               type="button"
@@ -583,7 +583,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n="settings.enrichPreview.hint" class="hint">
             控制「新番表富化」页数据预览的视觉呈现：周几颜色、集数阈值徽章颜色、标签/首播/平台着色，以及需要过滤的噪声关键词。
           </p>
@@ -688,7 +688,7 @@
 
         <!-- 功能开关（原散在「番剧高亮」等页内的全局开关，集中到此管理） -->
         <section class="section" id="sec-feature-toggles" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.featureToggles.title">⚙️ 功能开关</span
             ><button
               type="button"
@@ -699,7 +699,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n="settings.featureToggles.hint" class="hint">
             原先散在各工具页面内的全局开关集中到此统一管理。各页面每次加载工作表前会重读此处配置，保存后切到对应页面操作即生效。
           </p>
@@ -745,7 +745,7 @@
 
         <!-- 条件格式（自动聚类的分组口径） -->
         <section class="section" id="sec-cf-pref" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.cfPref.title">🎨 条件格式</span
             ><button
               type="button"
@@ -756,7 +756,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n="settings.cfPref.hint" class="hint">
             条件格式页「工作表规则 →
             自动聚类」按这里的口径分组。改完口径回到条件格式页再点一次「自动聚类」即按新口径重排（聚类只改本地视图分组，不动工作表上的规则）。
@@ -844,7 +844,7 @@
 
         <!-- 默认路径（导出位置 / 导入文件夹记忆） -->
         <section class="section" id="sec-paths" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.paths.title">📁 默认路径</span
             ><button
               type="button"
@@ -855,7 +855,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n="settings.paths.hint" class="hint">
             这两个路径只作记忆与提示：导出配置时会在提示里告知保存位置，导入配置时会显示在文件选择框的标题上。
             WPS
@@ -925,7 +925,7 @@
 
         <!-- 日志偏好（记录级别；日志查看在操作页） -->
         <section class="section" id="sec-log-pref" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.logPref.title">📜 日志偏好</span
             ><button
               type="button"
@@ -936,7 +936,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <div class="form-group">
             <label data-i18n="settings.logPref.levelLabel" for="logLevelSelect">日志记录级别</label>
             <select id="logLevelSelect" class="input">
@@ -966,7 +966,7 @@
 
         <!-- 配置管理 -->
         <section class="section" id="sec-data" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.data.title">📦 配置管理</span
             ><button
               type="button"
@@ -977,7 +977,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <div class="settings-toolbar">
             <button
               data-i18n="settings.data.saveAll"
@@ -1041,7 +1041,7 @@
 
         <!-- 数据导出 -->
         <section class="section" id="sec-export" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.export.title">📤 数据导出</span
             ><button
               type="button"
@@ -1052,7 +1052,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p data-i18n="settings.export.hint" class="hint">
             把各工具的日志与记录导出为文件：CSV 可直接用 Excel 打开（带 BOM，中文不乱码）， TXT
             适合在记事本里快速查看。三个工具页面各自也有就近的导出按钮。
@@ -1142,7 +1142,7 @@
 
         <!-- 关于 -->
         <section class="section" id="sec-about" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="settings.about.title">ℹ️ 关于</span
             ><button
               type="button"
@@ -1153,7 +1153,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint">
             <strong>My Bangumi Database for WPS</strong>
             <span id="aboutVersion">v2.1.0</span><br />

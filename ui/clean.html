@@ -67,7 +67,7 @@
       <main class="main">
         <!-- 选择清理的表格（用户显式勾选；选择持久化到 PluginStorage） -->
         <section class="section" id="sec-targets" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="clean.section.targets">🎯 选择清理的表格</span>
             <button
               type="button"
@@ -78,7 +78,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n="clean.targets.hint">
             点击「📋 加载工作表」枚举已打开工作簿中的全部工作表，勾选本次要清理的目标。WPS
             临时锁文件与插件自身目录会被自动跳过；未识别到「名称」列的表仍可勾选，规则会按列缺失自动跳过。
@@ -109,7 +109,7 @@
 
         <!-- 可清理项（勾选列表，由 CLEAN_RULES 渲染） -->
         <section class="section" id="sec-items" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="clean.section.items">☑️ 可清理项</span>
             <button
               type="button"
@@ -120,7 +120,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n="clean.items.hint">
             勾选本次要执行的清理项。新增清理项只需在规则配置中追加，页面无需改动。
           </p>
@@ -137,7 +137,7 @@
 
         <!-- 执行前预览 -->
         <section class="section section-wide" id="sec-preview" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="clean.section.preview">🔍 执行前预览</span>
             <button
               type="button"
@@ -148,7 +148,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <div class="bgm-btn-group bgm-btn-row">
             <button class="bgm-btn small primary" id="cleanScanBtn" data-i18n="clean.preview.scan">
               🔍 扫描预览
@@ -164,7 +164,7 @@
 
         <!-- 执行清理 -->
         <section class="section" id="sec-run" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="clean.section.run">🧹 执行清理</span>
             <button
               type="button"
@@ -175,7 +175,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n="clean.run.hint">
             执行前会二次确认。删除行不可撤销，建议先备份工作簿；执行顺序为「先更新单元格，再删除行」。
           </p>
@@ -196,7 +196,7 @@
 
         <!-- 结果日志 -->
         <section class="section" id="sec-log" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="clean.section.log">📜 结果日志</span>
             <button
               type="button"
@@ -207,7 +207,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <div class="bgm-btn-group bgm-btn-row">
             <button
               class="bgm-btn small"

@@ -68,8 +68,8 @@
   display: none;
 }
 
-/* 与 panel-theme.css .section h3 统一：中性 1px 分隔线 + 强调色块，去除蓝强调线 */
-.enrich-section h3 {
+/* 与 panel-theme.css .section h2 统一：中性 1px 分隔线 + 强调色块，去除蓝强调线 */
+.enrich-section h2 {
   color: var(--text-1);
   font-size: var(--fs-h2);
   font-weight: 600;
@@ -80,7 +80,7 @@
   align-items: center;
   gap: var(--sp-2);
 }
-.enrich-section h3::before {
+.enrich-section h2::before {
   content: '';
   width: 4px;
   height: 1em;
@@ -919,7 +919,7 @@
     padding: var(--sp-3-5);
   }
 
-  .enrich-section h3 {
+  .enrich-section h2 {
     font-size: var(--fs-body);
   }
 

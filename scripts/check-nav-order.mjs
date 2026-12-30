@@ -23,7 +23,7 @@
  *      另需 `startModuleStateSync('<page>')` —— 漏了就没有折叠按钮、隐藏也不生效；
  *   5. **折叠按钮（原生写在 HTML 里）与 `PAGE_MODULES` 一一对应** —— 这是又一份平行清单，
  *      漏写只表现为「该模块没有折叠按钮」，不报错也不影响其它功能，最容易漏；
- *      同时校验按钮不重复、不指向未登记模块，以及「无 h3 白名单」与实际集合精确相等
+ *      同时校验按钮不重复、不指向未登记模块，以及「无 h2 白名单」与实际集合精确相等
  *      （否则白名单会变成漏写按钮的逃生口）；
  *   6. 解析结果非空 —— 否则说明本脚本的解析失效，必须报错而不是「0 问题」空转。
  *
@@ -164,9 +164,9 @@ function readNavAnchors(html) {
 }
 
 /**
- * 无 `<h3>` 因而不具备折叠按钮的模块。
+ * 无 `<h2>` 因而不具备折叠按钮的模块。
  *
- * 必须与实际「缺 h3 的模块集合」**精确相等**（多一个少一个都报错）：
+ * 必须与实际「缺 h2 的模块集合」**精确相等**（多一个少一个都报错）：
  * 否则这个白名单会退化成「漏写按钮」的逃生口 —— 往这里加一行就没人拦了。
  * 目前只有 panel 的通栏操作区（它没有标题，也没有可收起的正文）。
  */
@@ -209,36 +209,36 @@ function readModuleSegments(html, ids) {
 }
 
 /**
- * 校验「折叠按钮」这份平行清单：HTML 里每个模块 `<h3>` 内的原生按钮必须与注册表对应。
+ * 校验「折叠按钮」这份平行清单：HTML 里每个模块 `<h2>` 内的原生按钮必须与注册表对应。
  * @returns {string[]} 问题列表（空表示一致）
  */
 function checkCollapseButtons(htmlPath, html, ids) {
   const problems = []
   const segments = readModuleSegments(html, ids)
-  const missingH3 = []
+  const missingH2 = []
 
   for (const id of ids) {
     const segment = segments.get(id)
     // 模块本身缺失已由第 1 组检查报出，这里不重复报
     if (segment === undefined) continue
-    const heading = /<h3[^>]*>[\s\S]*?<\/h3>/u.exec(segment)
+    const heading = /<h2[^>]*>[\s\S]*?<\/h2>/u.exec(segment)
     if (heading === null) {
-      missingH3.push(id)
+      missingH2.push(id)
       continue
     }
     if (!heading[0].includes(`data-mod-collapse="${id}"`)) {
       problems.push(
-        `${htmlPath}: 模块 "${id}" 的 <h3> 里没有 data-mod-collapse="${id}" 的折叠按钮（该模块点不出折叠）`,
+        `${htmlPath}: 模块 "${id}" 的 <h2> 里没有 data-mod-collapse="${id}" 的折叠按钮（该模块点不出折叠）`,
       )
     }
   }
 
-  const expectedNoH3 = [...NO_TOGGLE_MODULES].filter((id) => ids.includes(id)).sort((a, b) => a.localeCompare(b))
-  const actualNoH3 = [...missingH3].sort((a, b) => a.localeCompare(b))
-  if (!sameList(expectedNoH3, actualNoH3)) {
+  const expectedNoH2 = [...NO_TOGGLE_MODULES].filter((id) => ids.includes(id)).sort((a, b) => a.localeCompare(b))
+  const actualNoH2 = [...missingH2].sort((a, b) => a.localeCompare(b))
+  if (!sameList(expectedNoH2, actualNoH2)) {
     problems.push(
-      `${htmlPath}: 无 <h3> 的模块集合与白名单不一致：实际=[${actualNoH3.join(', ')}] ` +
-        `白名单=[${expectedNoH3.join(', ')}]（缺失说明按钮漏写；多了说明白名单该收窄）`,
+      `${htmlPath}: 无 <h2> 的模块集合与白名单不一致：实际=[${actualNoH2.join(', ')}] ` +
+        `白名单=[${expectedNoH2.join(', ')}]（缺失说明按钮漏写；多了说明白名单该收窄）`,
     )
   }
 
@@ -370,7 +370,7 @@ function main() {
     console.log(`✖ 模块排序注册表与页面结构不一致（${problems.length} 项）：\n`)
     for (const problem of problems) console.log(`  · ${problem}`)
     console.log('\n修法：PAGE_MODULES 是排序的唯一真相，页面 HTML 的 <section id>、侧栏锚点与')
-    console.log('      模块 <h3> 里的折叠按钮都必须与它严格一致；确实不该有按钮的模块')
+    console.log('      模块 <h2> 里的折叠按钮都必须与它严格一致；确实不该有按钮的模块')
     console.log(`      （如跨栏操作区）须在脚本的 NO_TOGGLE_MODULES 里显式登记。`)
     console.log('      新增页面时同步更新 PAGE_LABELS / ORDERABLE_PAGES / PAGE_ENTRIES，')
     console.log('      并在该页入口加上 startNavOrderSync + startNavModeSync + startModuleStateSync。')

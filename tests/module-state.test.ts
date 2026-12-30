@@ -71,7 +71,7 @@ vi.mock('../ts/tools/config.js', () => ({
   setConfig: mockSetConfig,
 }))
 
-/** 生成与生产 HTML 同形的原生折叠按钮（生产里手写在模块 `<h3>` 内，见 ui/*.html） */
+/** 生成与生产 HTML 同形的原生折叠按钮（生产里手写在模块 `<h2>` 内，见 ui/*.html） */
 function nativeButton(id: string, label: string): string {
   return (
     `<button type="button" class="mod-collapse-btn" data-mod-collapse="${id}" ` +
@@ -79,7 +79,7 @@ function nativeButton(id: string, label: string): string {
   )
 }
 
-/** 与 HTML 一致：唯一没有 h3 的模块（sync-panel 的跨栏操作区，门禁白名单里显式登记） */
+/** 与 HTML 一致：唯一没有 h2 标题的模块（sync-panel 的跨栏操作区，门禁白名单里显式登记） */
 const NO_TOGGLE_ID = 'sec-command'
 
 /** 某页注册表的全部模块 id（用于「全页隐藏」，避免写死清单随注册表变动而失真） */
@@ -99,7 +99,7 @@ function buildPageDom(page: string): void {
     .map((module) =>
       module.id === NO_TOGGLE_ID
         ? `<section class="command-center" id="${module.id}">cmd</section>`
-        : `<section class="section" id="${module.id}"><h3>${module.label}${nativeButton(module.id, module.label)}</h3><div class="body">b</div></section>`,
+        : `<section class="section" id="${module.id}"><h2>${module.label}${nativeButton(module.id, module.label)}</h2><div class="body">b</div></section>`,
     )
     .join('')
   document.body.innerHTML = `<aside><nav class="nav">${anchors}</nav></aside><main class="main main-grid">${sections}</main>`
@@ -333,7 +333,7 @@ describe('受保护模块：设置页「模块排序」永远可见', () => {
 
   it('读取侧兜底同样覆盖套用：编辑页不会被自己藏空', () => {
     document.body.innerHTML =
-      '<main class="main"><section class="section" id="sec-modules"><h3>模块排序</h3></section></main>'
+      '<main class="main"><section class="section" id="sec-modules"><h2>模块排序</h2></section></main>'
     configStore.set(CONFIG_KEYS.MODULE_HIDDEN, JSON.stringify({ settings: ['sec-modules'] }))
     applyModuleState('settings')
     expect(moduleElement('sec-modules').hidden).toBe(false)
@@ -373,7 +373,7 @@ describe('applyModuleState', () => {
 
   it('模块 / 锚点 / 按钮缺失时都安全跳过（页面结构差异不该抛错）', () => {
     document.body.innerHTML =
-      '<main class="main"><section class="section" id="sec-account"><h3>a</h3></section></main>'
+      '<main class="main"><section class="section" id="sec-account"><h2>a</h2></section></main>'
     setHiddenModules('sync-panel', ['sec-account'])
     setCollapsedModules('sync-panel', ['sec-account'])
     expect(() => {
@@ -411,7 +411,7 @@ describe('applyModuleState', () => {
 })
 
 describe('bindCollapseToggles：按钮由 HTML 原生提供', () => {
-  it('按钮来自 HTML（本模块不再创建按钮），无 h3 的模块没有按钮', () => {
+  it('按钮来自 HTML（本模块不再创建按钮），无 h2 标题的模块没有按钮', () => {
     buildPanelDom()
     expect(document.querySelectorAll('.mod-collapse-btn')).toHaveLength(
       allModuleIds('sync-panel').length - 1,
@@ -420,7 +420,7 @@ describe('bindCollapseToggles：按钮由 HTML 原生提供', () => {
     expect(document.querySelectorAll('.mod-collapse-btn')).toHaveLength(
       allModuleIds('sync-panel').length - 1,
     )
-    // sec-command 没有 h3，生产 HTML 里也没给它按钮（门禁白名单里显式登记）
+    // sec-command 没有 h2 标题，生产 HTML 里也没给它按钮（门禁白名单里显式登记）
     expect(document.querySelector('.mod-collapse-btn[data-mod-collapse="sec-command"]')).toBeNull()
   })
 
@@ -668,7 +668,7 @@ function soloBar(): HTMLElement | null {
 
 /** 取某模块标题里的专注按钮（注入式，需先跑过 startModuleStateSync） */
 function soloButtonOf(id: string): HTMLButtonElement {
-  const heading = moduleElement(id).querySelector('h3')
+  const heading = moduleElement(id).querySelector('h2')
   const button = heading?.querySelector<HTMLButtonElement>('.mod-solo-btn')
   if (!button) throw new Error(`模块 ${id} 没有注入专注按钮`)
   return button
@@ -739,7 +739,7 @@ describe('专注模式', () => {
   })
 
   it('stepSoloMode 按注册顺序循环切换，越界回绕', () => {
-    // 口径与 stepSoloMode 内部一致：**全部** DOM 里存在的模块（含没有 h3 的跨栏
+    // 口径与 stepSoloMode 内部一致：**全部** DOM 里存在的模块（含没有 h2 标题的跨栏
     // 操作区）。↑/↓ 是「把每块都看一遍」的导航，不该因为某块没有标题按钮就跳过它 ——
     // 跳过的结果是用户永远翻不到它，反而是缺陷。
     const modules = syncPanelModules().filter(
@@ -793,7 +793,7 @@ describe('专注模式', () => {
     startModuleStateSync('sync-panel')
     const after = document.querySelectorAll('.mod-solo-btn').length
 
-    // 只给有 h3 的模块注入：sync-panel 的跨栏操作区没有 h3，故比注册表少一个
+    // 只给有 h2 标题的模块注入：sync-panel 的跨栏操作区没有 h2，故比注册表少一个
     expect(before).toBe(syncPanelModules().length - 1)
     expect(after).toBe(before)
   })

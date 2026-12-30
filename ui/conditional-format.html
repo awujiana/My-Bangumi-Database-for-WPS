@@ -75,7 +75,7 @@
       <main class="main">
         <!-- 目标工作表 -->
         <section class="section" id="sec-target" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="conditionalFormat.section.target">🎯 目标工作表</span>
             <button
               type="button"
@@ -86,7 +86,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n="conditionalFormat.target.hint">
             规则库是全局的，这里选「应用到哪张表、从哪张表读既有规则」：
             先选目标工作簿，再在二级菜单里选该工作簿下的工作表。
@@ -123,7 +123,7 @@
           的 setupRuleManagerEntry）。
         -->
         <section class="section section-wide" id="sec-existing">
-          <h3>
+          <h2>
             <span data-i18n="conditionalFormat.section.existing">👀 工作表规则</span>
             <button
               type="button"
@@ -134,7 +134,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n-html="conditionalFormat.existing.hint">
             目标工作表<strong>现在就有</strong>的条件格式，按优先级排列（靠前先生效）。
             可以直接管理：勾选后批量导入 /
@@ -255,7 +255,7 @@
           data-detachable
           data-detachable-toolbar="conditionalFormatFloatToolbar"
         >
-          <h3>
+          <h2>
             <span data-i18n="conditionalFormat.section.rules">☑️ 我的规则</span>
             <button
               type="button"
@@ -266,7 +266,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n-html="conditionalFormat.rules.hint">
             这里是<strong>存在本地、可复用的规则库</strong>（不在这张表上）。
             <strong>拖动行即可调整顺序</strong>，顺序即优先级（靠前先生效）。 取消勾选 =
@@ -1224,7 +1224,7 @@
 
         <!-- 默认规则集 -->
         <section class="section" id="sec-defaults" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="conditionalFormat.section.defaults">📦 默认规则集</span>
             <button
               type="button"
@@ -1235,7 +1235,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n="conditionalFormat.defaults.hint">
             一键生成 6 条：当前季名称填绿（自维护 TODAY 公式，跨季度不用改）+ 日期格式错误标红 +
             四季分色。依赖目标表识别到「开播季度」与「名称」列，公式锚定表头行下一行。
@@ -1253,7 +1253,7 @@
 
         <!-- 应用与修复 -->
         <section class="section" id="sec-apply" data-detachable>
-          <h3>
+          <h2>
             <span data-i18n="conditionalFormat.section.apply">🖌️ 应用与修复</span>
             <button
               type="button"
@@ -1264,7 +1264,7 @@
             >
               ▾
             </button>
-          </h3>
+          </h2>
           <p class="hint" data-i18n-html="conditionalFormat.apply.hint">
             应用 =
             把「我的规则」+「默认规则集」写进目标工作表。<strong>不会清除任何既有规则</strong>：

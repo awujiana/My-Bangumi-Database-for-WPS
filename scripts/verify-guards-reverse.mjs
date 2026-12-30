@@ -125,6 +125,20 @@ const CASES = [
     expectInOutput: ['sec-probeGhost'],
   },
   {
+    id: 'nav-order-heading',
+    label: '模块标题从 <h2> 退回 <h3> → 标题层级跳级且门禁漏掉缺折叠按钮',
+    check: 'scripts/check-nav-order.mjs',
+    mutations: [
+      {
+        file: 'ui/clean.html',
+        mode: 'regex',
+        from: '<h2>(\\s*<span data-i18n="clean\\.section\\.targets">)',
+        to: '<h3>$1',
+      },
+    ],
+    expectInOutput: ['sec-targets', '无 <h2> 的模块集合与白名单不一致'],
+  },
+  {
     id: 'naming-convention',
     label: '新写的缩写标识符（`ws` / `col`）溜过门禁 → 前几轮人工排查的坑重现',
     // 用 probe-naming.mjs（不加载主配置、几秒出结果）而非 eslint（2.5 分钟）：

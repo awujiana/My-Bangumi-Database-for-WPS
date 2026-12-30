@@ -46,7 +46,7 @@ function makeSection(id: string, title = '执行前预览'): HTMLElement {
   section.className = 'section'
   section.dataset.detachable = 'true'
   section.dataset.detachableTitle = title
-  const heading = document.createElement('h3')
+  const heading = document.createElement('h2')
   heading.textContent = title
   section.append(heading)
   main.append(section)

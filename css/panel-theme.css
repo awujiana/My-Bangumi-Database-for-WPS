@@ -496,6 +496,9 @@ body.nav-icons-only .nav a:hover::after {
   transform: none;
   border-color: var(--border-strong);
 } /* 降低位移动效，减少疲劳 */
+/* 模块标题统一为 h2（h1 页面标题 → h2 模块 → h3 子标题）。
+   h3 仍保留在列表里：区块内嵌套标题（调试信息 / 分片清单弹窗）沿用同一套标题样式。 */
+.section h2,
 .section h3 {
   color: var(--text-1);
   font-size: var(--fs-h2);
@@ -507,6 +510,7 @@ body.nav-icons-only .nav a:hover::after {
   align-items: center;
   gap: var(--sp-2);
 }
+.section h2::before,
 .section h3::before {
   content: '';
   width: 4px;

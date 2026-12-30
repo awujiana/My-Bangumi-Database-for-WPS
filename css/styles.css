@@ -298,7 +298,8 @@ body {
     transform: translateY(-2px);
 }
 
-/* 与 panel-theme.css .section h3 统一：中性 1px 分隔线 + 强调色块，颜色改用 token */
+/* 与 panel-theme.css .section h2 统一：中性 1px 分隔线 + 强调色块，颜色改用 token */
+.section h2,
 .section h3 {
     color: var(--text-1);
     font-size: var(--fs-h2);
@@ -310,6 +311,7 @@ body {
     align-items: center;
     gap: var(--sp-2);
 }
+.section h2::before,
 .section h3::before {
     content: "";
     width: 4px;
@@ -4136,13 +4138,13 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     display: none !important;
 }
 
-/* 折叠：只留标题（h3），其余子元素全部收起 —— 标题必须留着，否则没法再点开 */
-.is-module-collapsed > *:not(h3) {
+/* 折叠：只留标题（h2），其余子元素全部收起 —— 标题必须留着，否则没法再点开 */
+.is-module-collapsed > *:not(h2) {
     display: none;
 }
 
 .mod-collapse-btn {
-    /* 模块 <h3> 是 flex 容器：float 会被忽略，靠 auto 外边距把它送到最右（标题右上角） */
+    /* 模块 <h2> 是 flex 容器：float 会被忽略，靠 auto 外边距把它送到最右（标题右上角） */
     margin-left: auto;
     /* WCAG 2.2 AA 2.5.8：实测 24x20（12px 字 × 1.5 行高 + 2px 描边），
        高度差 4px；且右侧紧邻 .mod-solo-btn，间距例外也不成立 → 撑到 24x24。 */
@@ -4231,7 +4233,7 @@ body.solo-mode .main > .command-center:not([hidden]) {
 }
 
 /* ---- 专注模式控制条 ---- */
-/* 默认内联进专注模块标题（h3），接替被隐藏的「折叠 / 展开」按钮的位置：
+/* 默认内联进专注模块标题（h2），接替被隐藏的「折叠 / 展开」按钮的位置：
    标题是 flex 容器，控制条 margin-left:auto 顶到最右，视觉上正好替换折叠按钮。
    拿不到标题（极端情况）时退回底部固定条（--fixed）兜底。 */
 .solo-mode-bar {
