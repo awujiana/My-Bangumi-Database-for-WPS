@@ -20,33 +20,33 @@ export default {
       "name": "Simplified Chinese",
       "nativeName": "简体中文",
       "version": "2.6.0",
-      "updatedAt": "2026-12-30T15:20",
+      "updatedAt": "2026-12-30T16:42",
       "keyCount": 2076,
       "coverage": 100,
-      "sha256": "fa83f93621078c37ae4ba4a7252f31c30953badbedcf8ae48f26dc852347dd84",
-      "bytes": 168043
+      "sha256": "486f385a8b43367724818e87f89dc1b3d59957363c41b72de84f46083bf0b047",
+      "bytes": 168164
     },
     {
       "code": "zh-TW",
       "name": "Traditional Chinese",
       "nativeName": "繁體中文",
       "version": "2.6.0",
-      "updatedAt": "2026-12-30T15:20",
+      "updatedAt": "2026-12-30T16:42",
       "keyCount": 2076,
       "coverage": 100,
-      "sha256": "f43507a0c33c8b43ca12606b265a08ed7017e1db4f5e5359a10dde04bf12c9c1",
-      "bytes": 168538
+      "sha256": "b2e5fb85a5f5314d46795a4bd3cc3a7da6df3281ebb447f4e056c42f10ed85a4",
+      "bytes": 168659
     },
     {
       "code": "en",
       "name": "English",
       "nativeName": "English",
       "version": "2.6.0",
-      "updatedAt": "2026-12-30T15:20",
+      "updatedAt": "2026-12-30T16:42",
       "keyCount": 2076,
       "coverage": 100,
-      "sha256": "b50105fbd16db681428c7d1e38c88e89d443e624109f5ddf82bd3a9b73e7286b",
-      "bytes": 174248
+      "sha256": "0ff9e80436b2a6d90d0a1981d246d81e58a60d4377cbc2d3c42e5cb8c165fd29",
+      "bytes": 174334
     }
   ]
 };

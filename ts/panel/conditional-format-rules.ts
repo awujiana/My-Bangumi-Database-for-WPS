@@ -318,7 +318,7 @@ export function parseRules(text: string): { rules: ConditionalFormatRule[]; drop
 }
 
 /**
- * 解析「规则文件 / 剪贴板里的规则 JSON」
+ * 解析「规则文件 / 剪贴板里的规则文本（JSON）」
  *
  * 与 {@link parseRules} 的区别：导出文件是**包装格式**
  * `{format, version, exportedAt, rules: [...]}`，而 PluginStorage 里存的是裸数组。
@@ -1068,7 +1068,7 @@ export function planApply(
     warnings.push(
       tOr(
         'conditionalFormat.rules.warnRemoveStale',
-        '将移除上一轮由本插件写入、规则库里已不存在的 {count} 条旧规则（工作表上的其它规则不动）',
+        '将删除上一轮由本插件写入、规则库里已不存在的 {count} 条旧规则（工作表上的其它规则不动）',
         { count: deletions.length },
       ),
     )

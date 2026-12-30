@@ -315,7 +315,7 @@ function clickPasteMenuItem(menuItemId: string): void {
   item!.click()
 }
 
-/** 「粘贴规则 JSON」弹窗的三个观察点（原「从文本导入」，已并入粘贴下拉） */
+/** 「粘贴规则文本（JSON）」弹窗的三个观察点（原「从文本导入」，已并入粘贴下拉） */
 const textImportMask = (): HTMLElement =>
   document.getElementById('conditionalFormatTextImportMask')!
 const textImportInput = (): HTMLTextAreaElement =>
@@ -424,7 +424,7 @@ describe('规则库右键菜单', () => {
 })
 
 describe('系统剪贴板（行内 ⧉ 复制）', () => {
-  it('⧉ 把规则 JSON 写进系统剪贴板，并提示已复制', async () => {
+  it('⧉ 把规则文本（JSON）写进系统剪贴板，并提示已复制', async () => {
     mockConfigWithRules()
     await openPage()
 
@@ -660,14 +660,14 @@ describe('导入通道（工作表规则 / 文件 / 文本）', () => {
     expect(document.getElementById('conditionalFormatTextImportMask')!.style.display).toBe('none')
   })
 
-  it('从文本导入：空文本 / 不是规则 JSON 都给出可操作提示', async () => {
+  it('从文本导入：空文本 / 不是规则文本（JSON）都给出可操作提示', async () => {
     mockConfigWithRules()
     await openPage()
 
     clickPasteMenuItem('paste-text')
     document.getElementById('conditionalFormatTextImportOk')!.click()
     expect(m.showToast).toHaveBeenCalledWith(
-      expect.stringContaining('先把规则 JSON 粘进来'),
+      expect.stringContaining('先把规则文本（JSON）粘进来'),
       'warn',
     )
 

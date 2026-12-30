@@ -156,7 +156,7 @@ describe('clearRecords', () => {
     clearRecords()
 
     expect(utilityMock.BGM.Dialog.confirm).toHaveBeenCalledWith(
-      '确定要清除所有富化记录吗？此操作不可撤销。',
+      '确定要清空所有富化记录吗？此操作不可撤销。',
       expect.any(Function),
     )
     expect(recordMock.clearEnrichRecords).not.toHaveBeenCalled()
