@@ -56,6 +56,9 @@ for h in hits:
     print("   ", h)
 
 # ---- 4) 两套主题的「文字色 × 背景色」对比度矩阵 ----
+# 2026-12-29：按真实加载顺序纳入 panel-theme.css，并兼容单/双引号主题选择器
+# （原先只解析 tokens.css + styles.css 且只认 data-theme="light"，导致后加载文件
+# 覆盖 token 时矩阵仍报「全绿」）。
 def parse(path):
     src = re.sub(r"/\*.*?\*/", "", io.open(path, encoding="utf-8").read(), flags=re.S)
     out = {}
@@ -64,13 +67,18 @@ def parse(path):
         d = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", body))
         if not d:
             continue
-        key = ":root" if sel == ":root" else ("light" if 'data-theme="light"' in sel else None)
+        if sel == ":root":
+            key = ":root"
+        elif re.search(r"""data-theme\s*=\s*['"]light['"]""", sel):
+            key = "light"
+        else:
+            key = None
         if key:
             out.setdefault(key, {}).update(d)
     return out
 
 root, light = {}, {}
-for f in ("css/tokens.css", "css/styles.css"):   # 后者覆盖前者，与真实层叠一致
+for f in ("css/tokens.css", "css/styles.css", "css/panel-theme.css"):   # 后加载覆盖先加载，与真实层叠一致
     b = parse(f)
     root.update(b.get(":root", {}))
     light.update(b.get("light", {}))
@@ -146,3 +154,21 @@ for root, _, fs in os.walk("."):
 print("5) 内联 style 硬编码色:", len(inline))
 for h in inline:
     print("   ", h)
+
+# ---- 6) 同名 token 在 tokens.css 之外被重复定义（设计语言单源守卫）----
+# tokens.css 是唯一色彩来源：任何后加载样式表再定义同名 token 都可能悄悄改掉
+# 浅/深色取值，绕过上面的对比度矩阵（2026-12-29 的 --teal 浅色失守即此类）。
+token_defs = set()
+for line in io.open("css/tokens.css", encoding="utf-8"):
+    m = re.match(r"\s*(--[a-z0-9-]+)\s*:", line)
+    if m:
+        token_defs.add(m.group(1))
+dups = []
+for p in files():
+    if os.path.basename(p) == "tokens.css":
+        continue
+    src = re.sub(r"/\*.*?\*/", "", io.open(p, encoding="utf-8").read(), flags=re.S)
+    for m in re.finditer(r"(?m)^\s*(--[a-z0-9-]+)\s*:", src):
+        if m.group(1) in token_defs:
+            dups.append("%s %s" % (p, m.group(1)))
+print("6) tokens.css 之外重复定义 token:", sorted(set(dups)) or "无")
