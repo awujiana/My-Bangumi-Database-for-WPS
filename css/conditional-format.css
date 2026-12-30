@@ -430,7 +430,7 @@
   border-right: 2px solid var(--border);
   border-bottom: 2px solid var(--border);
   border-bottom-right-radius: var(--r-lg);
-  z-index: 1;
+  z-index: var(--z-base);
 }
 
 .conditional-format-modal-resize:hover {
@@ -525,7 +525,7 @@
 .conditional-format-import-list .conditional-format-import-row--head {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--z-base);
   cursor: default;
   background: var(--bg-surface-2);
 }
@@ -648,7 +648,7 @@
 .conditional-format-paste-table .conditional-format-paste-row--head {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: var(--z-base);
   color: var(--text-2);
   background: var(--bg-surface-2);
   font-size: var(--fs-sm);
@@ -757,7 +757,7 @@
 .conditional-format-modal-mask {
   position: absolute;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-modal);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1200,7 +1200,7 @@
   top: 8px;
   /* 让出右上角两个 24px 窗口按钮（⛶ + ▾）与间距 */
   right: 58px;
-  z-index: 2;
+  z-index: var(--z-raised);
   margin: 0;
   max-width: calc(100% - 90px);
   flex-wrap: wrap;

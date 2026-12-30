@@ -48,7 +48,7 @@ body.sortable-dragging {
 /* 放置指示线：2px 品牌蓝细线，落在「将插入」的边界上 */
 .sortable-drop-indicator {
   position: fixed;
-  z-index: 1250;
+  z-index: var(--z-drag);
   height: 2px;
   border-radius: var(--r-pill);
   background: var(--accent-blue);

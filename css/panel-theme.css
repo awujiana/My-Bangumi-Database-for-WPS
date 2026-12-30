@@ -99,7 +99,7 @@ body {
   grid-area: topbar;
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: var(--z-topbar);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -267,7 +267,7 @@ body {
 }
 .nav a {
   position: relative;
-  z-index: 1; /* 高于滑动胶囊，保证文字/图标不被其背景覆盖 */
+  z-index: var(--z-base); /* 高于滑动胶囊，保证文字/图标不被其背景覆盖 */
   display: flex;
   align-items: center;
   gap: var(--sp-2-5);
@@ -312,7 +312,7 @@ body {
   border-radius: var(--r-md);
   background: var(--fill-6);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-sm);
   pointer-events: none;
   opacity: 0;
   transition:
@@ -382,8 +382,8 @@ body.nav-icons-only .nav a::after {
   pointer-events: none;
   opacity: 0;
   transition: opacity var(--dur);
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: var(--z-tooltip);
+  box-shadow: var(--shadow-sm);
 }
 body.nav-icons-only .nav a:hover::after {
   opacity: 1;
@@ -1002,7 +1002,7 @@ select.input option,
   font-weight: 600;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--z-float);
   white-space: nowrap;
 }
 .preview-box td {
@@ -1146,7 +1146,7 @@ select.input option,
 .sync-preview-modal {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-modal);
   background: var(--bg-overlay);
   display: none;
   align-items: center;
@@ -1300,7 +1300,7 @@ select.input option,
   body.nav-icons-only .sidebar {
     position: sticky;
     top: var(--topbar-h, 0px);
-    z-index: 40;
+    z-index: var(--z-sticky-nav);
     height: auto;
     flex-direction: row;
     align-items: center;
@@ -1335,7 +1335,7 @@ select.input option,
     padding: var(--sp-2) var(--sp-3);
     justify-content: flex-start;
     position: relative;
-    z-index: 1; /* 窄态同样需置于滑动胶囊之上 */
+    z-index: var(--z-base); /* 窄态同样需置于滑动胶囊之上 */
   }
   .nav a:hover {
     transform: none;
@@ -1735,14 +1735,14 @@ body.is-nav-hidden .global {
 /* 长按头像后的浮层：贴着头像右下角，z-index 高于正文、低于模态框 */
 .account-menu {
   position: fixed;
-  z-index: 900;
+  z-index: var(--z-panel);
   min-width: 200px;
   max-width: 260px;
   padding: var(--sp-1-5);
   background: var(--bg-surface-2);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-float);
   display: flex;
   flex-direction: column;
   gap: 2px;

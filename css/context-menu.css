@@ -9,7 +9,7 @@
 
 .bgm-context-menu {
   position: fixed;
-  z-index: 1200; /* 模态框 1000 / 浮动窗 900 之上：菜单是瞬时的，必须盖住两者 */
+  z-index: var(--z-menu); /* 模态框 1000 / 浮动窗 900 之上：菜单是瞬时的，必须盖住两者 */
   min-width: 180px;
   max-width: min(320px, calc(100vw - 16px));
   max-height: calc(100vh - 16px);

@@ -38,7 +38,7 @@
   position: absolute;
   top: 0;
   right: -4px;
-  z-index: 2;
+  z-index: var(--z-raised);
   width: 8px;
   height: 100%;
   pointer-events: auto;
@@ -60,7 +60,7 @@
   right: 0;
   bottom: -4px;
   left: 0;
-  z-index: 2;
+  z-index: var(--z-raised);
   height: 8px;
   pointer-events: auto;
   cursor: row-resize;

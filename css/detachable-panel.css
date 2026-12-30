@@ -65,7 +65,7 @@
   /* 900：低于各页 modal-mask（1000），高于正文（最高 100）。
      多窗口不抢层级，一律同值，靠 DOM 顺序决定谁在上面。 */
   position: fixed;
-  z-index: 900;
+  z-index: var(--z-panel);
   display: flex;
   flex-direction: column;
   min-width: 360px;
@@ -74,7 +74,7 @@
   background: var(--bg-base);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-lg);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-pop);
 }
 
 .detachable-panel[hidden] {
@@ -273,7 +273,7 @@
    模态框打开时右键标题栏，菜单不该盖住确认对话框。 */
 .detachable-window-menu {
   position: fixed;
-  z-index: 950;
+  z-index: var(--z-panel-menu);
   display: flex;
   flex-direction: column;
   min-width: 148px;
@@ -281,7 +281,7 @@
   background: var(--bg-surface-2);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-float);
 }
 
 .detachable-window-menu-item {
