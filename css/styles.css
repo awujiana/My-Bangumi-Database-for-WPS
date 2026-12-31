@@ -674,7 +674,7 @@ select.input {
 }
 
 .preview-box {
-    background: var(--bg-deep);
+    background: var(--bg-mantle);
     border-radius: var(--r-base);
     padding: 0;
     max-height: 280px;
@@ -739,7 +739,7 @@ select.input {
 }
 
 .preview-box tr:hover {
-    background: var(--bg-hover);
+    background: var(--bg-surface-2);
 }
 
 .preview-box tr:last-child td {
@@ -2146,63 +2146,12 @@ select.input {
     border-radius: var(--r-xs);
 }
 
-/* ========== Catppuccin Mocha 调色板（历史遗留的第二套色板） ==========
-   进度卡 / 详情表 / 统计芯片等组件用的是 var(--base) / var(--surface0) / var(--crust)
-   这一套命名，与 tokens.css 的 --bg-* 并行。2026-11-08 已收敛掉撞名与当文字用的部分
-   （--text / --subtext0 / --overlay1 / --blue 都改成 tokens 别名，并删掉 9 个从未
-   被引用的色名）；**剩下的 6 个背景档仍是独立值**（紫灰 #1e1e2e vs 中性 #1f1f1f），
-   统一它们会改变深色主题的色温，需要真机目视后再动 —— 记为待办 U-14。
+/* ========== 历史色板退休说明 ==========
+   2026-12-31（U-14）：原 Catppuccin Mocha / Latte 两块调色板（--crust/--mantle/--base/
+   --surface0-2/--overlay0/--peach/--lavender 与别名 --text/--subtext0/--overlay1/--blue/
+   --bg-deep/--bg-hover）已全部映射到 tokens.css 的 --bg-*/--text-*/--accent-* 真 token 并删除。
+   此前 --radius-md（8px）也已退休到 --r-base。新代码只使用 tokens.css 的单一真相。
 */
-:root {
-    /* 背景层（由深到浅） */
-    --crust:     #11111b;
-    --mantle:    #181825;
-    --base:      #1e1e2e;
-    --surface0:  #313244;
-    --surface1:  #45475a;
-    --surface2:  #585b70;
-
-    /* 文本：别名到 tokens.css 的正文三档。
-       原先这里各存一份十六进制（#cdd6f4 / #a6adc8 / #7f849c），两个后果：
-       ① 深色主题下 --overlay1 在 --bg-surface-2 上只有 3.42:1、--subtext0 只有
-       4.46:1，不达 AA；② 同名 token 隔一层又定义一遍，改一处要翻两处。
-       改成别名后深浅两套自动跟随。 */
-    --text:      var(--text-1);
-    --subtext0:  var(--text-2);
-    --overlay1:  var(--text-3);
-    --overlay0:  #6c7086;   /* 只当描边/填充用，不当文字 */
-
-    /* 强调色 */
-    --peach:     #fab387;
-    --blue:      var(--info);   /* 深色与 --info 同值；浅色换成压深档 */
-    --lavender:  #b4befe;
-
-    /* 项目历史别名（保持向后兼容） */
-    --bg-deep:   var(--mantle);
-    --bg-hover:  var(--surface1);
-    /* 2026-12-30：--radius-md（8px）已退休，用法统一到 tokens.css 的 --r-base（同值 8px） */
-}
-
-/* ========== Catppuccin Latte（同一套色板的浅色对应） ==========
-   2026-10-19 补的浅色映射：原先这套 token 没有浅色值，进度卡 / 详情表 / 统计芯片
-   在浅色主题下仍是深色孤岛。2026-11-08 又把当文字用却不达标的 --peach / --lavender /
-   --overlay0 压深（对比度写在行内注释里）。
-*/
-[data-theme="light"] {
-    --crust:     #dce0e8;
-    --mantle:    #e6e9ef;
-    --base:      #eff1f5;
-    --surface0:  #ccd0da;
-    --surface1:  #bcc0cc;
-    --surface2:  #acb0be;
-
-    /* --text / --subtext0 / --overlay1 不在这里重复定义：它们已是 --text-1/2/3 的别名，
-       浅色值由 tokens.css 的 [data-theme="light"] 提供。 */
-    --overlay0:  #6f727e;   /* 只当描边/填充用（原 #9ca0b0 当文字仅 2.60:1） */
-
-    --peach:     #a03a08;   /* 白底 6.27 / #e2e5ea 5.36（原 #fe640b 仅 2.97:1） */
-    --lavender:  #4457c9;   /* 白底 6.08:1（原 #7287fd 仅 3.18:1） */
-}
 
 /* ========== 通用进度组件（modal / inline / detach） ========== */
 .bgm-progress__content {
@@ -2213,7 +2162,7 @@ select.input {
     display: flex;
     flex-direction: column;
     min-height: 0;
-    color: var(--text);
+    color: var(--text-1);
 }
 
 /* ---- 标题栏 ---- */
@@ -2252,7 +2201,7 @@ select.input {
     border: none;
     border-radius: var(--r-xs);
     background: transparent;
-    color: var(--subtext0);
+    color: var(--text-2);
     font-size: var(--fs-body);
     line-height: 1;
     cursor: pointer;
@@ -2260,7 +2209,7 @@ select.input {
 
 .bgm-progress__close:hover {
     background: var(--fill-5);
-    color: var(--text);
+    color: var(--text-1);
 }
 
 /* ---- 主体 ---- */
@@ -2312,7 +2261,7 @@ select.input {
 .bgm-progress--detach {
     border: 1px solid var(--border-medium);
     border-radius: var(--r-md);
-    background: var(--base);
+    background: var(--bg-base);
     box-shadow: var(--shadow-float);
     overflow: hidden;
 }
@@ -2416,14 +2365,14 @@ select.input {
     flex-wrap: wrap;
     gap: var(--sp-1-5);
     padding: var(--sp-2) var(--sp-2-5);
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-sm);
     font-size: var(--fs-sm);
     line-height: 1.6;
 }
 
 .bgm-progress__config .config-item {
-    color: var(--text);
+    color: var(--text-1);
     white-space: nowrap;
 }
 
@@ -2437,7 +2386,7 @@ select.input {
     justify-content: space-between;
     margin-bottom: var(--sp-1-5);
     font-size: var(--fs-sm);
-    color: var(--subtext0);
+    color: var(--text-2);
 }
 
 .bgm-progress__eta {
@@ -2454,7 +2403,7 @@ select.input {
 }
 
 .bgm-progress__track {
-    background: var(--surface1);
+    background: var(--bg-surface-2);
     border-radius: var(--r-xs);
     height: 20px;
     overflow: hidden;
@@ -2466,7 +2415,7 @@ select.input {
     background: var(--green);
     text-align: center;
     line-height: 20px;
-    color: var(--base);
+    color: var(--bg-base);
     font-size: var(--fs-sm);
     font-weight: 600;
     transition: width var(--dur-slow);
@@ -2475,7 +2424,7 @@ select.input {
 .bgm-progress__current {
     margin-top: var(--sp-2);
     font-size: var(--fs-sm);
-    color: var(--subtext0);
+    color: var(--text-2);
     min-height: 18px;
 }
 
@@ -2495,8 +2444,8 @@ select.input {
     font-size: var(--fs-sm);
     line-height: 1.5;
     font-family: monospace;
-    background: var(--crust);
-    color: var(--text);
+    background: var(--bg-app);
+    color: var(--text-1);
     padding: var(--sp-1-5) var(--sp-2);
     border-radius: var(--r-xs);
     white-space: pre-wrap;
@@ -2524,7 +2473,7 @@ select.input {
 
 .bgm-progress__summary {
     white-space: pre-line;
-    color: var(--text);
+    color: var(--text-1);
     padding: var(--sp-2-5);
     background: var(--fill-2);
     border-radius: var(--r-base);
@@ -2585,7 +2534,7 @@ select.input {
     line-height: 1.6;
     white-space: pre;
     font-family: monospace;
-    color: var(--subtext0);
+    color: var(--text-2);
 }
 
 /* 表格模式：覆盖 pre 换行并启用横向滚动 */
@@ -2606,7 +2555,7 @@ select.input {
     width: 100%;
     border-collapse: collapse;
     font-size: var(--fs-sm);
-    background: var(--crust);
+    background: var(--bg-app);
 }
 
 .bgm-detail-table th,
@@ -2620,8 +2569,8 @@ select.input {
 .bgm-detail-table th {
     position: sticky;
     top: 0;
-    background: var(--surface0);
-    color: var(--text);
+    background: var(--bg-surface);
+    color: var(--text-1);
     font-weight: 600;
     z-index: var(--z-base);
 }
@@ -2659,12 +2608,12 @@ select.input {
 
 .bgm-detail-kind--update {
     background: color-mix(in srgb, var(--info) 15%, transparent);
-    color: var(--blue);
+    color: var(--info);
 }
 
 .bgm-detail-kind--delete {
-    background: color-mix(in srgb, var(--lavender) 15%, transparent);
-    color: var(--lavender);
+    background: color-mix(in srgb, var(--purple) 15%, transparent);
+    color: var(--purple);
 }
 
 .bgm-detail-kind--fail {
@@ -2676,7 +2625,7 @@ select.input {
     padding: var(--sp-1-5) var(--sp-2);
     text-align: right;
     font-size: var(--fs-sm);
-    color: var(--subtext0);
+    color: var(--text-2);
     background: var(--fill-1);
     border-top: 1px solid var(--border-subtle);
 }
@@ -2914,10 +2863,10 @@ select.input {
 .bgm-result-section-title {
     font-size: 15px;
     font-weight: 700;
-    color: var(--text);
+    color: var(--text-1);
     margin-bottom: var(--sp-2-5);
     padding-bottom: var(--sp-1-5);
-    border-bottom: 2px solid var(--blue);
+    border-bottom: 2px solid var(--info);
     display: flex;
     align-items: center;
     gap: var(--sp-1-5);
@@ -2930,9 +2879,9 @@ select.input {
     gap: var(--sp-3);
     margin-bottom: var(--sp-3);
     font-size: var(--fs-body);
-    color: var(--subtext0);
+    color: var(--text-2);
     padding: var(--sp-2) var(--sp-3);
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-base);
 }
 
@@ -2951,11 +2900,11 @@ select.input {
 
 /* 统计卡片（保留兼容） */
 .bgm-result-stat-card {
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-md);
     padding: var(--sp-3-5) var(--sp-2-5);
     text-align: center;
-    border-top: 3px solid var(--overlay0);
+    border-top: 3px solid var(--accent-2);
     transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
@@ -2967,7 +2916,7 @@ select.input {
 .bgm-result-stat-value {
     font-size: 26px;
     font-weight: 800;
-    color: var(--text);
+    color: var(--text-1);
     line-height: 1.2;
     margin-bottom: 2px;
     font-variant-numeric: tabular-nums;
@@ -2975,27 +2924,27 @@ select.input {
 
 .bgm-result-stat-label {
     font-size: var(--fs-sm);
-    color: var(--subtext0);
+    color: var(--text-2);
     font-weight: 500;
 }
 
 .bgm-result-stat-add { border-top-color: var(--green); }
 .bgm-result-stat-add .bgm-result-stat-value { color: var(--green); }
-.bgm-result-stat-update { border-top-color: var(--blue); }
-.bgm-result-stat-update .bgm-result-stat-value { color: var(--blue); }
+.bgm-result-stat-update { border-top-color: var(--info); }
+.bgm-result-stat-update .bgm-result-stat-value { color: var(--info); }
 .bgm-result-stat-delete { border-top-color: var(--red); }
 .bgm-result-stat-delete .bgm-result-stat-value { color: var(--red); }
-.bgm-result-stat-fail { border-top-color: var(--peach); }
-.bgm-result-stat-fail .bgm-result-stat-value { color: var(--peach); }
+.bgm-result-stat-fail { border-top-color: var(--accent-amber); }
+.bgm-result-stat-fail .bgm-result-stat-value { color: var(--accent-amber); }
 
 /* ========== 概览条（Dashboard Top Bar） ========== */
 .bgm-overview-bar {
     display: flex;
     gap: var(--sp-4);
     padding: var(--sp-3);
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-lg);
-    border: 1px solid var(--surface1);
+    border: 1px solid var(--bg-surface-2);
     margin-bottom: var(--sp-3);
 }
 
@@ -3007,15 +2956,15 @@ select.input {
 
 .bgm-overview-card {
     flex: 1;
-    background: var(--surface1);
+    background: var(--bg-surface-2);
     border-radius: var(--r-md);
     padding: var(--sp-2-5) var(--sp-3);
-    border-left: 3px solid var(--overlay0);
+    border-left: 3px solid var(--accent-2);
     min-width: 0;
 }
 
 .bgm-overview-card-primary {
-    border-left-color: var(--blue);
+    border-left-color: var(--info);
 }
 
 .bgm-overview-card-success {
@@ -3023,12 +2972,12 @@ select.input {
 }
 
 .bgm-overview-card-warning {
-    border-left-color: var(--peach);
-    background: color-mix(in srgb, var(--peach) 8%, transparent);
+    border-left-color: var(--accent-amber);
+    background: color-mix(in srgb, var(--accent-amber) 8%, transparent);
 }
 
 .bgm-overview-card-muted {
-    border-left-color: var(--overlay0);
+    border-left-color: var(--accent-2);
 }
 
 .bgm-overview-card-header {
@@ -3044,7 +2993,7 @@ select.input {
 
 .bgm-overview-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     font-weight: 500;
     letter-spacing: 0.3px;
 }
@@ -3052,14 +3001,14 @@ select.input {
 .bgm-overview-value {
     font-size: 22px;
     font-weight: 800;
-    color: var(--text);
+    color: var(--text-1);
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
 
 .bgm-overview-sub {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     margin-top: 2px;
 }
 
@@ -3091,13 +3040,13 @@ select.input {
 .bgm-progress-value {
     font-size: 20px;
     font-weight: 800;
-    color: var(--text);
+    color: var(--text-1);
     font-variant-numeric: tabular-nums;
 }
 
 .bgm-progress-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     margin-top: 2px;
 }
 
@@ -3110,7 +3059,7 @@ select.input {
 
 /* 日期统计项 */
 .bgm-result-date-item {
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-base);
     padding: var(--sp-2-5) var(--sp-3);
     display: flex;
@@ -3120,7 +3069,7 @@ select.input {
 
 .bgm-result-date-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.3px;
@@ -3128,7 +3077,7 @@ select.input {
 
 .bgm-result-date-value {
     font-size: var(--fs-body);
-    color: var(--text);
+    color: var(--text-1);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
@@ -3156,12 +3105,12 @@ select.input {
 }
 
 .bgm-dialog-body::-webkit-scrollbar-thumb {
-    background: var(--surface2);
+    background: var(--text-3);
     border-radius: var(--r-xs);
 }
 
 .bgm-dialog-body::-webkit-scrollbar-thumb:hover {
-    background: var(--overlay0);
+    background: var(--text-2);
 }
 
 /* ========== 用户头像显示 ========== */
@@ -3653,11 +3602,11 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 }
 
 .bgm-preview-stat-card {
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-base);
     padding: var(--sp-2-5) var(--sp-2);
     text-align: center;
-    border-left: 3px solid var(--blue);
+    border-left: 3px solid var(--info);
 }
 
 .bgm-preview-stat-card.bgm-preview-stat-add {
@@ -3673,20 +3622,20 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 }
 
 .bgm-preview-stat-card.bgm-preview-stat-fail {
-    border-left-color: var(--peach);
+    border-left-color: var(--accent-amber);
     background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
 .bgm-preview-stat-value {
     font-size: 20px;
     font-weight: 700;
-    color: var(--text);
+    color: var(--text-1);
     line-height: 1.2;
 }
 
 .bgm-preview-stat-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     margin-top: var(--sp-1);
 }
 
@@ -3702,18 +3651,18 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     justify-content: space-between;
     align-items: center;
     padding: var(--sp-2) var(--sp-3);
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-sm);
     font-size: var(--fs-body);
 }
 
 .bgm-preview-detail-label {
-    color: var(--overlay1);
+    color: var(--text-3);
     font-weight: 500;
 }
 
 .bgm-preview-detail-value {
-    color: var(--text);
+    color: var(--text-1);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
@@ -3744,7 +3693,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 .bgm-preview-detail-table-title {
     font-size: var(--fs-sm);
     font-weight: 600;
-    color: var(--text);
+    color: var(--text-1);
     margin-bottom: var(--sp-1-5);
 }
 
@@ -3800,14 +3749,14 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 .bgm-donut-center-value {
     font-size: 24px;
     font-weight: 800;
-    color: var(--text);
+    color: var(--text-1);
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
 
 .bgm-donut-center-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     margin-top: var(--sp-1);
 }
 
@@ -3924,13 +3873,13 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 
 .bgm-bar-value {
     text-align: right;
-    color: var(--text);
+    color: var(--text-1);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 
 .bgm-bar-pct {
-    color: var(--overlay1);
+    color: var(--text-3);
     font-weight: 400;
     font-size: var(--fs-sm);
 }
@@ -3941,9 +3890,9 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     align-items: center;
     gap: var(--sp-2);
     padding: var(--sp-2-5) var(--sp-3);
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-base);
-    border: 1px solid var(--surface1);
+    border: 1px solid var(--bg-surface-2);
 }
 
 .bgm-perf-item {
@@ -3968,7 +3917,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 .bgm-perf-value {
     font-size: 15px;
     font-weight: 700;
-    color: var(--text);
+    color: var(--text-1);
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -3978,14 +3927,14 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 
 .bgm-perf-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     margin-top: 2px;
 }
 
 .bgm-perf-divider {
     width: 1px;
     height: 28px;
-    background: var(--overlay0);
+    background: var(--accent-2);
     flex-shrink: 0;
 }
 
@@ -3994,7 +3943,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     flex-wrap: wrap;
     gap: var(--sp-2) var(--sp-3-5);
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     padding: var(--sp-2) var(--sp-3);
     background: color-mix(in srgb, var(--accent-blue) 6%, transparent);
     border-radius: var(--r-sm);
@@ -4007,9 +3956,9 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     gap: var(--sp-3);
     margin-top: var(--sp-4);
     padding: var(--sp-3);
-    background: var(--surface0);
+    background: var(--bg-surface);
     border-radius: var(--r-md);
-    border: 1px solid var(--surface1);
+    border: 1px solid var(--bg-surface-2);
 }
 
 .bgm-perg-item {
@@ -4053,7 +4002,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 .bgm-perg-value {
     font-size: var(--fs-body);
     font-weight: 700;
-    color: var(--text);
+    color: var(--text-1);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
@@ -4062,7 +4011,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 
 .bgm-perg-label {
     font-size: var(--fs-sm);
-    color: var(--overlay1);
+    color: var(--text-3);
     margin-top: 2px;
 }
 
@@ -4084,7 +4033,7 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     align-items: center;
     gap: var(--sp-1);
     padding: 3px var(--sp-2-5);
-    background: var(--surface1);
+    background: var(--bg-surface-2);
     border-radius: var(--r-lg);
     color: var(--text-2);
     white-space: nowrap;
@@ -4098,8 +4047,8 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
 
 /* ========== 跳过条（柱状图） ========== */
 .bgm-bar-skip {
-    background: linear-gradient(90deg, var(--lavender), color-mix(in srgb, var(--lavender) 87%, transparent));
-    box-shadow: 0 0 6px color-mix(in srgb, var(--lavender) 40%, transparent);
+    background: linear-gradient(90deg, var(--purple), color-mix(in srgb, var(--purple) 87%, transparent));
+    box-shadow: 0 0 6px color-mix(in srgb, var(--purple) 40%, transparent);
 }
 
 /* 响应式：窄屏时图表上下排列 */
