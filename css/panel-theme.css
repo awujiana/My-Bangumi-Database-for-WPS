@@ -104,7 +104,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--gap);
-  padding: clamp(var(--sp-2-5), 0.9vw, var(--sp-4)) clamp(var(--sp-4), 1.4vw, 28px);
+  padding: clamp(var(--sp-2-5), 0.9vw, var(--sp-4)) clamp(var(--sp-4), 1.4vw, var(--sp-6));
   background: var(--bg-topbar);
   /* 不用 backdrop-filter: blur() 做毛玻璃：sticky 顶栏在滚动时要对背后内容
      逐帧模糊，WebView 里这一项就能让整页滚动掉帧；浮动窗口拖过顶栏区域时
@@ -271,7 +271,7 @@ body {
   display: flex;
   align-items: center;
   gap: var(--sp-2-5);
-  padding: 9px var(--sp-3);
+  padding: var(--sp-2-5) var(--sp-3);
   border-radius: var(--r-md);
   color: var(--text-2);
   text-decoration: none;
@@ -356,7 +356,7 @@ body.nav-icons-only .nav-label {
 }
 body.nav-icons-only .nav a {
   justify-content: center;
-  padding: 9px 0;
+  padding: var(--sp-2-5) 0;
   gap: 0;
   position: relative;
 }
@@ -451,7 +451,7 @@ body.nav-icons-only .nav a:hover::after {
 }
 /* 指令中心主按钮加大，作为视觉锚点 */
 .command-actions .bgm-btn {
-  padding: clamp(var(--sp-3), 1vw, 15px) clamp(18px, 1.4vw, 26px);
+  padding: clamp(var(--sp-3), 1vw, var(--sp-4)) clamp(var(--sp-4), 1.4vw, var(--sp-6));
   font-size: var(--fs-ctrl);
   min-width: 0;
   justify-content: center; /* 等宽网格下居中，避免文字挤在左侧 */
@@ -522,7 +522,7 @@ body.nav-icons-only .nav a:hover::after {
 
 /* ============================ 6. 按钮 ==================================== */
 .bgm-btn {
-  padding: 11px var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
   border: 1px solid transparent;
   border-radius: var(--r-md);
   cursor: pointer;
@@ -589,11 +589,11 @@ body.nav-icons-only .nav a:hover::after {
 }
 
 .bgm-btn.small {
-  padding: 7px var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
   font-size: var(--fs-sm);
 }
 .bgm-btn.tiny {
-  padding: 5px 9px;
+  padding: var(--sp-1-5) var(--sp-2-5);
   font-size: var(--fs-sm);
 }
 
@@ -691,7 +691,7 @@ select.input,
 .form-row input,
 .form-row select {
   width: 100%;
-  padding: 9px var(--sp-3);
+  padding: var(--sp-2-5) var(--sp-3);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
   font-size: var(--fs-ctrl);
@@ -756,7 +756,7 @@ select.input option,
 .radio-label {
   display: flex;
   flex-direction: column;
-  padding: 11px 13px;
+  padding: var(--sp-3) var(--sp-3-5);
   background: var(--bg-surface);
   border-radius: var(--r-md);
   cursor: pointer;
@@ -877,7 +877,7 @@ select.input option,
 .profile-expires {
   font-size: var(--fs-sm);
   font-weight: 500;
-  padding: 2px 7px;
+  padding: 2px var(--sp-2);
   border-radius: var(--r-sm);
   background: var(--fill-4);
   color: var(--text-2);
@@ -947,7 +947,7 @@ select.input option,
 
 .lock-status {
   font-size: var(--fs-sm);
-  padding: 3px 9px;
+  padding: 3px var(--sp-2-5);
   border-radius: var(--r-pill);
   background: var(--bg-surface);
   color: var(--warning);
@@ -1010,7 +1010,7 @@ select.input option,
   white-space: nowrap;
 }
 .preview-box td {
-  padding: 9px var(--sp-2-5);
+  padding: var(--sp-2-5) var(--sp-2-5);
   border-bottom: 1px solid var(--border);
   color: var(--text-2);
   vertical-align: middle;
@@ -1067,7 +1067,7 @@ select.input option,
   flex: 1;
   min-height: 0;
   display: flex;
-  padding: 18px;
+  padding: var(--sp-4);
 }
 .enlarged-preview-box {
   flex: 1;
@@ -1126,7 +1126,7 @@ select.input option,
 }
 .format-table th,
 .format-table td {
-  padding: 9px 11px;
+  padding: var(--sp-2-5) var(--sp-3);
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
@@ -1205,7 +1205,7 @@ select.input option,
 }
 .modal-body,
 .detail-modal-body {
-  padding: 18px var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
   overflow-y: auto;
   flex: 1;
 }
@@ -1383,7 +1383,7 @@ select.input option,
     gap: var(--sp-1);
   }
   .nav a {
-    padding: 7px var(--sp-2-5);
+    padding: var(--sp-2) var(--sp-2-5);
     font-size: var(--fs-sm);
   }
 }

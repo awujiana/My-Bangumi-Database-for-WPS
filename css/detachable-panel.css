@@ -13,7 +13,7 @@
 /* ===== 区块标题里的「拖出」按钮 ===== */
 .detachable-trigger {
   margin-left: auto;
-  padding: 2px 7px;
+  padding: 2px var(--sp-2);
   font-size: var(--fs-sm);
   line-height: 1.4;
   color: var(--text-3);

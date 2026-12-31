@@ -43,7 +43,7 @@ body[data-page='donate'] .donate-main {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: clamp(var(--sp-4), 2vw, 28px);
+  padding: clamp(var(--sp-4), 2vw, var(--sp-6));
 }
 
 .donate-card {

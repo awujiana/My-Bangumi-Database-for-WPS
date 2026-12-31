@@ -51,7 +51,7 @@
   position: sticky;
   top: 0;
   z-index: var(--z-base);
-  padding: 5px var(--sp-2-5);
+  padding: var(--sp-1-5) var(--sp-2-5);
   background: var(--bg-mantle);
   border-bottom: 1px solid var(--border);
   color: var(--text-2);
@@ -159,7 +159,7 @@
 .diff-more-btn {
   display: block;
   width: 100%;
-  padding: 7px var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
   border: none;
   border-top: 1px solid var(--border);
   background: var(--bg-mantle);

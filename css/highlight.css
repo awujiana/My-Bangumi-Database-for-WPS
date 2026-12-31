@@ -17,7 +17,7 @@
 
 .highlight-select {
   width: 100%;
-  padding: 7px var(--sp-2-5);
+  padding: var(--sp-2) var(--sp-2-5);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--bg-surface);
@@ -41,7 +41,7 @@
 
 .highlight-mode-btn {
   flex: 1;
-  padding: 7px 0;
+  padding: var(--sp-2) 0;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: transparent;
@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  padding: 7px 0;
+  padding: var(--sp-2) 0;
   border-bottom: 1px solid var(--border-faint);
   cursor: pointer;
 }
@@ -185,7 +185,7 @@
 }
 
 .highlight-preview-table td {
-  padding: 5px var(--sp-2-5);
+  padding: var(--sp-1-5) var(--sp-2-5);
   border-top: 1px solid var(--border);
   color: var(--text-2);
   max-width: 180px;

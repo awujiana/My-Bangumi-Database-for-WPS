@@ -3,10 +3,10 @@
 /* ========== 富化头部 ========== */
 .enrich-header {
   text-align: center;
-  padding: var(--sp-5) 15px;
+  padding: var(--sp-5) var(--sp-4);
   background: var(--bg-base);
   border-radius: var(--r-lg);
-  margin-bottom: 15px;
+  margin-bottom: var(--sp-4);
   box-shadow: var(--shadow-md);
 }
 
@@ -24,7 +24,7 @@
 
 .enrich-header h2 {
   color: var(--text-1);
-  margin-bottom: 5px;
+  margin-bottom: var(--sp-1-5);
   font-size: 20px;
 }
 
@@ -45,7 +45,7 @@
 .enrich-section {
   background: var(--bg-base);
   border-radius: var(--r-lg);
-  padding: 18px;
+  padding: var(--sp-4);
   margin-bottom: var(--sp-3);
   box-shadow: var(--shadow-md);
   transition: transform var(--dur);
@@ -497,7 +497,7 @@
 }
 .workbook-tab {
   flex: 0 0 auto;
-  padding: 5px var(--sp-3);
+  padding: var(--sp-1-5) var(--sp-3);
   border-radius: var(--r-lg);
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
@@ -560,7 +560,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-1);
-  margin-top: 7px;
+  margin-top: var(--sp-2);
 }
 
 .preview-table .cmp-cell .cmp-tag {
@@ -569,7 +569,7 @@
   gap: var(--sp-1);
   font-size: var(--fs-sm);
   line-height: 1;
-  padding: 3px 7px;
+  padding: 3px var(--sp-2);
   border-radius: var(--r-pill);
   background: var(--bg-mantle);
   border: 1px solid var(--border-strong);
@@ -615,7 +615,7 @@
 }
 
 .preview-actions .bgm-btn {
-  padding: 5px var(--sp-3);
+  padding: var(--sp-1-5) var(--sp-3);
   font-size: var(--fs-sm);
 }
 
