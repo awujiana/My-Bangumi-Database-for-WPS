@@ -411,3 +411,10 @@ for h in inline:
 ```
 
 > 复算时请注意：**只看声明不看上下文会误判**。`color: #fff` 压在蓝色渐变上是唯一正确解，改成 `--text-1` 反而看不清——所以第 3 项查出的每一条都要人判一次「这是文字还是填充、底色恒定还是随主题翻转」，判完再决定用 `--text-*`（随主题）还是 `--on-solid-*`（恒定）。
+
+> **2026-12-31 收尾补记**（本地提交未 push）：U-06 / U-11 / U-14 已完成，设计语言评审报告 §五遗留项全部收口。
+>
+> - **U-06**：`4a932d3` 收敛 68 处 5/7/9/11/13/15/18/26/28/30px 到 `--sp-*` 刻度；刻意保留 1/2/3px 亚网格微间距（徽标内边距、紧凑行内图标对齐，并入 `--sp-1` 会撑破表格）与 52/130/240px 功能留白（右侧预留操作列）并视为豁免。
+> - **U-11**：`84e7afe` 删除 `.dc-card`/`.plugin-card`/`.plugin-item`/`.mapping-row`/`.bgm-perf-panel`/`.bgm-perf-dashboard`/`.highlight-preview-card`/`.stat-card`/`.bgm-progress__chart` 的同色/近色冗余边框（`.stat-card:hover` 改用底色反馈，`.bgm-progress__chart` 底色由 `--fill-1` 改 `--bg-mantle` 拉开层次）；`.conflict-table` 由全边框改为只保留横线，表头下划线加强；`.section` 与 `.detail-item` 的边框承担 hover 反馈与 `.uploaded`/`.pending` 状态语义，保留。
+> - **U-14**：`517e31d` 删除 `styles.css` 中 `:root` Mocha 与 `[data-theme="light"]` Latte 两块历史调色板，78 处旧引用映射到 `tokens.css` 真 token（`--crust`→`--bg-app`、`--base`→`--bg-base`、`--surface0`→`--bg-surface`、`--surface1`→`--bg-surface-2`、`--peach`→`--accent-amber`、`--lavender`→`--purple`、`--text`→`--text-1`、`--subtext0`→`--text-2`、`--overlay1`→`--text-3`、`--blue`→`--info`、`--bg-deep`→`--bg-mantle`、`--bg-hover`→`--bg-surface-2`；滚动条拇指/悬停对齐 `--text-3`/`--text-2`）。`ux-audit.py` 对比度矩阵因第二套色板退出由 380 组变为 320 组，仍 0 失守。
+> - **回归**：每批 `npm run gate` 199 文件 / 5843 用例全过；真浏览器 `audit:layout` 三语 9 页 × 400/500px 对比前批 0 差异（英文既有折行 8→7 处）。浅色主题人工逐屏目视仍待做（静态复算全绿 ≠ 观感可接受）。
