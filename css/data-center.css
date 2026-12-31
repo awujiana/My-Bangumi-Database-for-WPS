@@ -22,7 +22,6 @@ body[data-page='data-center'] .global {
 
 .dc-card {
   background: var(--bg-base);
-  border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
   padding: var(--sp-3) var(--sp-3-5);
 }

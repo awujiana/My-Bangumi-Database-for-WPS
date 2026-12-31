@@ -1806,16 +1806,13 @@ select.input {
     align-items: baseline;
     gap: var(--sp-1-5);
     padding: var(--sp-1-5) var(--sp-3);
-    border: 1px solid var(--border);
     border-radius: var(--r-md);
     background: var(--bg-surface);
-    transition:
-        border-color var(--dur) var(--ease),
-        background var(--dur) var(--ease);
+    transition: background var(--dur) var(--ease);
 }
 
 .stat-card:hover {
-    border-color: var(--border-strong);
+    background: var(--bg-surface-2);
 }
 
 .stat-card .stat-value {
@@ -2456,9 +2453,8 @@ select.input {
 .bgm-progress__chart {
     margin-top: var(--sp-3);
     padding: var(--sp-3-5);
-    background: var(--fill-1);
+    background: var(--bg-mantle);
     border-radius: var(--r-md);
-    border: 1px solid var(--border-subtle);
 }
 
 /* 结果区域 - 确保可滚动 */
@@ -2710,7 +2706,7 @@ select.input {
 .conflict-table th,
 .conflict-table td {
     padding: var(--sp-2) var(--sp-3);
-    border: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border);
     text-align: left;
     font-size: var(--fs-body);
     color: var(--text-2);
@@ -2719,6 +2715,7 @@ select.input {
 
 .conflict-table th {
     background: var(--bg-surface-2);
+    border-bottom-color: var(--border-strong);
     font-weight: 600;
     color: var(--text-1);
     position: sticky;
@@ -3892,7 +3889,6 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     padding: var(--sp-2-5) var(--sp-3);
     background: var(--bg-surface);
     border-radius: var(--r-base);
-    border: 1px solid var(--bg-surface-2);
 }
 
 .bgm-perf-item {
@@ -3958,7 +3954,6 @@ html[data-theme='dark'] .theme-toggle__container:hover .theme-toggle__sun {
     padding: var(--sp-3);
     background: var(--bg-surface);
     border-radius: var(--r-md);
-    border: 1px solid var(--bg-surface-2);
 }
 
 .bgm-perg-item {

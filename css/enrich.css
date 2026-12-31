@@ -189,7 +189,6 @@
   padding: var(--sp-2) var(--sp-2-5);
   background: var(--bg-surface-2);
   border-radius: var(--r-sm);
-  border: 1px solid var(--bg-surface-2);
 }
 
 .mapping-row .mapping-column-name {

@@ -214,7 +214,6 @@
 
 .highlight-preview-card {
   padding: var(--sp-1-5) var(--sp-2-5);
-  border: 1px solid var(--border);
   border-radius: var(--r-sm);
   background: var(--bg-surface);
 }

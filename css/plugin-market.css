@@ -23,7 +23,6 @@ body[data-page='plugin-market'] .global {
 
 .plugin-card {
   background: var(--bg-base);
-  border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
   padding: var(--sp-3) var(--sp-3-5);
 }
@@ -110,7 +109,6 @@ body[data-page='plugin-market'] .global {
 }
 
 .plugin-item {
-  border: 1px solid var(--border-subtle);
   border-radius: var(--r-base);
   padding: var(--sp-2-5) var(--sp-3);
   background: var(--bg-surface);
