@@ -1130,7 +1130,7 @@ function repairAnchors(isAuto) {
     }
     return repaired;
 }
-/** 清除所有分组：回到平铺分页视图 */
+/** 清空所有分组：回到平铺分页视图 */
 function clearExistingGroups() {
     if (Object.keys(state.existingGroups).length === 0) {
         showToast(tOr('conditionalFormat.toast.noGroups', '当前没有分组'), 'info');
@@ -1140,7 +1140,7 @@ function clearExistingGroups() {
     persistExistingGroups();
     state.existingGroupCollapsed = new Set();
     renderExistingRules();
-    showToast(tOr('conditionalFormat.toast.groupsCleared', '已清除全部分组'), 'success');
+    showToast(tOr('conditionalFormat.toast.groupsCleared', '已清空全部分组'), 'success');
 }
 /** 快照在既有规则表格里的归组（没归过 → 默认「导入的规则」） */
 function groupOfSnapshot(snapshot) {
@@ -1710,7 +1710,7 @@ function openPasteMenu(button) {
             },
             {
                 id: 'paste-text',
-                label: tOr('conditionalFormat.paste.text', '✍️ 从文本粘贴 / 编辑 JSON'),
+                label: tOr('conditionalFormat.paste.text', '✍️ 从文本粘贴 / 编辑规则文本（JSON）'),
                 onSelect: () => {
                     openTextImportModal();
                 },
@@ -3130,7 +3130,7 @@ function runApply(strategy) {
             }));
         }
         if (result.deleted > 0) {
-            parts.push(tOr('conditionalFormat.toast.appliedDeleted', '移除旧规则 {count} 条', {
+            parts.push(tOr('conditionalFormat.toast.appliedDeleted', '删除旧规则 {count} 条', {
                 count: String(result.deleted),
             }));
         }
@@ -3152,7 +3152,7 @@ function runApply(strategy) {
         tOr('conditionalFormat.status.summaryRefreshed', '刷新 {count}', {
             count: String(result.refreshed),
         }),
-        tOr('conditionalFormat.status.summaryDeleted', '移除 {count}', {
+        tOr('conditionalFormat.status.summaryDeleted', '删除 {count}', {
             count: String(result.deleted),
         }),
         tOr('conditionalFormat.status.summaryFailed', '失败 {count}', {
@@ -3203,10 +3203,10 @@ function openConfirmModal(foreign) {
         .join('');
     body.innerHTML = `
     ${tOr('conditionalFormat.confirm.clearBody', '<p>这一步会<strong>清空目标工作表上的全部 {count} 条条件格式规则</strong>，再按规则库重建。</p>', { count: String(foreign.length) })}
-    <p class="conditional-format-modal-label">${tOr('conditionalFormat.confirm.clearListLabel', '将被清掉的规则：')}</p>
+    <p class="conditional-format-modal-label">${tOr('conditionalFormat.confirm.clearListLabel', '将被删除的规则：')}</p>
     <ul class="conditional-format-modal-list">${rows}</ul>
     <p class="conditional-format-modal-label">
-      ${tOr('conditionalFormat.confirm.clearKeepHint', '只想把规则库写进表、保留这些规则？关掉本框，点「🖌️ 应用条件格式」即可——它不会清除任何既有规则。')}
+      ${tOr('conditionalFormat.confirm.clearKeepHint', '只想把规则库写进表、保留这些规则？关掉本框，点「🖌️ 应用条件格式」即可——它不会删除任何既有规则。')}
     </p>`;
     const clearButton = byId('conditionalFormatConfirmClear');
     if (clearButton) {
@@ -3399,12 +3399,12 @@ function mergeRulesIntoLibrary(incoming) {
     }
     return { added: merged.length, skipped };
 }
-/** 解析并导入一段规则 JSON（文件与文本两条通道共用） */
+/** 解析并导入一段规则文本（JSON）（文件与文本两条通道共用） */
 function importRulesFromText(text, source) {
     const { rules, dropped } = parseRulesPayload(text);
     if (rules.length === 0) {
         showToast(dropped > 0
-            ? tOr('conditionalFormat.import.noRecognizable', '「{source}」里没有可识别的规则（不是规则 JSON？）', { source })
+            ? tOr('conditionalFormat.import.noRecognizable', '「{source}」里没有可识别的规则——不是有效的规则文本（JSON）？', { source })
             : tOr('conditionalFormat.import.sourceEmpty', '「{source}」是空的，没有可导入的规则', {
                 source,
             }), 'warn');
@@ -3459,7 +3459,7 @@ function finishImportFromText(rules, source, dropped) {
 /** 弹窗默认说明的原始 HTML（首次打开时从页面抓，避免文案两处维护） */
 let textImportDefaultHintHtml = null;
 /**
- * 打开「粘贴规则 JSON」弹窗
+ * 打开「粘贴规则文本（JSON）」弹窗
  *
  * @param options.prefill 预填内容（从系统剪贴板读到的东西）；不传则清空
  * @param options.hint 覆盖说明文案（如「读不到剪贴板，请 Ctrl+V」）；不传恢复默认
@@ -3490,7 +3490,7 @@ function openTextImportModal(options = {}) {
     if (textarea instanceof HTMLTextAreaElement)
         textarea.focus();
 }
-/** 关闭「粘贴规则 JSON」弹窗（没开时 no-op，别乱解滚动锁） */
+/** 关闭「粘贴规则文本（JSON）」弹窗（没开时 no-op，别乱解滚动锁） */
 function closeTextImportModal() {
     const mask = byId('conditionalFormatTextImportMask');
     if (mask?.style.display === 'none')
@@ -3504,7 +3504,7 @@ function confirmTextImport() {
     const textarea = byId('conditionalFormatTextImportInput');
     const text = textarea instanceof HTMLTextAreaElement ? textarea.value : '';
     if (text.trim() === '') {
-        showToast(tOr('conditionalFormat.toast.pasteJsonFirst', '先把规则 JSON 粘进来'), 'warn');
+        showToast(tOr('conditionalFormat.toast.pasteJsonFirst', '先把规则文本（JSON）粘进来'), 'warn');
         return;
     }
     closeTextImportModal();
@@ -3975,7 +3975,7 @@ function saveRulesJson(rules, label, labelForMessage = label) {
     return true;
 }
 /**
- * 复制规则 JSON 到剪贴板
+ * 复制规则文本（JSON）到剪贴板
  *
  * 与导出文件同一 payload 结构（可直接粘回「粘贴规则」/ 导入），
  * 适合「快速备份到笔记 / 发给别人」而不用先选保存位置。

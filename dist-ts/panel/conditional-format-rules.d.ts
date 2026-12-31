@@ -170,7 +170,7 @@ export declare function parseRules(text: string): {
     dropped: number;
 };
 /**
- * 解析「规则文件 / 剪贴板里的规则 JSON」
+ * 解析「规则文件 / 剪贴板里的规则文本（JSON）」
  *
  * 与 {@link parseRules} 的区别：导出文件是**包装格式**
  * `{format, version, exportedAt, rules: [...]}`，而 PluginStorage 里存的是裸数组。

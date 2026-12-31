@@ -15,7 +15,7 @@
  *   5. **跨页同步只能轮询**（WPS 各任务窗格是独立 WebView，没有推送通道），
  *      策略与 `nav-order` 一致：空闲 2s，命中变化后加密到 300ms 并保持 5s。
  *
- * 6. **折叠按钮原生写在四页 HTML 的模块 `<h3>` 里**（2026-09-13 由「运行时注入」改回）：
+ * 6. **折叠按钮原生写在六页 HTML 的模块 `<h2>` 里**（2026-09-13 由「运行时注入」改回）：
  *      按钮与 `PAGE_MODULES` 的一一对应由 `scripts/check-nav-order.mjs` 门禁强制；
  *      本模块只负责 `bindCollapseToggles()` 挂点击委托 + 套用状态。
  *      改回原生的理由：HTML 自描述、不依赖 JS 执行时机、可被静态检查；
@@ -96,7 +96,7 @@ export declare function applyModuleState(page?: string): void;
 /**
  * 挂上折叠按钮的点击委托（**不再创建按钮**）。
  *
- * 按钮原生写在四页 HTML 的模块 `<h3>` 里（见文件头说明），本函数只挂一次 document 级委托。
+ * 按钮原生写在六页 HTML 的模块 `<h2>` 里（见文件头说明），本函数只挂一次 document 级委托。
  * 幂等：重复调用不会重复绑定 —— 绑两次的结果是一次点击切换两次，等于没反应。
  */
 export declare function bindCollapseToggles(): void;

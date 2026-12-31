@@ -32,7 +32,7 @@ export function openEnrichRecordSheet() {
     }
 }
 export function clearRecords() {
-    BGM.Dialog.confirm(tOr('enrich.records.clearConfirm', '确定要清除所有富化记录吗？此操作不可撤销。'), (isConfirmed) => {
+    BGM.Dialog.confirm(tOr('enrich.records.clearConfirm', '确定要清空所有富化记录吗？此操作不可撤销。'), (isConfirmed) => {
         if (!isConfirmed)
             return;
         try {

@@ -15,8 +15,8 @@ export default {
   "code": "en",
   "name": "English",
   "nativeName": "English",
-  "version": "2.6.0",
-  "updatedAt": "2026-12-30T16:42",
+  "version": "2.6.1",
+  "updatedAt": "2026-12-31T10:55",
   "messages": {
     "ribbon.pluginGroup": "Plugins",
     "ribbon.buttonOpenPluginMarket": "Plugin market",

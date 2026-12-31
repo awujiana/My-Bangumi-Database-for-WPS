@@ -10,8 +10,8 @@ export default {
   "code": "zh-CN",
   "name": "Simplified Chinese",
   "nativeName": "简体中文",
-  "version": "2.6.0",
-  "updatedAt": "2026-12-30T16:42",
+  "version": "2.6.1",
+  "updatedAt": "2026-12-31T10:55",
   "messages": {
     "ribbon.pluginGroup": "插件",
     "ribbon.buttonOpenPluginMarket": "插件市场",

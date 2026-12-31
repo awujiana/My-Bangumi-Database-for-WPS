@@ -8,6 +8,8 @@
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-31
+
 ### 修复
 
 - 配置导入：移除 `importConfig` 中已过时的 `SyncStrategySchema` 二次校验与双重断言，修复 eslint 门禁（`no-unnecessary-condition` / `no-unnecessary-type-assertion`）失败；补齐此前遗漏重建的 `dist-ts` 运行态编译产物（`SYNC_STRATEGIES` 导出），使运行态与 TS 源码一致。

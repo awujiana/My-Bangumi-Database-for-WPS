@@ -10,8 +10,8 @@ export default {
   "code": "zh-TW",
   "name": "Traditional Chinese",
   "nativeName": "繁體中文",
-  "version": "2.6.0",
-  "updatedAt": "2026-12-30T16:42",
+  "version": "2.6.1",
+  "updatedAt": "2026-12-31T10:55",
   "messages": {
     "ribbon.pluginGroup": "外掛",
     "ribbon.buttonOpenPluginMarket": "外掛市集",
